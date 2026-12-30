@@ -1,0 +1,17 @@
+---
+import Community from '../components/pages/Community.astro';
+import Download from '../components/pages/Download.astro';
+import Home from '../components/pages/Home.astro';
+import Roadmap from '../components/pages/Roadmap.astro';
+import Start from '../components/pages/Start.astro';
+import { langs, paths, type Lang, type PageId } from '../data/site';
+
+export function getStaticPaths() {
+  return (Object.keys(paths) as PageId[]).flatMap((page) =>
+    langs.map((lang) => ({ params: { path: paths[page][lang] || undefined }, props: { page, lang } })),
+  );
+}
+const { page, lang } = Astro.props as { page: PageId; lang: Lang };
+const Page = { home: Home, download: Download, start: Start, roadmap: Roadmap, community: Community }[page];
+---
+<Page lang={lang} />

@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import CommandDemo from '../CommandDemo.vue';
+import { doc, url, type Lang } from '../../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = {
+  pl: {
+    title: 'Pierwsze kroki', description: 'Pierwszy rysunek w PongoCAD: polilinia, współrzędne i kilka przydatnych poleceń.',
+    lead: 'Pięć wpisów i masz pierwszy rysunek. Możesz go zrobić tutaj, jeszcze przed instalacją.',
+    h: 'Narysuj trójkąt', p: 'W programie zacznij nowy rysunek, wpisuj kolejne wiersze i po każdym naciśnij Enter.',
+    steps: [['PLINIA', 'zaczyna polilinię, czyli kształt z wielu odcinków'], ['0,0', 'pierwszy punkt: x, przecinek, y'], ['@400,0', 'znak @ liczy od ostatniego punktu: 400 w prawo'], ['@0,300', '300 w górę'], ['Z', 'zamyka kształt']],
+    more: 'Kolejne polecenia', type: 'Wpisz', full: 'Pełna nazwa', to: 'Aby',
+    rows: [['L', 'LINIA', 'narysować odcinki'], ['O', 'OKRĄG', 'narysować okrąg'], ['UT', 'PRZETNIJ', 'przyciąć to, co wystaje'], ['K', 'KOPIUJ', 'skopiować obiekty'], ['PRS', 'PRZESUŃ', 'przesunąć obiekty'], ['WL', 'WYMLINIOWY', 'dodać wymiar'], ['Z', 'ZOOM', 'zmienić widok, na przykład pokazać cały rysunek']],
+    note: 'Znasz AutoCAD-a? Wiele nazw i skrótów będzie znajomych. Nie znasz? Naciśnij F1, a pomoc objaśni polecenia krok po kroku.',
+    get: 'Pobierz PongoCAD', scripts: 'Przykładowe skrypty w Pythonie', packs: 'Przykładowe paczki symboli',
+  },
+  en: {
+    title: 'First steps', description: 'Your first drawing in PongoCAD: a polyline, coordinates and a few useful commands.',
+    lead: 'Five entries make your first drawing. You can do it here, before installing anything.',
+    h: 'Draw a triangle', p: 'In the program start a new drawing, type these lines and press Enter after each.',
+    steps: [['PLINE', 'starts a polyline, a shape of many segments'], ['0,0', 'the first point: x, a comma, y'], ['@400,0', '@ counts from the last point: 400 to the right'], ['@0,300', '300 up'], ['C', 'closes the shape']],
+    more: 'More commands', type: 'Type', full: 'Full name', to: 'To',
+    rows: [['L', 'LINE', 'draw lines'], ['C', 'CIRCLE', 'draw a circle'], ['TR', 'TRIM', 'trim what sticks out'], ['CO', 'COPY', 'copy objects'], ['M', 'MOVE', 'move objects'], ['DLI', 'DIMLINEAR', 'add a dimension'], ['Z', 'ZOOM', 'change the view, for example to see the whole drawing']],
+    note: 'Do you know AutoCAD? Many names and shortcuts will be familiar. If you do not, press F1 and the help will explain the commands step by step.',
+    get: 'Download PongoCAD', scripts: 'Example scripts in Python', packs: 'Example packages of symbols',
+  },
+}[lang];
+---
+<Base lang={lang} page="start" title={`${t.title} – PongoCAD`} description={t.description}>
+  <div class="page-head cad-grid"><div class="wrap"><h1>{t.title}</h1><p>{t.lead}</p></div></div>
+  <section class="band">
+    <div class="wrap pair">
+      <div><h2>{t.h}</h2><p>{t.p}</p><ol>{t.steps.map(([a, b]) => <li><code>{a}</code><span>{b}</span></li>)}</ol></div>
+      <CommandDemo client:load lang={lang} />
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="wrap">
+      <h2>{t.more}</h2>
+      <table><thead><tr><th>{t.type}</th><th>{t.full}</th><th>{t.to}</th></tr></thead>
+        <tbody>{t.rows.map(([a, b, c]) => <tr><td><kbd>{a}</kbd></td><td><code>{b}</code></td><td>{c}</td></tr>)}</tbody></table>
+      <p style="margin-top:28px">{t.note}</p>
+      <div class="actions"><a class="btn" href={url('download', lang)}>{t.get}</a><a class="btn ghost" href={doc('docs/skrypty').replace('/blob/', '/tree/')}>{t.scripts}</a><a class="btn ghost" href={doc('docs/paczki').replace('/blob/', '/tree/')}>{t.packs}</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  ol { list-style: none; padding: 0; margin: 24px 0 0; }
+  li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--rule); }
+  li code { font-weight: 600; color: var(--rust); }
+  @media (max-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>

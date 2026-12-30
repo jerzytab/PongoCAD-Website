@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+---
+<Base lang="pl" title="Nie ma takiej strony – PongoCAD" description="Nie ma strony pod tym adresem.">
+  <section class="page-head cad-grid">
+    <div class="wrap">
+      <h1>Nie ma takiej strony</h1>
+      <p lang="en">This page does not exist.</p>
+      <div class="actions" style="margin-top:28px">
+        <a class="btn" href={url('home', 'pl')}>Strona główna</a>
+        <a class="btn ghost" href={url('home', 'en')} lang="en" style="color:#fff">Home page</a>
+      </div>
+    </div>
+  </section>
+</Base>

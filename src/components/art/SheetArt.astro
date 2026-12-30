@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../../data/site';
+import PlanLines from './PlanLines.astro';
+import { release } from '../../data/release';
+const { lang } = Astro.props as { lang: Lang };
+const t = lang === 'pl'
+  ? { alt: 'Arkusz A3 z rzutem w skali 1:50 i drzwiami w skali 1:20', plan: 'Rzut mieszkania', door: 'Drzwi wejściowe', sheet: 'Arkusz 1' }
+  : { alt: 'An A3 sheet with a plan at 1:50 and a door at 1:20', plan: 'Plan of the flat', door: 'Entrance door', sheet: 'Sheet 1' };
+// The sheet is drawn in millimetres of paper: 1 unit of the plan is 0.4 mm at 1:50 and 1 mm at 1:20.
+---
+<svg viewBox="-14 -14 448 325" role="img" aria-label={t.alt} style="--wall:#1c1d21;--opening:#1f62bd;--thing:#7b818d;--paper:#fff">
+  <rect x="5" y="6" width="420" height="297" fill="#0004" />
+  <rect width="420" height="297" fill="#fff" />
+  <path d="M20 10H410V287H20Z" fill="none" stroke="#1c1d21" />
+  <svg x="36" y="36" width="190" height="130" viewBox="68 18 475 325"><PlanLines /></svg>
+  <svg x="262" y="36" width="120" height="110" viewBox="50 45 120 110"><PlanLines /></svg>
+  <path d="M262 36h120v110h-120z" fill="none" stroke="#9aa0ab" stroke-dasharray="5 3" />
+  <g fill="#1c1d21" font-size="11">
+    <text x="36" y="184" font-size="13" font-weight="600">{t.plan}</text><text x="36" y="198">1:50</text>
+    <text x="262" y="164" font-size="13" font-weight="600">{t.door}</text><text x="262" y="178">1:20</text>
+  </g>
+  <path d="M230 237H410M230 237V287M340 237V287M230 262H340" fill="none" stroke="#1c1d21" />
+  <g fill="#1c1d21" font-size="12"><text x="237" y="254" font-weight="600">{t.plan}</text><text x="237" y="279">PongoCAD {release.version}</text><text x="350" y="267">{t.sheet}</text></g>
+</svg>

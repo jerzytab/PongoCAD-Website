@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../../data/site';
+import PlanLines from './PlanLines.astro';
+const { lang } = Astro.props as { lang: Lang };
+const t = lang === 'pl'
+  ? { alt: 'Rzut mieszkania z wymiarami i powierzchniami pomieszczeń', rooms: ['Salon', 'Łazienka', 'Sypialnia'], sep: ',' }
+  : { alt: 'A plan of a flat with dimensions and areas of rooms', rooms: ['Living room', 'Bathroom', 'Bedroom'], sep: '.' };
+const rooms = [
+  { x: 205, y: 146, area: '27.6' }, { x: 440, y: 112, area: '9.9' }, { x: 452, y: 198, area: '11.4' },
+];
+const across = [[80, 140, 1200], [140, 230, 1800], [230, 330, 2000], [330, 530, 4000]];
+const down = [[30, 70, 800], [70, 115, 900], [115, 330, 4300]];
+---
+<svg viewBox="16 8 536 412" role="img" aria-label={t.alt} style="--wall:#e8eaf0;--opening:#5b9df5;--thing:#a9aebb;--paper:#1c1d21">
+  <PlanLines />
+  <g fill="#f3c04f" text-anchor="middle" font-size="17">
+    {rooms.map((r, i) => (<><text x={r.x} y={r.y}>{t.rooms[i]}</text><text x={r.x} y={r.y + 16} font-size="13">{r.area.replace('.', t.sep)} m²</text></>))}
+  </g>
+  <g stroke="#6bc98a" fill="none">
+    <path d="M80 342V404M140 342V376M230 342V376M330 342V376M530 342V404M80 370H530M80 398H530M40 30H70M40 70H70M40 115H70M40 330H70M46 30V330" />
+    {[80, 140, 230, 330, 530].map((x) => <path d={`M${x - 4} 374l8-8`} stroke-width="2" />)}
+    {[80, 530].map((x) => <path d={`M${x - 4} 402l8-8`} stroke-width="2" />)}
+    {[30, 70, 115, 330].map((y) => <path d={`M42 ${y + 4}l8-8`} stroke-width="2" />)}
+  </g>
+  <g fill="#6bc98a" font-size="13" text-anchor="middle">
+    {across.map(([a, b, v]) => <text x={(a + b) / 2} y="365">{v}</text>)}
+    <text x="305" y="393">9000</text>
+    {down.map(([a, b, v]) => <text transform={`translate(41 ${(a + b) / 2}) rotate(-90)`}>{v}</text>)}
+  </g>
+</svg>

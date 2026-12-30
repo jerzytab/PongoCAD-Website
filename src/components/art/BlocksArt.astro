@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = lang === 'pl'
+  ? { alt: 'Ten sam blok drzwi w trzech szerokościach, w rzucie i w widoku', plan: 'Rzut', front: 'Widok' }
+  : { alt: 'The same door block in three widths, as a plan and as a front view', plan: 'Plan', front: 'Front' };
+const doors = [{ x: 70, w: 700 }, { x: 215, w: 800 }, { x: 375, w: 900 }].map((d) => ({ ...d, s: d.w / 9 }));
+---
+<svg viewBox="0 0 536 412" role="img" aria-label={t.alt} fill="none" font-size="14">
+  <g fill="#a9aebb"><text x="14" y="26">{t.plan}</text><text x="14" y="196">{t.front}</text></g>
+  {doors.map(({ x, w, s }) => (
+    <>
+      <path d={`M${x - 26} 140h26v12h-26zM${x + s} 140h26v12h-26z`} fill="#e8eaf0" />
+      <path d={`M${x} 140V${140 - s}A${s} ${s} 0 0 1 ${x + s} 140`} stroke="#5b9df5" stroke-width="1.6" />
+      <path d={`M${x} 204h${s}v156h-${s}zM${x - 6} 360V198h${s + 12}v162`} stroke="#e8eaf0" stroke-width="1.6" />
+      <path d={`M${x + 14} 218h${s - 28}v54h-${s - 28}zM${x + 14} 292h${s - 28}v54h-${s - 28}z`} stroke="#a9aebb" />
+      <path d={`M${x + s - 9} 284h-12`} stroke="#f3c04f" stroke-width="3" />
+      <path d={`M${x} 366v26M${x + s} 366v26M${x} 386h${s}`} stroke="#6bc98a" />
+      <path d={`M${x - 4} 390l8-8M${x + s - 4} 390l8-8`} stroke="#6bc98a" stroke-width="2" />
+      <text x={x + s / 2} y="381" text-anchor="middle" fill="#6bc98a">{w}</text>
+    </>
+  ))}
+</svg>

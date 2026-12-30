@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import DownloadPicker from '../DownloadPicker.vue';
+import { doc, github, url, type Lang } from '../../data/site';
+import { files, fileUrl, megabytes, release, sourceFile } from '../../data/release';
+const { lang } = Astro.props as { lang: Lang };
+const date = new Date(release.date).toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const t = {
+  pl: {
+    title: 'Pobierz PongoCAD', description: 'PongoCAD na Windows, Debiana, Ubuntu, Fedorę, Arch Linux i jako AppImage.',
+    lead: `Wersja ${release.version} „${release.name}” z ${date}. Za darmo, bez konta.`,
+    all: 'Wszystkie pliki', system: 'System', file: 'Plik', size: 'Rozmiar',
+    before: 'Zanim zaczniesz', points: [
+      ['Trzymaj kopie', 'To pierwsza publiczna wersja. Ważne rysunki miej też w innym miejscu.'],
+      ['Zapisuj w .pongo', 'Czego nie zna DXF, przepada przy zapisie do tego formatu. DXF zostaw do wymiany.'],
+      ['Masz MicroCAD?', 'Tak nazywał się wcześniej ten program. Najpierw go odinstaluj; rysunki otworzą się bez zmian.']],
+    next: 'Zainstalowane? Zrób pierwszy rysunek', notes: 'Opis wydania', older: 'Wszystkie wydania', source: 'Kod źródłowy (.zip)', build: 'Jak zbudować program samemu',
+  },
+  en: {
+    title: 'Download PongoCAD', description: 'PongoCAD for Windows, Debian, Ubuntu, Fedora, Arch Linux and as an AppImage.',
+    lead: `Version ${release.version} “${release.name}” of ${date}. Free, without an account.`,
+    all: 'All files', system: 'System', file: 'File', size: 'Size',
+    before: 'Before you start', points: [
+      ['Keep copies', 'This is the first public version. Have important drawings in another place too.'],
+      ['Save as .pongo', 'What DXF cannot hold is lost when you save to it. Leave DXF for exchanging.'],
+      ['Do you have MicroCAD?', 'That is how this program was called before. Uninstall it first; its drawings open as they are.']],
+    next: 'Installed? Make your first drawing', notes: 'Release notes', older: 'All releases', source: 'Source code (.zip)', build: 'How to build it yourself',
+  },
+}[lang];
+---
+<Base lang={lang} page="download" title={`${t.title} ${release.version}`} description={t.description}>
+  <div class="page-head cad-grid"><div class="wrap"><h1>{t.title}</h1><p>{t.lead}</p></div></div>
+  <section class="band"><div class="wrap"><DownloadPicker client:load lang={lang} /></div></section>
+  <section class="band soft">
+    <div class="wrap">
+      <h2>{t.before}</h2>
+      <div class="grid3">{t.points.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div>
+      <p style="margin:36px 0 0"><a class="btn" href={url('start', lang)}>{t.next}</a></p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{t.all}</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label={t.all}>
+        <table>
+          <thead><tr><th>{t.system}</th><th>{t.file}</th><th>{t.size}</th></tr></thead>
+          <tbody>{files.map((f) => <tr><td>{f.system[lang]}</td><td><a href={fileUrl(f.file)}>{f.file}</a></td><td style="white-space:nowrap">{megabytes(f.bytes, lang)}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="links"><a href={release.notes}>{t.notes}</a><a href={`${github}/releases`}>{t.older}</a><a href={fileUrl(sourceFile)}>{t.source}</a><a href={doc('docs/BUILDING.md')}>{t.build}</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 28px 0 0; max-width: none; }
+</style>

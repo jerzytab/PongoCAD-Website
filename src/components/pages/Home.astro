@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import windowShot from '../../assets/pongocad-window.png';
+import Base from '../../layouts/Base.astro';
+import BlocksArt from '../art/BlocksArt.astro';
+import HolesArt from '../art/HolesArt.astro';
+import PlanArt from '../art/PlanArt.astro';
+import SheetArt from '../art/SheetArt.astro';
+import CommandDemo from '../CommandDemo.vue';
+import { doc, github, marketplace, url, type Lang } from '../../data/site';
+import { release } from '../../data/release';
+const { lang } = Astro.props as { lang: Lang };
+
+const t = {
+  pl: {
+    title: 'PongoCAD – wolny program CAD do rysunków 2D',
+    description: 'PongoCAD to darmowy i otwarty program CAD 2D na Windows i Linuksa: plany, detale, schematy i mapy, z poleceniami po polsku.',
+    h1: 'Wolny program CAD do rysunków 2D',
+    lead: 'Do planów, detali, schematów i map. Bez konta i bez opłat, a rysunki zostają na Twoim komputerze.',
+    get: 'Pobierz PongoCAD', first: 'Pierwszy rysunek', systems: `Wersja ${release.version} na Windows i Linuksa`,
+    shot: 'Okno PongoCAD z rzutem mieszkania, wymiarami i tabelą pomieszczeń', id: 'mozliwosci',
+    script: '"""Rząd zwymiarowanych otworów."""\nimport pongocad as pc\n\n@pc.command("OTWORY")\ndef holes(count: int = 5, spacing: float = 20.0):\n    start = pc.ask_point("Pierwszy otwór")\n    layer = pc.layers.ensure("Otwory", color="red")\n    for i in range(count):\n        pc.add_circle(start + (i * spacing, 0), 4, layer=layer)',
+    scriptNote: 'To skrócony przykład. Pełny skrypt dodaje też wymiary i tabelę:', scriptLink: 'zobacz otwory.py',
+    statusTitle: 'To młody program',
+    status: [
+      ['Rób kopie', `Wersja ${release.version} nadaje się do wypróbowania, ale możesz trafić na błędy. Trzymaj kopie ważnych rysunków.`],
+      ['DWG jeszcze nie', 'Plików DWG nie da się na razie otworzyć. Zapisz je najpierw jako DXF.'],
+      ['Tylko 2D', 'PongoCAD powstaje do rysunków płaskich. Trzeci wymiar nie jest planowany.'],
+    ],
+    roadmap: 'Zobacz, co będzie dalej',
+    openTitle: 'Wolny i otwarty, na zawsze',
+    open: 'PongoCAD jest na licencji GNU GPL w wersji 3 lub nowszej. Możesz go używać także w pracy, przekazywać innym i zmieniać. Nie ma w nim reklam ani telemetrii.',
+    privacy: 'Co PongoCAD zapisuje i wysyła', source: 'Kod na GitHubie', help: 'Jak pomóc',
+  },
+  en: {
+    title: 'PongoCAD – free CAD for 2D drawings',
+    description: 'PongoCAD is a free and open-source 2D CAD program for Windows and Linux: plans, details, diagrams and maps.',
+    h1: 'Free CAD for 2D drawings',
+    lead: 'For plans, details, diagrams and maps. No account, nothing to pay, and your drawings stay on your computer.',
+    get: 'Download PongoCAD', first: 'Your first drawing', systems: `Version ${release.version} for Windows and Linux`,
+    shot: 'The PongoCAD window with a plan of a flat, dimensions and a table of rooms', id: 'features',
+    script: '"""A row of holes with dimensions."""\nimport pongocad as pc\n\n@pc.command("HOLES")\ndef holes(count: int = 5, spacing: float = 20.0):\n    start = pc.ask_point("First hole")\n    layer = pc.layers.ensure("Holes", color="red")\n    for i in range(count):\n        pc.add_circle(start + (i * spacing, 0), 4, layer=layer)',
+    scriptNote: 'This is a shortened example. The full script also adds the dimensions and the table:', scriptLink: 'see otwory.py (in Polish)',
+    statusTitle: 'The program is young',
+    status: [
+      ['Keep copies', `Version ${release.version} is ready to be tried, but you may find errors. Keep copies of important drawings.`],
+      ['No DWG yet', 'DWG files cannot be opened yet. Save them as DXF first.'],
+      ['2D only', 'PongoCAD is made for flat drawings. 3D is not planned.'],
+    ],
+    roadmap: 'See what comes next',
+    openTitle: 'Free and open, for good',
+    open: 'PongoCAD is under the GNU GPL, version 3 or later. You may use it, also at work, share it and change it. It has no advertisements and no telemetry.',
+    privacy: 'What PongoCAD keeps and sends', source: 'Code on GitHub', help: 'How to help',
+  },
+}[lang];
+
+const features = {
+  pl: [
+    { art: 'demo', title: 'Rysuj dokładnie', text: 'Wpisuj długości, kąty i współrzędne albo wskazuj punkty myszą. Spróbuj tutaj: to mała próbka wiersza poleceń, który znajdziesz w programie.', points: [
+      ['Wszystkie podstawowe kształty', 'Linie, polilinie, okręgi, łuki, elipsy, splajny, kreskowania i gradienty.'],
+      ['Punkty charakterystyczne', 'Kursor sam trafia w końce, środki, przecięcia i styczne.'],
+      ['Więzy', 'Równoległe zostaje równoległe, a wymiar może sterować kształtem.']] },
+    { art: 'plan', title: 'Opisuj rysunek', text: 'Wymiary mogą podążać za obiektami, które mierzą, a powierzchnia pokoju sama się poprawi, gdy przesuniesz ścianę.', points: [
+      ['Wymiary i odnośniki', 'W stylach, które ustalisz raz dla całego rysunku.'],
+      ['Tabele z formułami', 'Zestawienia, które liczą się same.'],
+      ['Pola', 'Teksty, które same się aktualizują, na przykład powierzchnia.']] },
+    { art: 'blocks', title: 'Nie rysuj dwa razy', text: 'Jeden blok drzwi wystarczy na wszystkie szerokości, w rzucie i w widoku.', points: [
+      ['Bloki z parametrami', 'Atrybuty, zmienne wymiary i kilka wyglądów jednego bloku.'],
+      ['Podkłady', 'Inne rysunki i obrazy umieszczone pod Twoim rysunkiem.'],
+      ['Marketplace', 'Biblioteka symboli, między innymi znaki polskiej mapy BDOT500.']] },
+    { art: 'sheet', title: 'Drukuj i wymieniaj się', text: 'Ułóż na arkuszu kilka widoków tego samego rysunku, każdy w swojej skali.', points: [
+      ['Druk i PDF', 'Pojedyncze arkusze albo wszystkie w jednym pliku.'],
+      ['DXF', 'Otwieranie i zapisywanie, do wymiany z AutoCAD-em i innymi programami.'],
+      ['Małe pliki .pongo', 'Własny format, który zachowuje wszystko, co jest w rysunku.']] },
+    { art: 'holes', title: 'Zostaw nudną pracę komputerowi', text: 'Napisz własne polecenie w Pythonie i używaj go jak każdego innego.', points: [
+      ['Python 3.11 lub nowszy', 'Skrypt przeciągasz na okno programu i wpisujesz jego nazwę.'],
+      ['Polecenia po polsku i angielsku', 'LINIA albo LINE. Skróty klawiszowe możesz zmienić.'],
+      ['Czat AI, jeśli chcesz', 'Z własnym kluczem albo z Ollamą. Wyłączony, dopóki go nie włączysz; wybranemu dostawcy wysyła wtedy części rysunku.']] },
+  ],
+  en: [
+    { art: 'demo', title: 'Draw with precision', text: 'Type lengths, angles and coordinates, or pick points with the mouse. Try it here: this is a small sample of the command line you will find in the program.', points: [
+      ['All the basic shapes', 'Lines, polylines, circles, arcs, ellipses, splines, hatches and gradients.'],
+      ['Snapping', 'The cursor finds ends, middles, intersections and tangents by itself.'],
+      ['Constraints', 'Parallel stays parallel, and a dimension can drive the shape.']] },
+    { art: 'plan', title: 'Describe the drawing', text: 'Dimensions can follow the objects they measure, and the area of a room corrects itself when you move a wall.', points: [
+      ['Dimensions and leaders', 'In styles that you set once for the whole drawing.'],
+      ['Tables with formulas', 'Lists that do their own sums.'],
+      ['Fields', 'Texts that update themselves, such as an area.']] },
+    { art: 'blocks', title: 'Draw it once', text: 'One door block is enough for every width, as a plan and as a front view.', points: [
+      ['Blocks with parameters', 'Attributes, adjustable sizes and several looks of one block.'],
+      ['Underlays', 'Other drawings and images placed under yours.'],
+      ['Marketplace', 'A library of symbols, among them the signs of the Polish BDOT500 map.']] },
+    { art: 'sheet', title: 'Print and exchange', text: 'Put several views of the same drawing on a sheet, each in its own scale.', points: [
+      ['Printing and PDF', 'Single sheets, or all of them in one file.'],
+      ['DXF', 'Opening and saving, to exchange drawings with AutoCAD and other programs.'],
+      ['Small .pongo files', 'Its own format, which keeps everything that is in the drawing.']] },
+    { art: 'holes', title: 'Leave the boring part to the computer', text: 'Write your own command in Python and use it like any other.', points: [
+      ['Python 3.11 or newer', 'Drag a script onto the window and type its name.'],
+      ['Commands in English and Polish', 'LINE or LINIA. Keyboard shortcuts can be changed.'],
+      ['An AI chat, if you want it', 'With your own key or with Ollama. It is off until you turn it on; it then sends parts of the drawing to the provider you chose.']] },
+  ],
+}[lang];
+---
+<Base lang={lang} page="home" title={t.title} description={t.description}>
+  <section class="hero cad-grid">
+    <div class="wrap">
+      <div class="words">
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.lead}</p>
+        <div class="actions">
+          <a class="btn" href={url('download', lang)}>{t.get}</a>
+          <a class="btn ghost" href={url('start', lang)}>{t.first}</a>
+        </div>
+        <p class="systems">{t.systems}</p>
+      </div>
+      <div class="shot"><Image src={windowShot} alt={t.shot} widths={[640, 960, 1500]} sizes="(max-width: 900px) 95vw, 1000px" loading="eager" fetchpriority="high" /></div>
+    </div>
+  </section>
+
+  <div id={t.id}>
+    {features.map((f, i) => (
+      <section class:list={['band', 'feature', { soft: i % 2 }]}>
+        <div class="wrap">
+          <div class:list={['pair', { flip: i % 2 }]}>
+            <div><h2>{f.title}</h2><p class="lead">{f.text}</p>
+              {f.art === 'holes' && <p>{t.scriptNote} <a href={doc('docs/skrypty/otwory.py')}>{t.scriptLink}</a>.</p>}
+              {f.art === 'blocks' && <p><a href={marketplace}>PongoCAD Marketplace</a></p>}
+            </div>
+            {f.art === 'demo' ? <CommandDemo client:visible lang={lang} /> : (
+              <div class:list={['frame', { desk: f.art === 'sheet' }]}>
+                {f.art === 'plan' && <PlanArt lang={lang} />}
+                {f.art === 'blocks' && <BlocksArt lang={lang} />}
+                {f.art === 'sheet' && <SheetArt lang={lang} />}
+                {f.art === 'holes' && <><pre tabindex="0">{t.script}</pre><HolesArt lang={lang} /></>}
+              </div>
+            )}
+          </div>
+          <div class="grid3">{f.points.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}</div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="band status">
+    <div class="wrap">
+      <h2>{t.statusTitle}</h2>
+      <div class="grid3">{t.status.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}</div>
+      <p class="more"><a href={url('roadmap', lang)}>{t.roadmap}</a></p>
+    </div>
+  </section>
+
+  <section class="band dark cad-grid">
+    <div class="wrap open">
+      <h2>{t.openTitle}</h2>
+      <div>
+        <p class="lead">{t.open}</p>
+        <div class="actions">
+          <a class="btn" href={url('download', lang)}>{t.get}</a>
+          <a class="btn ghost" href={github}>{t.source}</a>
+          <a class="btn ghost" href={url('community', lang)}>{t.help}</a>
+        </div>
+        <p class="more"><a href={doc('PRIVACY.md')}>{t.privacy}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background-color: var(--canvas); color: #fff; padding: clamp(40px, 5vw, 76px) var(--gutter); overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+  .hero .lead, .dark .lead { color: #c6cad2; }
+  .hero .actions { margin-top: 28px; }
+  .systems { margin: 18px 0 0; color: #a7adb8; }
+  /* the window runs off the right edge of the page */
+  .shot { width: max(100%, 860px); }
+  .shot :global(img) { width: 100%; border-radius: 8px; border: 1px solid #50545d; box-shadow: 0 24px 60px rgb(0 0 0 / .5); }
+  .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: 48px; }
+  .pair.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pair.flip > :first-child { order: 2; }
+  .frame { background: var(--canvas); border-radius: 8px; padding: clamp(12px, 2.4vw, 30px); }
+  .frame.desk { background: var(--rust); }
+  .frame :global(svg) { width: 100%; }
+  .frame > :global(svg) { max-height: 480px; }
+  .frame pre { padding: 0 0 22px; margin-bottom: 22px; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 14px; }
+  .status { background: var(--yellow); }
+  .status .grid3 p { color: #3a3011; }
+  .status a { color: var(--ink); font-weight: 600; }
+  .more { margin: 28px 0 0; }
+  .open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 60px; }
+  @media (max-width: 900px) {
+    .hero .wrap, .pair, .pair.flip, .open { grid-template-columns: minmax(0, 1fr); }
+    .pair.flip > :first-child { order: 0; }
+    .shot { width: max(100%, 620px); }
+  }
+</style>

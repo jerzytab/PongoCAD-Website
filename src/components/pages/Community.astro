@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { doc, github, marketplace, type Lang } from '../../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = {
+  pl: {
+    title: 'Społeczność', description: 'Zgłaszanie błędów, symbole w Marketplace, poprawianie tekstów i praca nad kodem PongoCAD.',
+    lead: 'PongoCAD dopiero zaczyna, więc każda uwaga ma znaczenie. Nie musisz programować.',
+    ways: [
+      ['Zgłoś błąd lub pomysł', 'Napisz, co robisz, co się stało i czego się spodziewasz. Pomaga mały rysunek, który pokazuje problem. Usuń z niego dane osobowe.', 'Zgłoszenia na GitHubie', `${github}/issues`],
+      ['Opowiedz, jak rysujesz', 'W szkole, w pracy albo w swojej gminie. To pomaga zdecydować, co zrobić dalej.', 'Napisz o tym', `${github}/issues`],
+      ['Podziel się symbolami', 'Paczka bloków, którą robisz dla siebie, może przydać się innym. Każda jest sprawdzana przed publikacją.', 'PongoCAD Marketplace', marketplace],
+      ['Popraw teksty', 'Program, pomoc i dokumenty są po polsku i po angielsku. Literówki też się liczą.', 'Jak pomóc', doc('CONTRIBUTING.md')],
+      ['Napisz kod', 'C++23 i Qt 6. O większej zmianie najpierw napisz w zgłoszeniu, żeby nikt nie pracował na darmo.', 'Jak działa kod', doc('docs/architecture.md')],
+      ['Zgłoś lukę bezpieczeństwa', 'Nie opisuj jej publicznie. Jest na to osobna, prywatna droga.', 'Zasady zgłaszania', doc('SECURITY.md')],
+    ],
+    rules: 'Wszystkich obowiązuje', conduct: 'kodeks postępowania', own: 'Dodawaj tylko to, do czego masz prawa: ikon, czcionek i wzorów z AutoCAD-a i innych zamkniętych programów nie możemy przyjąć.',
+    name: 'Skąd nazwa?', nameText: 'Pongo to łacińska nazwa orangutana, którego widać w logo.',
+  },
+  en: {
+    title: 'Community', description: 'Reporting problems, symbols in the Marketplace, correcting texts and working on the code of PongoCAD.',
+    lead: 'PongoCAD is just starting, so every remark counts. You do not have to write code.',
+    ways: [
+      ['Report a problem or an idea', 'Say what you did, what happened and what you expected. A small drawing that shows the problem helps. Remove personal data from it first.', 'Issues on GitHub', `${github}/issues`],
+      ['Tell how you draw', 'At school, at work or in your community. It helps to decide what comes next.', 'Write about it', `${github}/issues`],
+      ['Share symbols', 'A package of blocks that you made for yourself may be useful to others. Each one is reviewed before it is published.', 'PongoCAD Marketplace', marketplace],
+      ['Correct texts', 'The program, the help and the documents are in English and Polish. Typos count too.', 'How to help', doc('CONTRIBUTING.md')],
+      ['Write code', 'C++23 and Qt 6. Open an issue before a larger change, so that nobody works in vain.', 'How the code is organized', doc('docs/architecture.md')],
+      ['Report a security problem', 'Do not describe it in public. There is a separate, private way.', 'How to report', doc('SECURITY.md')],
+    ],
+    rules: 'Everybody follows the', conduct: 'code of conduct', own: 'Add only what you have the right to share: icons, fonts and patterns from AutoCAD or other closed programs cannot be accepted.',
+    name: 'Why this name?', nameText: 'Pongo is the Latin name of the orangutan you can see in the logo.',
+  },
+}[lang];
+---
+<Base lang={lang} page="community" title={`${t.title} – PongoCAD`} description={t.description}>
+  <div class="page-head cad-grid"><div class="wrap"><h1>{t.title}</h1><p>{t.lead}</p></div></div>
+  <section class="band">
+    <div class="wrap ways">
+      {t.ways.map(([title, text, label, href]) => <div><h2>{title}</h2><p>{text}</p><a href={href}>{label}</a></div>)}
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="wrap two">
+      <p>{t.rules} <a href={doc('CODE_OF_CONDUCT.md')}>{t.conduct}</a>. {t.own}</p>
+      <div><h3>{t.name}</h3><p>{t.nameText}</p></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 72px; }
+  .ways h2 { font-size: 28px; margin-bottom: .3em; }
+  .ways p { margin-bottom: .5em; color: var(--muted); }
+  .ways a { font-weight: 600; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 72px; }
+  @media (max-width: 760px) { .ways, .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
