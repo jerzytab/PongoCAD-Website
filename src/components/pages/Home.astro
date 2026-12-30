@@ -15,7 +15,6 @@ const { lang } = Astro.props as { lang: Lang };
 
 const t = {
   pl: {
-    title: 'PongoCAD – wolny program CAD do rysunków 2D',
     description: 'PongoCAD to darmowy i otwarty program CAD 2D na Windows i Linuksa: plany, detale, schematy i mapy, z poleceniami po polsku.',
     h1: 'Otwarty CAD do rysunków 2D',
     lead: 'Darmowy program CAD 2D do planów, detali, schematów i map. Bez konta, a rysunki zostają na Twoim komputerze.',
@@ -44,7 +43,6 @@ const t = {
     privacy: 'Co PongoCAD zapisuje i wysyła', source: 'Kod na GitHubie', help: 'Jak pomóc',
   },
   en: {
-    title: 'PongoCAD – free CAD for 2D drawings',
     description: 'PongoCAD is a free and open-source 2D CAD program for Windows and Linux: plans, details, diagrams and maps.',
     h1: 'Open source for CAD',
     lead: 'A free 2D CAD program for plans, details, diagrams and maps. No account, and your drawings stay on your computer.',
@@ -127,7 +125,7 @@ const features = {
   ],
 }[lang];
 ---
-<Base lang={lang} page="home" title={t.title} description={t.description}>
+<Base lang={lang} page="home" title="PongoCAD" description={t.description}>
   <section class="hero cad-grid">
     <div class="wrap">
       <div class="words">

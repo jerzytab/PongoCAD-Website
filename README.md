@@ -3,7 +3,7 @@
 [![Release of PongoCAD](https://img.shields.io/github/v/release/jerzytab/PongoCAD?label=PongoCAD&color=b5421a)](https://github.com/jerzytab/PongoCAD/releases)
 [![Astro 7](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org)
-[![Languages: Polish and English](https://img.shields.io/badge/languages-Polski%20%7C%20English-3574F0)](#-languages)
+[![Languages: English and Polish](https://img.shields.io/badge/languages-English%20%7C%20Polski-3574F0)](#-languages)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 
 ![The home page: Open source for CAD, beside the window of PongoCAD](./img/pongocad-website.webp)
@@ -49,16 +49,16 @@
 
 ![Three pages: first steps with a command line, download and roadmap](./img/pages.webp)
 
-| Page | Polish | English | What is there |
+| Page | English | Polish | What is there |
 | :--- | :--- | :--- | :--- |
-| 🏠 Home | `/` | `/en/` | What the program can do, with drawings |
-| 📥 Download | `/pobierz/` | `/en/download/` | Files for every system, chosen by the system of the visitor |
-| 🦧 In brief | `/w-skrocie/` | `/en/overview/` | Facts, parts, formats and the story of the program |
-| 📐 First steps | `/pierwsze-kroki/` | `/en/first-steps/` | A command line that really draws, and more commands |
-| 📖 Documentation | `/dokumentacja/` | `/en/documentation/` | Every command step by step, with a search, and the keyboard shortcuts |
-| 🗺️ Roadmap | `/plan-rozwoju/` | `/en/roadmap/` | Versions, and what is already done |
-| 📝 Changelog | `/dziennik-zmian/` | `/en/changelog/` | What each version brought, also the one in progress |
-| 💬 Community | `/spolecznosc/` | `/en/community/` | How to report a problem and how to help |
+| 🏠 Home | `/` | `/pl/` | What the program can do, with drawings |
+| 📥 Download | `/download/` | `/pl/pobierz/` | Files for every system, chosen by the system of the visitor |
+| 🦧 In brief | `/overview/` | `/pl/w-skrocie/` | Facts, parts, formats and the story of the program |
+| 📐 First steps | `/first-steps/` | `/pl/pierwsze-kroki/` | A command line that really draws, and more commands |
+| 📖 Documentation | `/documentation/` | `/pl/dokumentacja/` | Every command step by step, with a search, and the keyboard shortcuts |
+| 🗺️ Roadmap | `/roadmap/` | `/pl/plan-rozwoju/` | Versions, and what is already done |
+| 📝 Changelog | `/changelog/` | `/pl/dziennik-zmian/` | What each version brought, also the one in progress |
+| 💬 Community | `/community/` | `/pl/spolecznosc/` | How to report a problem and how to help |
 
 The pages are plain HTML made by Astro. Vue runs only where something moves: the menu, the choice of the system and
 the command line.
@@ -136,8 +136,8 @@ PongoCAD-Website/
 
 ## 🌍 Languages
 
-Polish is the default language and lives at `/`, English at `/en/`. The texts of a page are in its file, in the parts
-`pl` and `en`, so both are changed in one place. Names of commands have to be the ones the program really uses.
+English is the default language and lives at `/`, Polish at `/pl/`. The texts of a page are in its file, in the parts
+`en` and `pl`, so both are changed in one place. Names of commands have to be the ones the program really uses.
 
 ![-----------------------------------------------------](./img/orange-gradient.png)
 

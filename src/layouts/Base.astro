@@ -59,6 +59,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
       <>
         <link rel="canonical" href={absolute(url(page, lang))} />
         {langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(url(page, l))} />)}
+        <link rel="alternate" hreflang="x-default" href={absolute(url(page, 'en'))} />
         <meta property="og:url" content={absolute(url(page, lang))} />
         <meta property="og:image" content={absolute(asset('logo.png'))} />
       </>

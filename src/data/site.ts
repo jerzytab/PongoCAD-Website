@@ -1,19 +1,19 @@
 export type Lang = 'pl' | 'en';
 export type PageId = 'home' | 'overview' | 'changelog' | 'download' | 'start' | 'docs' | 'roadmap' | 'community';
 
-export const langs: Lang[] = ['pl', 'en'];
-export const languageNames: Record<Lang, string> = { pl: 'Polski', en: 'English' };
+export const langs: Lang[] = ['en', 'pl'];
+export const languageNames: Record<Lang, string> = { en: 'English', pl: 'Polski' };
 
-/** Polish is the default language and lives at the root; English lives under /en/. */
+/** English is the default language and lives at the root; Polish lives under /pl/. */
 export const paths: Record<PageId, Record<Lang, string>> = {
-  home: { pl: '', en: 'en' },
-  overview: { pl: 'w-skrocie', en: 'en/overview' },
-  changelog: { pl: 'dziennik-zmian', en: 'en/changelog' },
-  download: { pl: 'pobierz', en: 'en/download' },
-  start: { pl: 'pierwsze-kroki', en: 'en/first-steps' },
-  docs: { pl: 'dokumentacja', en: 'en/documentation' },
-  roadmap: { pl: 'plan-rozwoju', en: 'en/roadmap' },
-  community: { pl: 'spolecznosc', en: 'en/community' },
+  home: { en: '', pl: 'pl' },
+  overview: { en: 'overview', pl: 'pl/w-skrocie' },
+  changelog: { en: 'changelog', pl: 'pl/dziennik-zmian' },
+  download: { en: 'download', pl: 'pl/pobierz' },
+  start: { en: 'first-steps', pl: 'pl/pierwsze-kroki' },
+  docs: { en: 'documentation', pl: 'pl/dokumentacja' },
+  roadmap: { en: 'roadmap', pl: 'pl/plan-rozwoju' },
+  community: { en: 'community', pl: 'pl/spolecznosc' },
 };
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

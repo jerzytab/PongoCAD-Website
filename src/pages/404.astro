@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../data/site';
 ---
-<Base lang="pl" title="Nie ma takiej strony – PongoCAD" description="Nie ma strony pod tym adresem.">
+<Base lang="en" title="Page not found – PongoCAD" description="There is no page at this address.">
   <section class="page-head cad-grid">
     <div class="wrap">
-      <h1>Nie ma takiej strony</h1>
-      <p lang="en">This page does not exist.</p>
+      <h1>This page does not exist</h1>
+      <p lang="pl">Nie ma takiej strony.</p>
       <div class="actions" style="margin-top:28px">
-        <a class="btn" href={url('home', 'pl')}>Strona główna</a>
-        <a class="btn ghost" href={url('home', 'en')} lang="en" style="color:#fff">Home page</a>
+        <a class="btn" href={url('home', 'en')}>Home page</a>
+        <a class="btn ghost" href={url('home', 'pl')} lang="pl" style="color:#fff">Strona główna</a>
       </div>
     </div>
   </section>
