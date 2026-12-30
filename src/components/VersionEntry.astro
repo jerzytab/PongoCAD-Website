@@ -13,8 +13,8 @@ const { number, name, state, now, id } = Astro.props;
 </article>
 
 <style>
-  article { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
-  article.now { background: var(--canvas); color: #fff; border: 0; border-radius: 8px; padding: 36px clamp(18px, 3vw, 36px); margin-block: 8px; }
+  article { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; margin-block: 16px; padding: 36px clamp(18px, 3vw, 36px); background: var(--soft); border-radius: 8px; }
+  article.now { background: var(--canvas); color: #fff; }
   .number { font: 700 68px/.9 var(--head); }
   .now .number, .now .state { color: var(--orange); }
   h2 { font-size: 32px; margin-bottom: .1em; }

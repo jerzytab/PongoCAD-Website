@@ -6,7 +6,7 @@
 [![Languages: Polish and English](https://img.shields.io/badge/languages-Polski%20%7C%20English-3574F0)](#-languages)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 
-![The home page: Free CAD for 2D drawings, beside the window of PongoCAD](./img/pongocad-website.webp)
+![The home page: Open source for CAD, beside the window of PongoCAD](./img/pongocad-website.webp)
 
 > ## 👋 Welcome!
 >

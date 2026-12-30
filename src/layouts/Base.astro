@@ -6,6 +6,7 @@ import '@fontsource/barlow-semi-condensed/600.css';
 import '@fontsource/barlow-semi-condensed/700.css';
 import '../styles/global.css';
 import logo from '../assets/logo.png';
+import Flag from '../components/art/Flag.astro';
 import SiteMenu from '../components/SiteMenu.vue';
 import { asset, doc, featuresUrl, gitea, github, labels, languageNames, langs, marketplace, menu, url, websiteRepo, type Lang, type PageId } from '../data/site';
 import { release } from '../data/release';
@@ -76,10 +77,10 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
       <div class="wrap">
         <span>{t.news} <a href={url('changelog', lang)}>{t.newsText}</a></span>
         <details class="languages">
-          <summary><span class="sr">{t.language}: </span>{languageNames[lang]}<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg></summary>
+          <summary><span class="sr">{t.language}: </span><Flag lang={lang} />{languageNames[lang]}<svg class="arrow" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg></summary>
           <ul>
             {langs.map((l) => (
-              <li><a href={url(page ?? 'home', l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{languageNames[l]}</a></li>
+              <li><a href={url(page ?? 'home', l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}><Flag lang={l} />{languageNames[l]}</a></li>
             ))}
           </ul>
         </details>
@@ -128,9 +129,9 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
   .languages summary { display: flex; align-items: center; gap: 9px; min-height: 48px; cursor: pointer; list-style: none; }
   .languages summary::-webkit-details-marker { display: none; }
   .languages summary:hover { color: var(--orange); }
-  .languages[open] svg { transform: scaleY(-1); }
+  .languages[open] .arrow { transform: scaleY(-1); }
   .languages ul { position: absolute; z-index: 5; top: 100%; right: 0; min-width: 170px; margin: 0; padding: 8px; list-style: none; background: #fff; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 14px 30px rgb(0 0 0 / .3); }
-  .languages a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+  .languages a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 6px; color: var(--ink); text-decoration: none; }
   .languages a:hover { background: var(--soft); }
   .languages a[aria-current] { color: var(--rust); font-weight: 600; }
   footer { background: var(--canvas); color: #fff; padding: 64px var(--gutter) 36px; border-top: 1px solid var(--line); }

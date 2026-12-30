@@ -51,6 +51,13 @@ pre { margin: 0; overflow-x: auto; background: var(--canvas); color: #e6e8ec; pa
 .btn.ghost:hover { background: rgb(127 127 127 / .18); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
+/* a part that opens and closes */
+.fold > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 600 18px/1.25 var(--head); cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: ''; flex: none; width: 8px; height: 8px; margin: 0 3px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); }
+.fold[open] > summary::before { transform: rotate(45deg); }
+.fold > summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+
 /* the heading of every page except the first */
 .page-head { background-color: var(--canvas); color: #fff; padding: clamp(44px, 6vw, 84px) var(--gutter); }
 .page-head h1 { font-size: clamp(36px, 4.6vw, 56px); }

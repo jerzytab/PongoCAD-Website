@@ -18,7 +18,7 @@ const day = (date: string) => new Date(date).toLocaleDateString(lang === 'pl' ? 
       {changelog.map((v) => (
         <VersionEntry id={`v${v.number}`} number={v.number} name={v.name} now={!v.date} state={v.date ? `${t.released} ${day(v.date)}` : t.soon}>
           <p>{v.intro[lang]}</p>
-          <details class="changes">
+          <details class="fold changes">
             <summary><span class="show">{t.show} ({v.groups.reduce((sum, group) => sum + group.changes.length, 0)})</span><span class="hide">{t.hide}</span></summary>
             {v.groups.map((group) => (
               <>
@@ -43,11 +43,6 @@ const day = (date: string) => new Date(date).toLocaleDateString(lang === 'pl' ? 
   dd { margin: 0; opacity: .82; }
   .links { margin-top: 28px; }
   .changes { margin-top: 18px; }
-  summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 600 18px/1.2 var(--head); cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary::before { content: ''; width: 8px; height: 8px; margin: 0 3px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); }
-  [open] > summary::before { transform: rotate(45deg); }
-  summary:hover { text-decoration: underline; text-underline-offset: 4px; }
   .hide, [open] > summary .show { display: none; }
   [open] > summary .hide { display: inline; }
   .changes .group { margin-top: 18px; }

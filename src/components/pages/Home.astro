@@ -9,14 +9,15 @@ import SheetArt from '../art/SheetArt.astro';
 import CommandDemo from '../CommandDemo.vue';
 import { doc, github, marketplace, url, type Lang } from '../../data/site';
 import { release } from '../../data/release';
+import { changelog } from '../../data/changelog';
 const { lang } = Astro.props as { lang: Lang };
 
 const t = {
   pl: {
     title: 'PongoCAD – wolny program CAD do rysunków 2D',
     description: 'PongoCAD to darmowy i otwarty program CAD 2D na Windows i Linuksa: plany, detale, schematy i mapy, z poleceniami po polsku.',
-    h1: 'Wolny program CAD do rysunków 2D',
-    lead: 'Do planów, detali, schematów i map. Bez konta i bez opłat, a rysunki zostają na Twoim komputerze.',
+    h1: 'Otwarty CAD do rysunków 2D',
+    lead: 'Darmowy program CAD 2D do planów, detali, schematów i map. Bez konta, a rysunki zostają na Twoim komputerze.',
     get: 'Pobierz PongoCAD', first: 'Pierwszy rysunek', systems: `Wersja ${release.version} na Windows i Linuksa`,
     shot: 'Okno PongoCAD z rzutem mieszkania, wymiarami i tabelą pomieszczeń', id: 'mozliwosci',
     script: '"""Rząd zwymiarowanych otworów."""\nimport pongocad as pc\n\n@pc.command("OTWORY")\ndef holes(count: int = 5, spacing: float = 20.0):\n    start = pc.ask_point("Pierwszy otwór")\n    layer = pc.layers.ensure("Otwory", color="red")\n    for i in range(count):\n        pc.add_circle(start + (i * spacing, 0), 4, layer=layer)',
@@ -28,6 +29,15 @@ const t = {
       ['Tylko 2D', 'PongoCAD powstaje do rysunków płaskich. Trzeci wymiar nie jest planowany.'],
     ],
     roadmap: 'Zobacz, co będzie dalej',
+    newsTitle: 'Co nowego', newsSoon: 'Gotowe w wersji, która dopiero powstaje:', newsOut: 'Najnowsze zmiany w wersji', allNews: 'Cały dziennik zmian',
+    askTitle: 'Pytania i odpowiedzi',
+    ask: [
+      ['Czy mogę używać PongoCAD w pracy?', 'Tak, za darmo, także w firmie. Licencja GNU GPL na to pozwala, a Twoje rysunki należą do Ciebie.'],
+      ['Czy otworzy pliki DWG?', 'Jeszcze nie. Zapisz rysunek w drugim programie jako DXF, a PongoCAD go otworzy. Obsługa DWG jest w planie wersji 0.2.'],
+      ['Czy potrzebuję konta albo internetu?', 'Nie. Program działa bez konta i bez internetu. Połączenia potrzebują tylko Marketplace, czat AI, jeśli go włączysz, i linki, które klikniesz.'],
+      ['Czy działa na macOS?', 'Nie, wersje do pobrania są tylko na Windows i Linuksa.'],
+      ['Czym różni się od AutoCAD-a?', 'Wiele poleceń i skrótów jest podobnych, więc łatwo zacząć. PongoCAD jest darmowy i otwarty, ale młodszy, rysuje tylko w 2D i nie otwiera jeszcze DWG. To niezależny projekt, niezwiązany z firmą Autodesk.'],
+    ],
     openTitle: 'Wolny i otwarty, na zawsze',
     open: 'PongoCAD jest na licencji GNU GPL w wersji 3 lub nowszej. Możesz go używać także w pracy, przekazywać innym i zmieniać. Nie ma w nim reklam ani telemetrii.',
     privacy: 'Co PongoCAD zapisuje i wysyła', source: 'Kod na GitHubie', help: 'Jak pomóc',
@@ -35,8 +45,8 @@ const t = {
   en: {
     title: 'PongoCAD – free CAD for 2D drawings',
     description: 'PongoCAD is a free and open-source 2D CAD program for Windows and Linux: plans, details, diagrams and maps.',
-    h1: 'Free CAD for 2D drawings',
-    lead: 'For plans, details, diagrams and maps. No account, nothing to pay, and your drawings stay on your computer.',
+    h1: 'Open source for CAD',
+    lead: 'A free 2D CAD program for plans, details, diagrams and maps. No account, and your drawings stay on your computer.',
     get: 'Download PongoCAD', first: 'Your first drawing', systems: `Version ${release.version} for Windows and Linux`,
     shot: 'The PongoCAD window with a plan of a flat, dimensions and a table of rooms', id: 'features',
     script: '"""A row of holes with dimensions."""\nimport pongocad as pc\n\n@pc.command("HOLES")\ndef holes(count: int = 5, spacing: float = 20.0):\n    start = pc.ask_point("First hole")\n    layer = pc.layers.ensure("Holes", color="red")\n    for i in range(count):\n        pc.add_circle(start + (i * spacing, 0), 4, layer=layer)',
@@ -48,11 +58,24 @@ const t = {
       ['2D only', 'PongoCAD is made for flat drawings. 3D is not planned.'],
     ],
     roadmap: 'See what comes next',
+    newsTitle: 'What is new', newsSoon: 'Ready in the version still being made:', newsOut: 'The latest changes in version', allNews: 'The whole changelog',
+    askTitle: 'Questions and answers',
+    ask: [
+      ['May I use PongoCAD at work?', 'Yes, for free, also in a company. The GNU GPL allows it, and your drawings belong to you.'],
+      ['Does it open DWG files?', 'Not yet. Save the drawing as DXF in the other program, and PongoCAD will open it. DWG is planned for version 0.2.'],
+      ['Do I need an account or the internet?', 'No. The program works without an account and offline. Only the Marketplace, the AI chat, if you turn it on, and links that you click need a connection.'],
+      ['Does it work on macOS?', 'No, the versions to download are only for Windows and Linux.'],
+      ['How is it different from AutoCAD?', 'Many commands and shortcuts are similar, so it is easy to start. PongoCAD is free and open, but younger, draws only in 2D and does not open DWG yet. It is an independent project, not connected with Autodesk.'],
+    ],
     openTitle: 'Free and open, for good',
     open: 'PongoCAD is under the GNU GPL, version 3 or later. You may use it, also at work, share it and change it. It has no advertisements and no telemetry.',
     privacy: 'What PongoCAD keeps and sends', source: 'Code on GitHub', help: 'How to help',
   },
 }[lang];
+
+// The last three entries of the first group of the newest version.
+const latest = changelog[0]!;
+const news = latest.groups[0]!.changes.slice(-3).reverse();
 
 const features = {
   pl: [
@@ -141,11 +164,27 @@ const features = {
     ))}
   </div>
 
+  <section class="band soft">
+    <div class="wrap">
+      <h2>{t.newsTitle}</h2>
+      <p class="lead">{latest.date ? t.newsOut : t.newsSoon} {latest.number} {lang === 'pl' ? `„${latest.name}”` : `“${latest.name}”`}</p>
+      <div class="grid3">{news.map((c) => <div><h3>{c.title[lang]}</h3><p>{c.text[lang]}</p></div>)}</div>
+      <p class="more"><a href={url('changelog', lang)}>{t.allNews}</a></p>
+    </div>
+  </section>
+
   <section class="band status">
     <div class="wrap">
       <h2>{t.statusTitle}</h2>
       <div class="grid3">{t.status.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}</div>
       <p class="more"><a href={url('roadmap', lang)}>{t.roadmap}</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap open">
+      <h2>{t.askTitle}</h2>
+      <div>{t.ask.map(([question, answer]) => <details class="fold ask"><summary>{question}</summary><p>{answer}</p></details>)}</div>
     </div>
   </section>
 
@@ -185,6 +224,9 @@ const features = {
   .status { background: var(--yellow); }
   .status .grid3 p { color: #3a3011; }
   .status a { color: var(--ink); font-weight: 600; }
+  .ask { border-bottom: 1px solid var(--rule); padding-block: 6px; }
+  .ask summary { font-size: 21px; }
+  .ask p { margin: 4px 0 14px 28px; color: var(--muted); }
   .more { margin: 28px 0 0; }
   .open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 60px; }
   @media (max-width: 900px) {
