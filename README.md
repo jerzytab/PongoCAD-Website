@@ -1,30 +1,179 @@
-# PongoCAD website
+# 🦧 PongoCAD Website
 
-The website of [PongoCAD](https://github.com/jerzytab/PongoCAD), a free and open-source 2D CAD program.
-Made with [Astro](https://astro.build) and [Vue](https://vuejs.org), in Polish (`/`) and English (`/en/`).
+[![Release of PongoCAD](https://img.shields.io/github/v/release/jerzytab/PongoCAD?label=PongoCAD&color=b5421a)](https://github.com/jerzytab/PongoCAD/releases)
+[![Astro 7](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
+[![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![Languages: Polish and English](https://img.shields.io/badge/languages-Polski%20%7C%20English-3574F0)](#-languages)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 
-```
+![The home page: Free CAD for 2D drawings, beside the window of PongoCAD](./img/pongocad-website.webp)
+
+> ## 👋 Welcome!
+>
+> **This repository holds the source code of the website of PongoCAD**, a free and open-source 2D CAD program for
+> Windows and Linux.
+>
+> Here you will find everything you need to **build, change and improve** the website.
+>
+> ### ⚠️ Looking for the program?
+>
+> **This repository is _only_ for the website.** The other parts of the project have their own:
+>
+> - [PongoCAD](https://gitea.jerzytab.pl/jerzytab/PongoCAD) ([GitHub](https://github.com/jerzytab/PongoCAD)) – the program itself
+> - [PongoCAD-Marketplace](https://gitea.jerzytab.pl/jerzytab/PongoCAD-Marketplace) – packages of symbols and scripts
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 📖 Table of Contents
+
+<details open="open">
+  <summary>Table of Contents</summary>
+  <ol>
+    <li><a href="#-project-overview">🚀 Project Overview</a></li>
+    <li><a href="#-license">📜 License</a></li>
+    <li><a href="#-getting-started">🧑‍💻 Getting Started</a></li>
+    <li><a href="#-folder-structure">📂 Folder Structure</a></li>
+    <li><a href="#-after-a-release-of-pongocad">📦 After a Release of PongoCAD</a></li>
+    <li><a href="#-languages">🌍 Languages</a></li>
+    <li><a href="#-publishing">🚢 Publishing</a></li>
+    <li><a href="#-branches">🌿 Branches</a></li>
+    <li><a href="#-contributing">✨ Contributing</a></li>
+    <li><a href="#-have-questions">🙋 Have Questions?</a></li>
+    <li><a href="#-contributors">🤝 Contributors</a></li>
+  </ol>
+</details>
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 🚀 Project Overview
+
+![Three pages: first steps with a command line, download and roadmap](./img/pages.webp)
+
+| Page | Polish | English | What is there |
+| :--- | :--- | :--- | :--- |
+| 🏠 Home | `/` | `/en/` | What the program can do, with drawings |
+| 📥 Download | `/pobierz/` | `/en/download/` | Files for every system, chosen by the system of the visitor |
+| 📐 First steps | `/pierwsze-kroki/` | `/en/first-steps/` | A command line that really draws, and more commands |
+| 🗺️ Roadmap | `/plan-rozwoju/` | `/en/roadmap/` | Versions, and what is already done |
+| 💬 Community | `/spolecznosc/` | `/en/community/` | How to report a problem and how to help |
+
+The pages are plain HTML made by Astro. Vue runs only where something moves: the menu, the choice of the system and
+the command line.
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 📜 License
+
+This website is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
+
+PongoCAD itself has a different license, the
+[GNU GPL, version 3 or later](https://github.com/jerzytab/PongoCAD/blob/main/LICENSE).
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 🧑‍💻 Getting Started
+
+You need [Node.js](https://nodejs.org) 22.23.4 or newer.
+
+```bash
 npm install
-npm run dev       # http://localhost:4321
-npm run build     # checks the types and writes the site to dist/
+npm run dev
 ```
 
-`dist/` holds plain static files for any web server.
+The website then waits at <http://localhost:4321> and refreshes itself after every change.
 
-| Variable | Use |
+| Command | What it does |
 | :--- | :--- |
-| `SITE_URL` | public address, turns on canonical and language links |
-| `BASE_PATH` | only when the site is in a subfolder, such as `/PongoCAD-Website` |
+| `npm run dev` | Starts the website on your computer |
+| `npm run build` | Checks the types and writes the finished website to `dist/` |
+| `npm run preview` | Shows the finished website from `dist/` |
 
-## Where things are
+![-----------------------------------------------------](./img/orange-gradient.png)
 
-- `src/data/release.ts`: version, files, sizes and SHA-256 sums. **Change it after every release.**
-- `src/data/site.ts`: addresses of pages, menu and links to repositories
-- `src/components/pages/`: pages, each with its texts in both languages
-- `src/components/*.vue`: the interactive parts: menu, choice of the system, command line
-- `src/components/art/`: drawings (SVG)
+## 📂 Folder Structure
 
-## Branches
+```plaintext
+PongoCAD-Website/
+  ├── 🖼️  img/                  # Images of this README
+  ├── 📄  public/               # Files served as they are (icon, logo)
+  ├── 💻  src/
+  │   ├── 🖼️  assets/           # Images that Astro makes smaller
+  │   ├── 🧩  components/       # Interactive parts in Vue
+  │   │   ├── 📐  art/          # Drawings (SVG)
+  │   │   └── 📄  pages/        # Pages, each with its texts in both languages
+  │   ├── 🗄️  data/
+  │   │   ├── 📦  release.ts    # Version, files, sizes and SHA-256 sums
+  │   │   └── 🔗  site.ts       # Addresses of pages, menu, links to repositories
+  │   ├── 🧱  layouts/          # Header, footer and everything around a page
+  │   ├── 🧭  pages/            # Makes the addresses of both languages
+  │   └── 🎨  styles/           # Colours, type and shared styles
+  ├── ⚙️  astro.config.mjs      # Configuration of Astro
+  ├── 📜  LICENSE               # License of the website
+  └── 📋  package.json          # Commands and dependencies
+```
 
-The repository follows git flow, like PongoCAD itself: work goes on in `development`, and `main` holds released
-versions only. It is empty until the first one.
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 📦 After a Release of PongoCAD
+
+1. Change the version, name, date, files, sizes and SHA-256 sums in [`src/data/release.ts`](./src/data/release.ts).
+2. Mark what is done in [`src/components/pages/Roadmap.astro`](./src/components/pages/Roadmap.astro).
+3. If the window of the program looks different, replace
+   [`src/assets/pongocad-window.png`](./src/assets/pongocad-window.png).
+4. Check the "young program" part of [`src/components/pages/Home.astro`](./src/components/pages/Home.astro): it says
+   what PongoCAD cannot do yet.
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 🌍 Languages
+
+Polish is the default language and lives at `/`, English at `/en/`. The texts of a page are in its file, in the parts
+`pl` and `en`, so both are changed in one place. Names of commands have to be the ones the program really uses.
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 🚢 Publishing
+
+`npm run build` writes ordinary static files to `dist/`. Any web server can serve them.
+
+| Variable | When to set it |
+| :--- | :--- |
+| `SITE_URL` | The public address. It turns on the canonical and language links for search engines |
+| `BASE_PATH` | Only when the website is in a subfolder, such as `/PongoCAD-Website` |
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 🌿 Branches
+
+The repository follows git flow, like PongoCAD itself:
+
+- `development` is where work goes on; send changes here
+- `main` holds released versions only, and appears with the first one
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## ✨ Contributing
+
+Corrections of texts are as welcome as code. Start a branch from `development`, keep one change in one pull request and
+run `npm run build` before you send it. The
+[guide for contributors](https://github.com/jerzytab/PongoCAD/blob/main/CONTRIBUTING.md) and the
+[code of conduct](https://github.com/jerzytab/PongoCAD/blob/main/CODE_OF_CONDUCT.md) of PongoCAD apply here too.
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 🙋 Have Questions?
+
+About the website: open an [issue here](https://gitea.jerzytab.pl/jerzytab/PongoCAD-Website/issues).
+About the program: open an [issue of PongoCAD](https://github.com/jerzytab/PongoCAD/issues).
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## 🤝 Contributors
+
+- [Krzysztof Łągiewczyk](https://gitea.jerzytab.pl/jerzytab) – author of PongoCAD and of this website
+
+The layout of the website and of this README was inspired by [QGIS](https://github.com/qgis/QGIS-Website).
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+Made with 🧡 for everybody who draws.
