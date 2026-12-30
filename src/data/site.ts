@@ -1,5 +1,5 @@
 export type Lang = 'pl' | 'en';
-export type PageId = 'home' | 'overview' | 'changelog' | 'download' | 'start' | 'roadmap' | 'community';
+export type PageId = 'home' | 'overview' | 'changelog' | 'download' | 'start' | 'docs' | 'roadmap' | 'community';
 
 export const langs: Lang[] = ['pl', 'en'];
 export const languageNames: Record<Lang, string> = { pl: 'Polski', en: 'English' };
@@ -11,6 +11,7 @@ export const paths: Record<PageId, Record<Lang, string>> = {
   changelog: { pl: 'dziennik-zmian', en: 'en/changelog' },
   download: { pl: 'pobierz', en: 'en/download' },
   start: { pl: 'pierwsze-kroki', en: 'en/first-steps' },
+  docs: { pl: 'dokumentacja', en: 'en/documentation' },
   roadmap: { pl: 'plan-rozwoju', en: 'en/roadmap' },
   community: { pl: 'spolecznosc', en: 'en/community' },
 };
@@ -34,6 +35,7 @@ export const labels: Record<Exclude<PageId, 'home'>, Record<Lang, string>> = {
   changelog: { pl: 'Dziennik zmian', en: 'Changelog' },
   download: { pl: 'Pobierz', en: 'Download' },
   start: { pl: 'Pierwsze kroki', en: 'First steps' },
+  docs: { pl: 'Dokumentacja', en: 'Documentation' },
   roadmap: { pl: 'Plan rozwoju', en: 'Roadmap' },
   community: { pl: 'Społeczność', en: 'Community' },
 };
@@ -57,6 +59,7 @@ export function menu(lang: Lang, current?: PageId): (NavLink | NavGroup)[] {
       ],
     },
     link('start'),
+    link('docs'),
     link('community'),
   ];
 }

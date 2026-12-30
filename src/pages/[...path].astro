@@ -1,6 +1,7 @@
 ---
 import Changelog from '../components/pages/Changelog.astro';
 import Community from '../components/pages/Community.astro';
+import Docs from '../components/pages/Docs.astro';
 import Download from '../components/pages/Download.astro';
 import Home from '../components/pages/Home.astro';
 import Overview from '../components/pages/Overview.astro';
@@ -14,6 +15,6 @@ export function getStaticPaths() {
   );
 }
 const { page, lang } = Astro.props as { page: PageId; lang: Lang };
-const Page = { home: Home, overview: Overview, changelog: Changelog, download: Download, start: Start, roadmap: Roadmap, community: Community }[page];
+const Page = { home: Home, overview: Overview, changelog: Changelog, download: Download, start: Start, docs: Docs, roadmap: Roadmap, community: Community }[page];
 ---
 <Page lang={lang} />

@@ -6,6 +6,7 @@ import BlocksArt from '../art/BlocksArt.astro';
 import HolesArt from '../art/HolesArt.astro';
 import PlanArt from '../art/PlanArt.astro';
 import SheetArt from '../art/SheetArt.astro';
+import SystemIcon from '../art/SystemIcon.astro';
 import CommandDemo from '../CommandDemo.vue';
 import { doc, github, marketplace, url, type Lang } from '../../data/site';
 import { release } from '../../data/release';
@@ -18,7 +19,7 @@ const t = {
     description: 'PongoCAD to darmowy i otwarty program CAD 2D na Windows i Linuksa: plany, detale, schematy i mapy, z poleceniami po polsku.',
     h1: 'Otwarty CAD do rysunków 2D',
     lead: 'Darmowy program CAD 2D do planów, detali, schematów i map. Bez konta, a rysunki zostają na Twoim komputerze.',
-    get: 'Pobierz PongoCAD', first: 'Pierwszy rysunek', systems: `Wersja ${release.version} na Windows i Linuksa`,
+    get: 'Pobierz PongoCAD', whatsNew: 'Zobacz, co nowego w wersji', systems: 'Dostępne systemy',
     shot: 'Okno PongoCAD z rzutem mieszkania, wymiarami i tabelą pomieszczeń', id: 'mozliwosci',
     script: '"""Rząd zwymiarowanych otworów."""\nimport pongocad as pc\n\n@pc.command("OTWORY")\ndef holes(count: int = 5, spacing: float = 20.0):\n    start = pc.ask_point("Pierwszy otwór")\n    layer = pc.layers.ensure("Otwory", color="red")\n    for i in range(count):\n        pc.add_circle(start + (i * spacing, 0), 4, layer=layer)',
     scriptNote: 'To skrócony przykład. Pełny skrypt dodaje też wymiary i tabelę:', scriptLink: 'zobacz otwory.py',
@@ -38,8 +39,8 @@ const t = {
       ['Czy działa na macOS?', 'Nie, wersje do pobrania są tylko na Windows i Linuksa.'],
       ['Czym różni się od AutoCAD-a?', 'Wiele poleceń i skrótów jest podobnych, więc łatwo zacząć. PongoCAD jest darmowy i otwarty, ale młodszy, rysuje tylko w 2D i nie otwiera jeszcze DWG. To niezależny projekt, niezwiązany z firmą Autodesk.'],
     ],
-    openTitle: 'Wolny i otwarty, na zawsze',
-    open: 'PongoCAD jest na licencji GNU GPL w wersji 3 lub nowszej. Możesz go używać także w pracy, przekazywać innym i zmieniać. Nie ma w nim reklam ani telemetrii.',
+    openTitle: 'Masz pomysł? Narysuj go.',
+    open: 'PongoCAD jest wolny i otwarty, na licencji GNU GPL w wersji 3 lub nowszej. Możesz go używać także w pracy, przekazywać innym i zmieniać. Nie ma w nim reklam ani telemetrii.',
     privacy: 'Co PongoCAD zapisuje i wysyła', source: 'Kod na GitHubie', help: 'Jak pomóc',
   },
   en: {
@@ -47,7 +48,7 @@ const t = {
     description: 'PongoCAD is a free and open-source 2D CAD program for Windows and Linux: plans, details, diagrams and maps.',
     h1: 'Open source for CAD',
     lead: 'A free 2D CAD program for plans, details, diagrams and maps. No account, and your drawings stay on your computer.',
-    get: 'Download PongoCAD', first: 'Your first drawing', systems: `Version ${release.version} for Windows and Linux`,
+    get: 'Download PongoCAD', whatsNew: "See what's new in version", systems: 'Available systems',
     shot: 'The PongoCAD window with a plan of a flat, dimensions and a table of rooms', id: 'features',
     script: '"""A row of holes with dimensions."""\nimport pongocad as pc\n\n@pc.command("HOLES")\ndef holes(count: int = 5, spacing: float = 20.0):\n    start = pc.ask_point("First hole")\n    layer = pc.layers.ensure("Holes", color="red")\n    for i in range(count):\n        pc.add_circle(start + (i * spacing, 0), 4, layer=layer)',
     scriptNote: 'This is a shortened example. The full script also adds the dimensions and the table:', scriptLink: 'see otwory.py (in Polish)',
@@ -67,14 +68,16 @@ const t = {
       ['Does it work on macOS?', 'No, the versions to download are only for Windows and Linux.'],
       ['How is it different from AutoCAD?', 'Many commands and shortcuts are similar, so it is easy to start. PongoCAD is free and open, but younger, draws only in 2D and does not open DWG yet. It is an independent project, not connected with Autodesk.'],
     ],
-    openTitle: 'Free and open, for good',
-    open: 'PongoCAD is under the GNU GPL, version 3 or later. You may use it, also at work, share it and change it. It has no advertisements and no telemetry.',
+    openTitle: 'Have an idea? Draw it.',
+    open: 'PongoCAD is free and open, under the GNU GPL, version 3 or later. You may use it, also at work, share it and change it. It has no advertisements and no telemetry.',
     privacy: 'What PongoCAD keeps and sends', source: 'Code on GitHub', help: 'How to help',
   },
 }[lang];
 
 // The last three entries of the first group of the newest version.
 const latest = changelog[0]!;
+/** The version that can be downloaded. */
+const released = changelog.find((v) => v.date === release.date)!;
 const news = latest.groups[0]!.changes.slice(-3).reverse();
 
 const features = {
@@ -83,7 +86,7 @@ const features = {
       ['Wszystkie podstawowe kształty', 'Linie, polilinie, okręgi, łuki, elipsy, splajny, kreskowania i gradienty.'],
       ['Punkty charakterystyczne', 'Kursor sam trafia w końce, środki, przecięcia i styczne.'],
       ['Więzy', 'Równoległe zostaje równoległe, a wymiar może sterować kształtem.']] },
-    { art: 'plan', title: 'Opisuj rysunek', text: 'Wymiary mogą podążać za obiektami, które mierzą, a powierzchnia pokoju sama się poprawi, gdy przesuniesz ścianę.', points: [
+    { art: 'plan', title: 'Wymiary, które nadążają za zmianami', text: 'Wymiary mogą podążać za obiektami, które mierzą, a powierzchnia pokoju sama się poprawi, gdy przesuniesz ścianę.', points: [
       ['Wymiary i odnośniki', 'W stylach, które ustalisz raz dla całego rysunku.'],
       ['Tabele z formułami', 'Zestawienia, które liczą się same.'],
       ['Pola', 'Teksty, które same się aktualizują, na przykład powierzchnia.']] },
@@ -91,7 +94,7 @@ const features = {
       ['Bloki z parametrami', 'Atrybuty, zmienne wymiary i kilka wyglądów jednego bloku.'],
       ['Podkłady', 'Inne rysunki i obrazy umieszczone pod Twoim rysunkiem.'],
       ['Marketplace', 'Biblioteka symboli, między innymi znaki polskiej mapy BDOT500.']] },
-    { art: 'sheet', title: 'Drukuj i wymieniaj się', text: 'Ułóż na arkuszu kilka widoków tego samego rysunku, każdy w swojej skali.', points: [
+    { art: 'sheet', title: 'Z ekranu na papier', text: 'Ułóż na arkuszu kilka widoków tego samego rysunku, każdy w swojej skali.', points: [
       ['Druk i PDF', 'Pojedyncze arkusze albo wszystkie w jednym pliku.'],
       ['DXF', 'Otwieranie i zapisywanie, do wymiany z AutoCAD-em i innymi programami.'],
       ['Małe pliki .pongo', 'Własny format, który zachowuje wszystko, co jest w rysunku.']] },
@@ -105,7 +108,7 @@ const features = {
       ['All the basic shapes', 'Lines, polylines, circles, arcs, ellipses, splines, hatches and gradients.'],
       ['Snapping', 'The cursor finds ends, middles, intersections and tangents by itself.'],
       ['Constraints', 'Parallel stays parallel, and a dimension can drive the shape.']] },
-    { art: 'plan', title: 'Describe the drawing', text: 'Dimensions can follow the objects they measure, and the area of a room corrects itself when you move a wall.', points: [
+    { art: 'plan', title: 'Dimensions that keep up with changes', text: 'Dimensions can follow the objects they measure, and the area of a room corrects itself when you move a wall.', points: [
       ['Dimensions and leaders', 'In styles that you set once for the whole drawing.'],
       ['Tables with formulas', 'Lists that do their own sums.'],
       ['Fields', 'Texts that update themselves, such as an area.']] },
@@ -113,7 +116,7 @@ const features = {
       ['Blocks with parameters', 'Attributes, adjustable sizes and several looks of one block.'],
       ['Underlays', 'Other drawings and images placed under yours.'],
       ['Marketplace', 'A library of symbols, among them the signs of the Polish BDOT500 map.']] },
-    { art: 'sheet', title: 'Print and exchange', text: 'Put several views of the same drawing on a sheet, each in its own scale.', points: [
+    { art: 'sheet', title: 'From the screen to paper', text: 'Put several views of the same drawing on a sheet, each in its own scale.', points: [
       ['Printing and PDF', 'Single sheets, or all of them in one file.'],
       ['DXF', 'Opening and saving, to exchange drawings with AutoCAD and other programs.'],
       ['Small .pongo files', 'Its own format, which keeps everything that is in the drawing.']] },
@@ -132,9 +135,12 @@ const features = {
         <p class="lead">{t.lead}</p>
         <div class="actions">
           <a class="btn" href={url('download', lang)}>{t.get}</a>
-          <a class="btn ghost" href={url('start', lang)}>{t.first}</a>
+          <a class="btn ghost" href={`${url('changelog', lang)}#v${released.number}`}>{t.whatsNew} {released.number}</a>
         </div>
-        <p class="systems">{t.systems}</p>
+        <ul class="systems" aria-label={t.systems}>
+          <li><SystemIcon system="windows" />Windows</li>
+          <li><SystemIcon system="linux" />GNU/Linux</li>
+        </ul>
       </div>
       <div class="shot"><Image src={windowShot} alt={t.shot} widths={[640, 960, 1500]} sizes="(max-width: 900px) 95vw, 1000px" loading="eager" fetchpriority="high" /></div>
     </div>
@@ -209,7 +215,10 @@ const features = {
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
   .hero .lead, .dark .lead { color: #c6cad2; }
   .hero .actions { margin-top: 28px; }
-  .systems { margin: 18px 0 0; color: #a7adb8; }
+  .hero .btn { padding-inline: 17px; }
+  .systems { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 30px 0 0; padding: 0; list-style: none; color: #d3d6dc; font-size: 19px; }
+  .systems li { display: flex; align-items: center; gap: 11px; }
+  .systems li + li::before { content: '·'; margin: 0 5px 0 16px; }
   /* the window runs off the right edge of the page */
   .shot { width: max(100%, 860px); }
   .shot :global(img) { width: 100%; border-radius: 8px; border: 1px solid #50545d; box-shadow: 0 24px 60px rgb(0 0 0 / .5); }

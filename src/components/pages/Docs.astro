@@ -1,0 +1,243 @@
+---
+import Base from '../../layouts/Base.astro';
+import HelpText from '../HelpText.astro';
+import help from '../../data/help.json';
+import { release } from '../../data/release';
+import { doc, github, url, type Lang } from '../../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const total = help.commands.length;
+const folder = (path: string) => `${github}/tree/main/${path}`;
+const t = {
+  pl: {
+    title: 'Dokumentacja', description: `Opis ${total} poleceń PongoCAD, wpisywanie punktów, skróty klawiszowe i materiały dla programistów.`,
+    lead: `Wszystkie polecenia krok po kroku. Ten sam opis masz w programie po naciśnięciu F1. Dotyczy wersji ${release.version}.`,
+    search: 'Szukaj polecenia', hint: 'np. PRZETNIJ, TRIM albo wymiar', none: 'Nic nie pasuje. Spróbuj innego słowa.', found: 'Znalezione polecenia:',
+    basics: 'Podstawy', commands: 'Polecenia', keys: 'Skróty klawiszowe', more: 'Dla programistów i ciekawych',
+    first: 'Zaczynasz?', firstText: 'Narysuj pierwszy kształt na tej stronie, bez instalowania.', firstLink: 'Pierwsze kroki',
+    short: 'Skrót', key: 'Klawisze', others: 'Także', other: 'Po angielsku', example: 'Przykład',
+    keysText: 'Klawisze możesz zmienić w programie, w oknie polecenia SKRÓTY.', keysShow: 'Pokaż skróty', press: 'Naciśnij', to: 'Aby',
+    cards: [
+      ['Skrypty w Pythonie', 'Gotowe przykłady: otwory, tabliczki, arkusz i wydruk całego folderu.', 'Zobacz skrypty', folder('docs/skrypty')],
+      ['Paczki symboli', 'Znaki mapy BDOT500 i skrypty, które je tworzą. Dobry wzór dla własnej paczki.', 'Zobacz paczki', folder('docs/paczki')],
+      ['Budowanie programu', 'Jak zbudować PongoCAD i jego instalator samodzielnie.', 'Instrukcja', doc('docs/BUILDING.md')],
+      ['Budowa kodu', 'Z jakich części składa się program i jak od siebie zależą.', 'Architektura', doc('docs/architecture.md')],
+      ['Decyzje', 'Dlaczego coś działa tak, a nie inaczej. Każda większa decyzja ma swój opis.', 'Lista decyzji', folder('docs/adr')],
+      ['Prywatność', 'Co program zapisuje na komputerze i co może wysłać.', 'Czytaj', doc('PRIVACY.md')],
+    ],
+    english: 'Dokumenty na GitHubie są po angielsku.',
+  },
+  en: {
+    title: 'Documentation', description: `${total} commands of PongoCAD, typing points, keyboard shortcuts and documents for developers.`,
+    lead: `All the commands, step by step. The program shows the same help when you press F1. For version ${release.version}.`,
+    search: 'Search for a command', hint: 'e.g. TRIM or dimension', none: 'Nothing matches. Try another word.', found: 'Commands found:',
+    basics: 'Basics', commands: 'Commands', keys: 'Keyboard shortcuts', more: 'For developers and the curious',
+    first: 'New here?', firstText: 'Draw your first shape on this website, without installing anything.', firstLink: 'First steps',
+    short: 'Short name', key: 'Keys', others: 'Also', other: 'In Polish', example: 'Example',
+    keysText: 'You can change the keys in the program, in the window of the SHORTCUTS command.', keysShow: 'Show the shortcuts', press: 'Press', to: 'To',
+    cards: [
+      ['Scripts in Python', 'Ready examples: holes, name plates, a sheet and printing a whole folder.', 'See the scripts', folder('docs/skrypty')],
+      ['Packages of symbols', 'Signs of the Polish BDOT500 map and the scripts that make them. A good pattern for your own.', 'See the packages', folder('docs/paczki')],
+      ['Building the program', 'How to build PongoCAD and its installer yourself.', 'Instructions', doc('docs/BUILDING.md')],
+      ['How the code is organized', 'The parts of the program and how they depend on each other.', 'Architecture', doc('docs/architecture.md')],
+      ['Decisions', 'Why things work the way they do. Every larger decision is written down.', 'List of decisions', folder('docs/adr')],
+      ['Privacy', 'What the program keeps on the computer and what it may send.', 'Read', doc('PRIVACY.md')],
+    ],
+    english: '',
+  },
+}[lang];
+const second: Lang = lang === 'pl' ? 'en' : 'pl';
+const groups = [...new Set(help.commands.map((c) => c.group[lang]))].map((name) => ({ name, commands: help.commands.filter((c) => c.group[lang] === name) }));
+const keysOf = new Map(help.keys.map((k) => [k.command, k.keys.join(', ')]));
+const steps = (text: string) => text.split('|');
+/** "typed > typed = what comes out" */
+const example = (text: string) => {
+  const end = text.indexOf(' = ');
+  return { typed: text.slice(0, end).split(' > '), result: text.slice(end + 3) };
+};
+const topicItem = (text: string) => {
+  const at = text.indexOf(' - ');
+  return [text.slice(0, at), text.slice(at + 3)] as const;
+};
+const about = new Map(help.commands.map((c) => [c.id, c.about[lang]]));
+const allNames = (c: (typeof help.commands)[number]) => [c.name.pl, c.name.en, c.short.pl, c.short.en, ...c.others.pl, ...c.others.en].filter(Boolean).join(' ');
+---
+<Base lang={lang} page="docs" title={`${t.title} – PongoCAD`} description={t.description}>
+  <div class="page-head cad-grid">
+    <div class="wrap">
+      <h1>{t.title}</h1><p>{t.lead}</p>
+      <nav aria-label={t.title}><a href="#basics">{t.basics}</a><a href="#commands">{t.commands}</a><a href="#keys">{t.keys}</a><a href="#more">{t.more}</a></nav>
+    </div>
+  </div>
+  <section class="band" id="basics">
+    <div class="wrap">
+      <h2>{t.basics}</h2>
+      <div class="topics">
+        {help.topics.map((topic) => (
+          <details class="fold">
+            <summary>{topic.title[lang]}</summary>
+            <p><HelpText text={topic.about[lang]} lang={lang} /></p>
+            <dl>{steps(topic.items[lang]).map(topicItem).map(([what, meaning]) => <div><dt><HelpText text={what} lang={lang} /></dt><dd><HelpText text={meaning} lang={lang} /></dd></div>)}</dl>
+          </details>
+        ))}
+      </div>
+      <p class="first"><strong>{t.first}</strong> {t.firstText} <a href={url('start', lang)}>{t.firstLink}</a></p>
+    </div>
+  </section>
+  <section class="band soft" id="commands">
+    <div class="wrap">
+      <h2>{t.commands}</h2>
+      <div class="search" hidden>
+        <label for="help-search">{t.search}</label>
+        <input id="help-search" type="search" placeholder={t.hint} autocomplete="off" spellcheck="false" />
+        <p role="status" data-found={t.found} data-none={t.none}></p>
+      </div>
+      {groups.map((group) => (
+        <details class="fold group">
+          <summary>{group.name} <span class="count">{group.commands.length}</span></summary>
+          {group.commands.map((c) => {
+            const made = c.example[lang] && example(c.example[lang]);
+            const facts = [
+              [t.short, c.short[lang]],
+              [t.key, keysOf.get(c.id)],
+              [t.others, c.others[lang].join(', ')],
+              [t.other, c.name[second] !== c.name[lang] && (lang === 'pl' ? `_${c.name.en}` : c.name.pl)],
+            ].filter(([, value]) => value);
+            return (
+              <details class="command" id={c.id.toLowerCase()} data-names={allNames(c)}>
+                <summary><code>{c.name[lang]}</code><span class="about"><HelpText text={c.about[lang]} lang={lang} link={false} /></span></summary>
+                <div class="text">
+                  {steps(c.steps[lang]).length > 1
+                    ? <ol>{steps(c.steps[lang]).map((step) => <li><HelpText text={step} lang={lang} /></li>)}</ol>
+                    : <p><HelpText text={c.steps[lang]} lang={lang} /></p>}
+                  {made && <p><strong>{t.example}:</strong> <span class="typed">{made.typed.map((part) => <kbd><HelpText text={part} lang={lang} link={false} /></kbd>)}</span> {made.result}</p>}
+                  {facts.length > 0 && <p class="facts">{facts.map(([label, value]) => <span>{label}: <b>{value}</b></span>)}</p>}
+                </div>
+              </details>
+            );
+          })}
+        </details>
+      ))}
+    </div>
+  </section>
+  <section class="band" id="keys">
+    <div class="wrap">
+      <h2>{t.keys}</h2>
+      <p>{t.keysText}</p>
+      <details class="fold">
+        <summary>{t.keysShow} <span class="count">{help.keys.length}</span></summary>
+        <table><thead><tr><th>{t.press}</th><th>{t.to}</th></tr></thead>
+          <tbody>{help.keys.map((k) => (
+            <tr><td class="combination">{k.keys.map((one) => <kbd>{one}</kbd>)}</td>
+              <td>{k.command ? <><HelpText text={`{${k.command}}`} lang={lang} /> – <HelpText text={about.get(k.command) ?? ''} lang={lang} link={false} /></> : k.label?.[lang]}</td></tr>
+          ))}</tbody></table>
+      </details>
+    </div>
+  </section>
+  <section class="band soft" id="more">
+    <div class="wrap">
+      <h2>{t.more}</h2>
+      <div class="grid3">{t.cards.map(([title, text, label, href]) => <div><h3>{title}</h3><p>{text}</p><a href={href}>{label}</a></div>)}</div>
+      {t.english && <p class="first">{t.english}</p>}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.search')!;
+  const field = box.querySelector('input')!;
+  const status = box.querySelector<HTMLElement>('[role=status]')!;
+  const groups = [...document.querySelectorAll<HTMLDetailsElement>('.group')];
+  /** "OBRÓĆ" and "obroc" are the same to somebody in a hurry. */
+  const folded = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ł', 'l');
+  const commands = [...document.querySelectorAll<HTMLDetailsElement>('.command')].map((element) => ({
+    element,
+    names: folded(element.dataset.names!).split(' '),
+    about: folded(element.querySelector('.about')!.textContent!),
+  }));
+
+  function search() {
+    const text = folded(field.value.trim()).replace(/^_/, '');
+    const words = text.split(/\s+/);
+    // One or two letters are a short name; in descriptions they would be everywhere.
+    const matches = ({ names, about }: (typeof commands)[number]) =>
+      text.length < 3 ? names.includes(text) : words.every((word) => about.includes(word) || names.some((name) => name.includes(word)));
+    const found = text ? commands.filter(matches) : commands;
+    for (const command of commands) {
+      command.element.hidden = !found.includes(command);
+      command.element.open = !!text && found.length === 1 && found[0] === command;
+    }
+    for (const group of groups) {
+      group.hidden = !group.querySelector('.command:not([hidden])');
+      group.open = !!text;
+    }
+    status.textContent = !text ? '' : found.length ? `${status.dataset.found} ${found.length}` : status.dataset.none!;
+  }
+  /** An address such as #trim opens the command. */
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.matches('.command')) return;
+    if (field.value) {
+      field.value = '';
+      search();
+    }
+    (target as HTMLDetailsElement).open = true;
+    target.closest<HTMLDetailsElement>('.group')!.open = true;
+    target.scrollIntoView();
+  }
+  box.hidden = false;
+  field.addEventListener('input', search);
+  if (field.value) search(); // kept by the browser after going back
+  addEventListener('hashchange', reveal);
+  // The same link clicked again does not change the address.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest?.<HTMLAnchorElement>('a[href^="#"]');
+    if (link && link.hash === location.hash) reveal();
+  });
+  reveal();
+</script>
+
+<style>
+  nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 26px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--orange); font: 600 18px/1.2 var(--head); }
+  nav a:hover { color: #fff; }
+  [hidden] { display: none !important; }
+  .topics { display: grid; gap: 4px; }
+  .topics p { margin: 6px 0 0 24px; }
+  dl { margin: 12px 0 22px 24px; }
+  dl div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 28px; padding: 10px 0; border-top: 1px solid var(--rule); }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  .first { margin: 28px 0 0; }
+  .search { margin-bottom: 26px; }
+  .search label { display: block; margin-bottom: 6px; font: 600 18px/1.3 var(--head); }
+  .search input { width: min(100%, 520px); min-height: 52px; padding: 0 16px; border: 2px solid #8d939f; border-radius: 7px; background: #fff; color: var(--ink); font: 400 18px Barlow, Arial, sans-serif; }
+  .search input::placeholder { color: var(--muted); }
+  .search p { min-height: 1.6em; margin: 8px 0 0; color: var(--muted); }
+  .group { border-top: 1px solid var(--rule); }
+  .group:last-child { border-bottom: 1px solid var(--rule); }
+  .group > summary { display: flex; min-height: 58px; font-size: 22px; }
+  .count { color: var(--muted); font: 400 16px/1 Barlow, Arial, sans-serif; }
+  .group[open] { padding-bottom: 18px; }
+  .command { background: #fff; border: 1px solid var(--rule); margin-top: -1px; }
+  .command > summary { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 2px 20px; padding: 12px 18px; cursor: pointer; list-style: none; }
+  .command > summary::-webkit-details-marker { display: none; }
+  .command > summary:hover { background: #fafafb; }
+  .command > summary code { color: var(--rust); font-weight: 600; overflow-wrap: anywhere; }
+  .command[open] > summary { font-weight: 600; }
+  .text { padding: 4px 18px 20px; }
+  .text ol { margin: 0 0 1em; padding-left: 24px; max-width: 80ch; }
+  .text li { margin-bottom: 5px; }
+  .typed { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-inline: 4px 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 0; color: var(--muted); max-width: none; }
+  .facts b { color: var(--ink); font-weight: 600; }
+  .combination { width: 230px; }
+  .combination kbd { display: inline-block; margin: 0 8px 4px 0; white-space: nowrap; }
+  .grid3 p { margin-bottom: 8px; }
+  @media (min-width: 761px) { .text { padding-left: 298px; } }
+  @media (max-width: 760px) {
+    .command > summary { grid-template-columns: minmax(0, 1fr); }
+    dl { margin-left: 0; }
+    dl div { grid-template-columns: minmax(0, 1fr); }
+    .combination { width: 130px; }
+  }
+</style>

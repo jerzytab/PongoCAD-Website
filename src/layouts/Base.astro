@@ -38,7 +38,7 @@ const t = {
 const to = (id: Exclude<PageId, 'home'>) => [labels[id][lang], url(id, lang)];
 const columns = [
   { title: t.program, links: [to('download'), to('overview'), [t.features, featuresUrl(lang)], to('changelog'), to('roadmap'), ['Marketplace', marketplace]] },
-  { title: t.project, links: [to('start'), to('community'), [t.issues, `${github}/issues`], [t.conduct, doc('CODE_OF_CONDUCT.md')], [t.privacy, doc('PRIVACY.md')], [t.security, doc('SECURITY.md')]] },
+  { title: t.project, links: [to('start'), to('docs'), to('community'), [t.issues, `${github}/issues`], [t.conduct, doc('CODE_OF_CONDUCT.md')], [t.privacy, doc('PRIVACY.md')], [t.security, doc('SECURITY.md')]] },
   { title: t.code, links: [['GitHub', github], ['Gitea', gitea], [t.build, doc('docs/BUILDING.md')], [t.license, doc('LICENSE')], [t.web, websiteRepo]] },
 ];
 const absolute = (path: string) => new URL(path, Astro.site).href;

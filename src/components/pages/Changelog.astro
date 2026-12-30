@@ -36,6 +36,15 @@ const day = (date: string) => new Date(date).toLocaleDateString(lang === 'pl' ? 
     </div>
   </section>
 </Base>
+<script>
+  // A link to a version, such as #v0.1, also opens its changes.
+  const reveal = () => {
+    const changes = document.getElementById(location.hash.slice(1))?.querySelector<HTMLDetailsElement>('.changes');
+    if (changes) changes.open = true;
+  };
+  reveal();
+  addEventListener('hashchange', reveal);
+</script>
 <style>
   .group { margin: 30px 0 14px; font-size: 22px; }
   dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px 40px; }
