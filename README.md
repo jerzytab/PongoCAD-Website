@@ -35,6 +35,7 @@
     <li><a href="#-folder-structure">📂 Folder Structure</a></li>
     <li><a href="#-after-a-release-of-pongocad">📦 After a Release of PongoCAD</a></li>
     <li><a href="#-languages">🌍 Languages</a></li>
+    <li><a href="#️-writing-the-documentation">✍️ Writing the Documentation</a></li>
     <li><a href="#-publishing">🚢 Publishing</a></li>
     <li><a href="#-branches">🌿 Branches</a></li>
     <li><a href="#-contributing">✨ Contributing</a></li>
@@ -55,13 +56,13 @@
 | 📥 Download | `/download/` | `/pl/pobierz/` | Files for every system, chosen by the system of the visitor |
 | 🦧 In brief | `/overview/` | `/pl/w-skrocie/` | Facts, parts, formats and the story of the program |
 | 📐 First steps | `/first-steps/` | `/pl/pierwsze-kroki/` | A command line that really draws, and more commands |
-| 📖 Documentation | `/documentation/` | `/pl/dokumentacja/` | Every command step by step, with a search, and the keyboard shortcuts |
+| 📖 Documentation | `/documentation/` | `/pl/dokumentacja/` | User manual, every command, Python scripts and a developer handbook, with one search |
 | 🗺️ Roadmap | `/roadmap/` | `/pl/plan-rozwoju/` | Versions, and what is already done |
 | 📝 Changelog | `/changelog/` | `/pl/dziennik-zmian/` | What each version brought, also the one in progress |
 | 💬 Community | `/community/` | `/pl/spolecznosc/` | How to report a problem and how to help |
 
-The pages are plain HTML made by Astro. Vue runs only where something moves: the menu, the choice of the system and
-the command line.
+The pages are plain HTML made by Astro. Vue runs only where something moves: the menu, the choice of the system,
+the command line and the search in the documentation.
 
 ![-----------------------------------------------------](./img/orange-gradient.png)
 
@@ -99,14 +100,17 @@ The website then waits at <http://localhost:4321> and refreshes itself after eve
 PongoCAD-Website/
   ├── 🖼️  img/                  # Images of this README
   ├── 📄  public/               # Files served as they are (icon, logo)
-  ├── 🔧  scripts/              # Reads the help of PongoCAD, writes the house as a .pongo file
+  ├── 🔧  scripts/              # Reads the help, the library and the decisions of PongoCAD, writes the house as a .pongo file
   ├── 💻  src/
   │   ├── 🖼️  assets/           # Images that Astro makes smaller
   │   ├── 🧩  components/       # Interactive parts in Vue
   │   │   ├── 📐  art/          # Drawings (SVG)
+  │   │   ├── 📖  docs/         # Parts of the documentation
   │   │   └── 📄  pages/        # Pages, each with its texts in both languages
+  │   ├── 📚  content/docs/     # Chapters of the documentation in Markdown, in en/ and pl/
   │   ├── 🗄️  data/
   │   │   ├── 📝  changelog.ts  # What changed in each version
+  │   │   ├── 📚  docs.ts       # Chapters of the documentation, their order and addresses
   │   │   ├── 📖  help.json     # The help of the program, written by scripts/read-help.mjs
   │   │   ├── 📦  release.ts    # Version, files, sizes and SHA-256 sums
   │   │   └── 🔗  site.ts       # Addresses of pages, menu, links to repositories
@@ -128,9 +132,11 @@ PongoCAD-Website/
 3. Mark what is done in [`src/components/pages/Roadmap.astro`](./src/components/pages/Roadmap.astro).
 4. Read the help of the new version into the documentation, with the folder of the PongoCAD repository:
    `node scripts/read-help.mjs ../PongoCAD v0.2.0`. Do not change `src/data/help.json` by hand.
-5. If the window of the program looks different, write its drawing with `node scripts/write-house.mjs en House.pongo`
+   Then read the Python library and the decisions: `py scripts/read-code.py ../PongoCAD v0.2.0` (`python3` on Linux).
+5. Read the chapters in `src/content/docs` that the new version changes. When DWG opens, `files.md` has to say so.
+6. If the window of the program looks different, write its drawing with `node scripts/write-house.mjs en House.pongo`
    (and `pl Dom.pongo`), open it in PongoCAD and replace the pictures `src/assets/pongocad-window-en.png` and `-pl.png`.
-6. Check the "young program" part of [`src/components/pages/Home.astro`](./src/components/pages/Home.astro): it says
+7. Check the "young program" part of [`src/components/pages/Home.astro`](./src/components/pages/Home.astro): it says
    what PongoCAD cannot do yet.
 
 ![-----------------------------------------------------](./img/orange-gradient.png)
@@ -138,7 +144,22 @@ PongoCAD-Website/
 ## 🌍 Languages
 
 English is the default language and lives at `/`, Polish at `/pl/`. The texts of a page are in its file, in the parts
-`en` and `pl`, so both are changed in one place. Names of commands have to be the ones the program really uses.
+`en` and `pl`, so both are changed in one place. Only the chapters
+of the documentation have a file for each language. Names of commands have to be the ones the program really uses.
+
+![-----------------------------------------------------](./img/orange-gradient.png)
+
+## ✍️ Writing the Documentation
+
+A chapter is a Markdown file in `src/content/docs/en` and another in `pl`. A new one also needs a line in
+[`src/data/docs.ts`](./src/data/docs.ts). In the text you can write:
+
+| You write | You get |
+| :--- | :--- |
+| `{TRIM}` | The command in the language of the page, linked to its description. The build stops if there is no such command |
+| `[layers](doc:manual/layers)` | A link to a chapter; add `#heading` for a part of it |
+| `[download](page:download)` | A link to another page of the website |
+| `[license](repo:LICENSE)` | A link to a file of PongoCAD |
 
 ![-----------------------------------------------------](./img/orange-gradient.png)
 

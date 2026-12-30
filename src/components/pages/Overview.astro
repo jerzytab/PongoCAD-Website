@@ -3,7 +3,8 @@ import { Image } from 'astro:assets';
 import windowEn from '../../assets/pongocad-window-en.png';
 import windowPl from '../../assets/pongocad-window-pl.png';
 import Base from '../../layouts/Base.astro';
-import { doc, featuresUrl, github, marketplace, url, type Lang } from '../../data/site';
+import { doc, featuresUrl, marketplace, url, type Lang } from '../../data/site';
+import { docUrl } from '../../data/docs';
 import { release } from '../../data/release';
 const { lang } = Astro.props as { lang: Lang };
 const gpl = doc('LICENSE');
@@ -16,7 +17,7 @@ const t = {
     whoTitle: 'Dla kogo',
     who: [['Uczysz się lub uczysz innych', 'Rysunku technicznego można uczyć się bez kosztów, w szkole i w domu. Pomoc z przykładami jest w programie, pod F1.'], ['Rysujesz w pracy', 'Małe biuro projektowe albo geodezyjne znajdzie tu znajome polecenia i wymianę plików przez DXF.'], ['Planujesz coś swojego', 'Dom, działkę albo okolicę. Do otwarcia i poprawienia planu nie trzeba kupować licencji.']],
     partsTitle: 'Z czego się składa',
-    parts: [['Program', 'Rysowanie, wymiary, bloki, arkusze i wydruk. Wszystko, czego potrzeba do rysunku, w jednym oknie.', 'Zobacz możliwości', featuresUrl(lang)], ['Marketplace', 'Paczki symboli i skryptów, które instalujesz z programu. Każda jest sprawdzana przed publikacją.', 'Otwórz Marketplace', marketplace], ['Skrypty', 'Własne polecenia w Pythonie, które rysują i liczą za Ciebie.', 'Przykłady', `${github}/tree/main/docs/skrypty`], ['Czat AI', 'Dodatek dla chętnych, domyślnie wyłączony. Wszystko inne działa bez niego.', 'Co i komu wysyła', doc('PRIVACY.md')]],
+    parts: [['Program', 'Rysowanie, wymiary, bloki, arkusze i wydruk. Wszystko, czego potrzeba do rysunku, w jednym oknie.', 'Zobacz możliwości', featuresUrl(lang)], ['Marketplace', 'Paczki symboli i skryptów, które instalujesz z programu. Każda jest sprawdzana przed publikacją.', 'Otwórz Marketplace', marketplace], ['Skrypty', 'Własne polecenia w Pythonie, które rysują i liczą za Ciebie.', 'Przykłady', docUrl('python/start', lang)], ['Czat AI', 'Dodatek dla chętnych, domyślnie wyłączony. Wszystko inne działa bez niego.', 'Co i komu wysyła', doc('PRIVACY.md')]],
     filesTitle: 'Pliki', format: 'Format', what: 'Do czego',
     files: [['.pongo', 'Własny format programu. Zachowuje cały rysunek.'], ['.dxf', 'Wymiana z AutoCAD-em i innymi programami, w obie strony. Czego DXF nie zna, to przepada.'], ['.pdf', 'Gotowe arkusze do druku i wysłania.'], ['.csv', 'Zestawienia bloków, długości i powierzchni do arkusza kalkulacyjnego.'], ['.dwg', 'Jeszcze nie. Jest w planie wersji 0.2.']],
     storyTitle: 'Krótka historia',
@@ -31,7 +32,7 @@ const t = {
     whoTitle: 'Who it is for',
     who: [['You learn or teach', 'Technical drawing can be learned at no cost, at school and at home. Help with examples is in the program, under F1.'], ['You draw at work', 'A small design or surveying office will find familiar commands and an exchange of files through DXF.'], ['You plan something of your own', 'A house, a plot or a neighbourhood. Opening and correcting a plan does not take buying a license.']],
     partsTitle: 'What it is made of',
-    parts: [['The program', 'Drawing, dimensions, blocks, sheets and printing. All that a drawing needs, in one window.', 'See the features', featuresUrl(lang)], ['Marketplace', 'Packages of symbols and scripts that you install from the program. Each is reviewed before it is published.', 'Open the Marketplace', marketplace], ['Scripts', 'Your own commands in Python, which draw and count for you.', 'Examples', `${github}/tree/main/docs/skrypty`], ['AI chat', 'An extra for those who want it, off by default. Everything else works without it.', 'What it sends and to whom', doc('PRIVACY.md')]],
+    parts: [['The program', 'Drawing, dimensions, blocks, sheets and printing. All that a drawing needs, in one window.', 'See the features', featuresUrl(lang)], ['Marketplace', 'Packages of symbols and scripts that you install from the program. Each is reviewed before it is published.', 'Open the Marketplace', marketplace], ['Scripts', 'Your own commands in Python, which draw and count for you.', 'Examples', docUrl('python/start', lang)], ['AI chat', 'An extra for those who want it, off by default. Everything else works without it.', 'What it sends and to whom', doc('PRIVACY.md')]],
     filesTitle: 'Files', format: 'Format', what: 'What it is for',
     files: [['.pongo', 'The program’s own format. It keeps the whole drawing.'], ['.dxf', 'Exchange with AutoCAD and other programs, both ways. What DXF cannot hold is lost.'], ['.pdf', 'Finished sheets to print and send.'], ['.csv', 'Lists of blocks, lengths and areas for a spreadsheet.'], ['.dwg', 'Not yet. It is planned for version 0.2.']],
     storyTitle: 'A short history',

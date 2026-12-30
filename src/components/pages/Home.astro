@@ -10,6 +10,7 @@ import SheetArt from '../art/SheetArt.astro';
 import SystemIcon from '../art/SystemIcon.astro';
 import CommandDemo from '../CommandDemo.vue';
 import { doc, github, marketplace, url, type Lang } from '../../data/site';
+import { docUrl } from '../../data/docs';
 import { release } from '../../data/release';
 import { changelog } from '../../data/changelog';
 const { lang } = Astro.props as { lang: Lang };
@@ -151,7 +152,7 @@ const features = {
         <div class="wrap">
           <div class:list={['pair', { flip: i % 2 }]}>
             <div><h2>{f.title}</h2><p class="lead">{f.text}</p>
-              {f.art === 'holes' && <p>{t.scriptNote} <a href={doc('docs/skrypty/otwory.py')}>{t.scriptLink}</a>.</p>}
+              {f.art === 'holes' && <p>{t.scriptNote} <a href={docUrl('python/start', lang)}>{t.scriptLink}</a>.</p>}
               {f.art === 'blocks' && <p><a href={marketplace}>PongoCAD Marketplace</a></p>}
             </div>
             {f.art === 'demo' ? <CommandDemo client:visible lang={lang} /> : (

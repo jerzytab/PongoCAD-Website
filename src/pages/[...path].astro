@@ -7,14 +7,23 @@ import Home from '../components/pages/Home.astro';
 import Overview from '../components/pages/Overview.astro';
 import Roadmap from '../components/pages/Roadmap.astro';
 import Start from '../components/pages/Start.astro';
+import Api from '../components/docs/Api.astro';
+import Chapter from '../components/docs/Chapter.astro';
+import Commands from '../components/docs/Commands.astro';
+import Decisions from '../components/docs/Decisions.astro';
+import Keys from '../components/docs/Keys.astro';
+import { chapterIds, docPath } from '../data/docs';
 import { langs, paths, type Lang, type PageId } from '../data/site';
 
 export function getStaticPaths() {
-  return (Object.keys(paths) as PageId[]).flatMap((page) =>
-    langs.map((lang) => ({ params: { path: paths[page][lang] || undefined }, props: { page, lang } })),
-  );
+  return langs.flatMap((lang) => [
+    ...(Object.keys(paths) as PageId[]).map((page) => ({ params: { path: paths[page][lang] || undefined }, props: { page, lang } })),
+    ...chapterIds.map((chapter) => ({ params: { path: docPath(chapter, lang) }, props: { page: 'docs', lang, chapter } })),
+  ]);
 }
-const { page, lang } = Astro.props as { page: PageId; lang: Lang };
+const { page, lang, chapter } = Astro.props as { page: PageId; lang: Lang; chapter?: string };
+/** Chapters made from the code of the program; the others are texts. */
+const Made = { 'reference/commands': Commands, 'reference/keys': Keys, 'python/api': Api, 'developer/decisions': Decisions }[chapter ?? ''];
 const Page = { home: Home, overview: Overview, changelog: Changelog, download: Download, start: Start, docs: Docs, roadmap: Roadmap, community: Community }[page];
 ---
-<Page lang={lang} />
+{Made ? <Made lang={lang} /> : chapter ? <Chapter lang={lang} id={chapter} /> : <Page lang={lang} />}

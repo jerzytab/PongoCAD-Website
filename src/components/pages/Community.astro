@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { doc, github, marketplace, type Lang } from '../../data/site';
+import { docUrl } from '../../data/docs';
 const { lang } = Astro.props as { lang: Lang };
 const t = {
   pl: {
@@ -10,7 +11,7 @@ const t = {
       ['Zgłoś błąd lub pomysł', 'Napisz, co robisz, co się stało i czego się spodziewasz. Pomaga mały rysunek, który pokazuje problem. Usuń z niego dane osobowe.', 'Zgłoszenia na GitHubie', `${github}/issues`],
       ['Opowiedz, jak rysujesz', 'W szkole, w pracy albo w swojej gminie. To pomaga zdecydować, co zrobić dalej.', 'Napisz o tym', `${github}/issues`],
       ['Podziel się symbolami', 'Paczka bloków, którą robisz dla siebie, może przydać się innym. Każda jest sprawdzana przed publikacją.', 'PongoCAD Marketplace', marketplace],
-      ['Popraw teksty', 'Program, pomoc i dokumenty są po polsku i po angielsku. Literówki też się liczą.', 'Jak pomóc', doc('CONTRIBUTING.md')],
+      ['Popraw teksty', 'Program, pomoc i dokumenty są po polsku i po angielsku. Literówki też się liczą.', 'Jak pomóc', docUrl('developer/contributing', lang)],
       ['Napisz kod', 'C++23 i Qt 6. O większej zmianie najpierw napisz w zgłoszeniu, żeby nikt nie pracował na darmo.', 'Jak działa kod', doc('docs/architecture.md')],
       ['Zgłoś lukę bezpieczeństwa', 'Nie opisuj jej publicznie. Jest na to osobna, prywatna droga.', 'Zasady zgłaszania', doc('SECURITY.md')],
     ],
@@ -24,7 +25,7 @@ const t = {
       ['Report a problem or an idea', 'Say what you did, what happened and what you expected. A small drawing that shows the problem helps. Remove personal data from it first.', 'Issues on GitHub', `${github}/issues`],
       ['Tell how you draw', 'At school, at work or in your community. It helps to decide what comes next.', 'Write about it', `${github}/issues`],
       ['Share symbols', 'A package of blocks that you made for yourself may be useful to others. Each one is reviewed before it is published.', 'PongoCAD Marketplace', marketplace],
-      ['Correct texts', 'The program, the help and the documents are in English and Polish. Typos count too.', 'How to help', doc('CONTRIBUTING.md')],
+      ['Correct texts', 'The program, the help and the documents are in English and Polish. Typos count too.', 'How to help', docUrl('developer/contributing', lang)],
       ['Write code', 'C++23 and Qt 6. Open an issue before a larger change, so that nobody works in vain.', 'How the code is organized', doc('docs/architecture.md')],
       ['Report a security problem', 'Do not describe it in public. There is a separate, private way.', 'How to report', doc('SECURITY.md')],
     ],

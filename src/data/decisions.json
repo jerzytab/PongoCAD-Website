@@ -1,0 +1,677 @@
+[
+ {
+  "number": "0001",
+  "title": "C++23 and Qt 6 Widgets as the technological foundation",
+  "file": "docs/adr/0001-cpp23-qt6.md"
+ },
+ {
+  "number": "0002",
+  "title": "Spatial index kept by `Document`, entities sorted by ID",
+  "file": "docs/adr/0002-spatial-index-in-document.md"
+ },
+ {
+  "number": "0003",
+  "title": "Interactive tools as classes in the `tools` module",
+  "file": "docs/adr/0003-interactive-tools-module.md"
+ },
+ {
+  "number": "0004",
+  "title": "Drawing the canvas with culling and a scene cache",
+  "file": "docs/adr/0004-canvas-scene-cache.md"
+ },
+ {
+  "number": "0005",
+  "title": "CAD icons as SVG files",
+  "file": "docs/adr/0005-svg-icons.md"
+ },
+ {
+  "number": "0006",
+  "title": "File formats: native JSON, and DXF through libdxfrw",
+  "file": "docs/adr/0006-file-formats.md"
+ },
+ {
+  "number": "0007",
+  "title": "Honest interface: a command without a handler is greyed out",
+  "file": "docs/adr/0007-honest-ui.md"
+ },
+ {
+  "number": "0008",
+  "title": "Geometry of editing (TRIM, EXTEND, FILLET, CHAMFER, BREAK, JOIN)",
+  "file": "docs/adr/0008-edit-geometry.md"
+ },
+ {
+  "number": "0009",
+  "title": "PROPERTIES palette, QSELECT and object tracking",
+  "file": "docs/adr/0009-properties-and-tracking.md"
+ },
+ {
+  "number": "0010",
+  "title": "Point, ellipse and text",
+  "file": "docs/adr/0010-annotation-objects.md"
+ },
+ {
+  "number": "0011",
+  "title": "Linetypes and lineweights",
+  "file": "docs/adr/0011-line-styles.md"
+ },
+ {
+  "number": "0012",
+  "title": "Dimensions",
+  "file": "docs/adr/0012-dimensions.md"
+ },
+ {
+  "number": "0013",
+  "title": "Hatches",
+  "file": "docs/adr/0013-hatches.md"
+ },
+ {
+  "number": "0014",
+  "title": "Splines",
+  "file": "docs/adr/0014-splines.md"
+ },
+ {
+  "number": "0015",
+  "title": "Text styles",
+  "file": "docs/adr/0015-text-styles.md"
+ },
+ {
+  "number": "0016",
+  "title": "Blocks",
+  "file": "docs/adr/0016-blocks.md"
+ },
+ {
+  "number": "0017",
+  "title": "Layouts",
+  "file": "docs/adr/0017-layouts.md"
+ },
+ {
+  "number": "0018",
+  "title": "Packages of the program",
+  "file": "docs/adr/0018-release-packages.md"
+ },
+ {
+  "number": "0019",
+  "title": "Clipboard, array, stretching and matching",
+  "file": "docs/adr/0019-clipboard-and-changes.md"
+ },
+ {
+  "number": "0020",
+  "title": "Editor and management of blocks",
+  "file": "docs/adr/0020-block-editor.md"
+ },
+ {
+  "number": "0021",
+  "title": "Block attributes",
+  "file": "docs/adr/0021-block-attributes.md"
+ },
+ {
+  "number": "0022",
+  "title": "Leaders",
+  "file": "docs/adr/0022-leaders.md"
+ },
+ {
+  "number": "0023",
+  "title": "Tables",
+  "file": "docs/adr/0023-tables.md"
+ },
+ {
+  "number": "0024",
+  "title": "Formulas, styles and merged cells of tables",
+  "file": "docs/adr/0024-table-formulas-and-styles.md"
+ },
+ {
+  "number": "0025",
+  "title": "Splines and ellipses in editing commands",
+  "file": "docs/adr/0025-curves-in-editing.md"
+ },
+ {
+  "number": "0026",
+  "title": "Associative dimensions and hatches",
+  "file": "docs/adr/0026-associative-annotation.md"
+ },
+ {
+  "number": "0027",
+  "title": "Reading MULTILEADER",
+  "file": "docs/adr/0027-multileaders.md"
+ },
+ {
+  "number": "0028",
+  "title": "Renaming and deleting styles",
+  "file": "docs/adr/0028-style-names.md"
+ },
+ {
+  "number": "0029",
+  "title": "Revision cloud and chamfering arcs",
+  "file": "docs/adr/0029-revision-cloud-and-arc-chamfer.md"
+ },
+ {
+  "number": "0030",
+  "title": "Gradient fill",
+  "file": "docs/adr/0030-gradients.md"
+ },
+ {
+  "number": "0031",
+  "title": "Regions",
+  "file": "docs/adr/0031-regions.md"
+ },
+ {
+  "number": "0032",
+  "title": "Regions in editing and in AutoCAD files",
+  "file": "docs/adr/0032-regions-in-editing-and-autocad.md"
+ },
+ {
+  "number": "0033",
+  "title": "Offset of a polyline",
+  "file": "docs/adr/0033-polyline-offset.md"
+ },
+ {
+  "number": "0034",
+  "title": "Construction lines (XLINE and RAY)",
+  "file": "docs/adr/0034-construction-lines.md"
+ },
+ {
+  "number": "0035",
+  "title": "BOUNDARY, and the plot style of layers in DXF",
+  "file": "docs/adr/0035-boundary.md"
+ },
+ {
+  "number": "0036",
+  "title": "Drawing units (UNITS)",
+  "file": "docs/adr/0036-units.md"
+ },
+ {
+  "number": "0037",
+  "title": "Measuring, LIST, DIVIDE and MEASURE",
+  "file": "docs/adr/0037-measuring.md"
+ },
+ {
+  "number": "0038",
+  "title": "Draw order",
+  "file": "docs/adr/0038-draw-order.md"
+ },
+ {
+  "number": "0039",
+  "title": "Quick layer commands",
+  "file": "docs/adr/0039-layer-commands.md"
+ },
+ {
+  "number": "0040",
+  "title": "Layers frozen in a viewport",
+  "file": "docs/adr/0040-layers-frozen-in-views.md"
+ },
+ {
+  "number": "0041",
+  "title": "Merging, deleting and walking through layers",
+  "file": "docs/adr/0041-whole-layer-commands.md"
+ },
+ {
+  "number": "0042",
+  "title": "Layer states and fading of locked layers",
+  "file": "docs/adr/0042-layer-states.md"
+ },
+ {
+  "number": "0043",
+  "title": "Layers that are not plotted",
+  "file": "docs/adr/0043-printed-layers.md"
+ },
+ {
+  "number": "0044",
+  "title": "Snapping and dimensioning through viewports",
+  "file": "docs/adr/0044-snapping-and-measuring-through-views.md"
+ },
+ {
+  "number": "0045",
+  "title": "Parallel and Apparent Intersection modes",
+  "file": "docs/adr/0045-parallel-and-apparent-intersection.md"
+ },
+ {
+  "number": "0046",
+  "title": "Editing text on the drawing and formatting parts of it",
+  "file": "docs/adr/0046-text-editor.md"
+ },
+ {
+  "number": "0047",
+  "title": "Paragraphs, lists and fractions in text",
+  "file": "docs/adr/0047-paragraphs-lists-fractions.md"
+ },
+ {
+  "number": "0048",
+  "title": "Command line and keyboard",
+  "file": "docs/adr/0048-command-line.md"
+ },
+ {
+  "number": "0049",
+  "title": "Typing a length and an angle in fields on the drawing",
+  "file": "docs/adr/0049-typed-length-and-angle.md"
+ },
+ {
+  "number": "0050",
+  "title": "Several open drawings in tabs",
+  "file": "docs/adr/0050-drawing-tabs.md"
+ },
+ {
+  "number": "0051",
+  "title": "Automation in Python",
+  "file": "docs/adr/0051-python-automation.md"
+ },
+ {
+  "number": "0052",
+  "title": "Packages of symbols and scripts, the Library panel",
+  "file": "docs/adr/0052-packages.md"
+ },
+ {
+  "number": "0053",
+  "title": "The \"Block Definition\" window",
+  "file": "docs/adr/0053-block-definition-window.md"
+ },
+ {
+  "number": "0054",
+  "title": "Package of BDOT500 point signs",
+  "file": "docs/adr/0054-bdot500-point-signs.md"
+ },
+ {
+  "number": "0055",
+  "title": "Marketplace on an ordinary Git repository",
+  "file": "docs/adr/0055-marketplace.md"
+ },
+ {
+  "number": "0056",
+  "title": "Texts and symbols in linetypes, and line signs",
+  "file": "docs/adr/0056-marks-in-linetypes.md"
+ },
+ {
+  "number": "0057",
+  "title": "Own label in a line",
+  "file": "docs/adr/0057-own-text-in-line.md"
+ },
+ {
+  "number": "0058",
+  "title": "Slopes, banks and dikes from two edges",
+  "file": "docs/adr/0058-slopes-between-edges.md"
+ },
+ {
+  "number": "0059",
+  "title": "Gate, wicket and shelter",
+  "file": "docs/adr/0059-gates-and-shelters.md"
+ },
+ {
+  "number": "0060",
+  "title": "Wide pipes",
+  "file": "docs/adr/0060-wide-pipes.md"
+ },
+ {
+  "number": "0061",
+  "title": "Slope strokes that follow the edges",
+  "file": "docs/adr/0061-slopes-that-follow.md"
+ },
+ {
+  "number": "0062",
+  "title": "External references",
+  "file": "docs/adr/0062-external-references.md"
+ },
+ {
+  "number": "0063",
+  "title": "Clipping an underlay, and references in DXF",
+  "file": "docs/adr/0063-clipped-references.md"
+ },
+ {
+  "number": "0064",
+  "title": "Project properties and background colour",
+  "file": "docs/adr/0064-project-settings.md"
+ },
+ {
+  "number": "0065",
+  "title": "Images as underlays",
+  "file": "docs/adr/0065-images-as-underlays.md"
+ },
+ {
+  "number": "0066",
+  "title": "The settings tab",
+  "file": "docs/adr/0066-settings-tab.md"
+ },
+ {
+  "number": "0067",
+  "title": "Language of the program and of commands",
+  "file": "docs/adr/0067-language.md"
+ },
+ {
+  "number": "0068",
+  "title": "Keyboard shortcuts",
+  "file": "docs/adr/0068-keyboard-shortcuts.md"
+ },
+ {
+  "number": "0069",
+  "title": "Linetypes and hatch patterns from .lin and .pat files",
+  "file": "docs/adr/0069-lin-and-pat-files.md"
+ },
+ {
+  "number": "0070",
+  "title": "Colour, linetype and lineweight of layers in single viewports",
+  "file": "docs/adr/0070-layers-in-viewports.md"
+ },
+ {
+  "number": "0071",
+  "title": "Calculator (QUICKCALC)",
+  "file": "docs/adr/0071-calculator.md"
+ },
+ {
+  "number": "0072",
+  "title": "Annotative objects",
+  "file": "docs/adr/0072-annotative-objects.md"
+ },
+ {
+  "number": "0073",
+  "title": "Lengths of blocks",
+  "file": "docs/adr/0073-lengths-of-blocks.md"
+ },
+ {
+  "number": "0074",
+  "title": "Parameters of blocks and lists of sizes",
+  "file": "docs/adr/0074-parameters-of-blocks.md"
+ },
+ {
+  "number": "0075",
+  "title": "Looks of blocks",
+  "file": "docs/adr/0075-looks-of-blocks.md"
+ },
+ {
+  "number": "0076",
+  "title": "Parameters turned off in some looks",
+  "file": "docs/adr/0076-parameters-off-in-looks.md"
+ },
+ {
+  "number": "0077",
+  "title": "Scaling and alignment of blocks",
+  "file": "docs/adr/0077-scaling-and-alignment-of-blocks.md"
+ },
+ {
+  "number": "0078",
+  "title": "Two values with one grip",
+  "file": "docs/adr/0078-two-values-with-one-grip.md"
+ },
+ {
+  "number": "0079",
+  "title": "Tables of blocks",
+  "file": "docs/adr/0079-tables-of-blocks.md"
+ },
+ {
+  "number": "0080",
+  "title": "Constraints and dimensions that shape a block",
+  "file": "docs/adr/0080-constraints-in-blocks.md"
+ },
+ {
+  "number": "0081",
+  "title": "Formulas between the dimensions of a block",
+  "file": "docs/adr/0081-formulas-of-blocks.md"
+ },
+ {
+  "number": "0082",
+  "title": "Constraints of blocks in DXF",
+  "file": "docs/adr/0082-constraints-in-dxf.md"
+ },
+ {
+  "number": "0083",
+  "title": "AI chat",
+  "file": "docs/adr/0083-ai-chat.md"
+ },
+ {
+  "number": "0084",
+  "title": "Providers of the AI chat",
+  "file": "docs/adr/0084-chat-providers.md"
+ },
+ {
+  "number": "0085",
+  "title": "Drawing from the AI chat",
+  "file": "docs/adr/0085-drawing-from-the-chat.md"
+ },
+ {
+  "number": "0086",
+  "title": "Pictures in the AI chat",
+  "file": "docs/adr/0086-pictures-in-the-chat.md"
+ },
+ {
+  "number": "0087",
+  "title": "What the AI chat costs, and the user's own instructions",
+  "file": "docs/adr/0087-cost-and-own-instructions-in-the-chat.md"
+ },
+ {
+  "number": "0088",
+  "title": "Fewer tokens in the AI chat",
+  "file": "docs/adr/0088-fewer-tokens-in-the-chat.md"
+ },
+ {
+  "number": "0089",
+  "title": "Drawings are compressed",
+  "file": "docs/adr/0089-compressed-drawings.md"
+ },
+ {
+  "number": "0090",
+  "title": "User coordinate system",
+  "file": "docs/adr/0090-user-coordinate-system.md"
+ },
+ {
+  "number": "0091",
+  "title": "Fields",
+  "file": "docs/adr/0091-fields.md"
+ },
+ {
+  "number": "0092",
+  "title": "Help about commands",
+  "file": "docs/adr/0092-help.md"
+ },
+ {
+  "number": "0093",
+  "title": "Constraints between objects of a drawing",
+  "file": "docs/adr/0093-constraints-in-drawings.md"
+ },
+ {
+  "number": "0094",
+  "title": "The main window has its own title bar",
+  "file": "docs/adr/0094-own-title-bar.md"
+ },
+ {
+  "number": "0095",
+  "title": "Application menu with pages of options",
+  "file": "docs/adr/0095-application-menu.md"
+ },
+ {
+  "number": "0096",
+  "title": "Purging unused table items",
+  "file": "docs/adr/0096-purge.md"
+ },
+ {
+  "number": "0097",
+  "title": "Editing polylines (PEDIT)",
+  "file": "docs/adr/0097-polyline-editing.md"
+ },
+ {
+  "number": "0098",
+  "title": "Width of polylines",
+  "file": "docs/adr/0098-polyline-width.md"
+ },
+ {
+  "number": "0099",
+  "title": "The File menu, sending a drawing and checking it",
+  "file": "docs/adr/0099-file-menu.md"
+ },
+ {
+  "number": "0100",
+  "title": "Finding and replacing texts",
+  "file": "docs/adr/0100-find-and-replace.md"
+ },
+ {
+  "number": "0101",
+  "title": "The View menu without 3D",
+  "file": "docs/adr/0101-view-menu.md"
+ },
+ {
+  "number": "0102",
+  "title": "The Insert menu, layouts from other drawings and hyperlinks",
+  "file": "docs/adr/0102-insert-menu.md"
+ },
+ {
+  "number": "0103",
+  "title": "The Format menu, leader styles, points, scales and names",
+  "file": "docs/adr/0103-format-menu.md"
+ },
+ {
+  "number": "0104",
+  "title": "The Tools menu and data extraction",
+  "file": "docs/adr/0104-data-extraction.md"
+ },
+ {
+  "number": "0105",
+  "title": "Donuts and wipeouts",
+  "file": "docs/adr/0105-donuts-and-wipeouts.md"
+ },
+ {
+  "number": "0106",
+  "title": "Arc lengths, ordinates, jogged radii and quick dimensions",
+  "file": "docs/adr/0106-special-dimensions.md"
+ },
+ {
+  "number": "0107",
+  "title": "Editing dimensions",
+  "file": "docs/adr/0107-editing-dimensions.md"
+ },
+ {
+  "number": "0108",
+  "title": "The Modify menu",
+  "file": "docs/adr/0108-modify-menu.md"
+ },
+ {
+  "number": "0109",
+  "title": "Frames of images, leaders with many arrows and viewports of any shape",
+  "file": "docs/adr/0109-frames-arrows-and-viewport-shapes.md"
+ },
+ {
+  "number": "0110",
+  "title": "Multilines",
+  "file": "docs/adr/0110-multilines.md"
+ },
+ {
+  "number": "0111",
+  "title": "Two drawings at once, and the Window and Help menus",
+  "file": "docs/adr/0111-two-drawings-at-once.md"
+ },
+ {
+  "number": "0112",
+  "title": "Blending curves and selected layouts",
+  "file": "docs/adr/0112-blend-and-selected-layouts.md"
+ },
+ {
+  "number": "0113",
+  "title": "Many polylines at once, gaps and splines in PEDIT",
+  "file": "docs/adr/0113-many-polylines.md"
+ },
+ {
+  "number": "0114",
+  "title": "Fields under Tab in more places",
+  "file": "docs/adr/0114-more-point-fields.md"
+ },
+ {
+  "number": "0115",
+  "title": "Centre marks, gaps in dimensions and viewports that follow objects",
+  "file": "docs/adr/0115-more-that-follows.md"
+ },
+ {
+  "number": "0116",
+  "title": "Editing multilines with the ordinary commands",
+  "file": "docs/adr/0116-editing-multilines.md"
+ },
+ {
+  "number": "0117",
+  "title": "Linked files and fonts in packages",
+  "file": "docs/adr/0117-linked-files-and-fonts-in-packages.md"
+ },
+ {
+  "number": "0118",
+  "title": "The model in several parts of the screen",
+  "file": "docs/adr/0118-model-in-several-parts.md"
+ },
+ {
+  "number": "0119",
+  "title": "Groups, aligning objects and writing blocks to files",
+  "file": "docs/adr/0119-groups.md"
+ },
+ {
+  "number": "0120",
+  "title": "Hiding objects, selecting what touches, texts in a line, solids",
+  "file": "docs/adr/0120-objects-in-sight.md"
+ },
+ {
+  "number": "0121",
+  "title": "Filters of objects",
+  "file": "docs/adr/0121-object-filters.md"
+ },
+ {
+  "number": "0122",
+  "title": "Quick properties",
+  "file": "docs/adr/0122-quick-properties.md"
+ },
+ {
+  "number": "0123",
+  "title": "Drawing only what changed",
+  "file": "docs/adr/0123-drawing-only-what-changed.md"
+ },
+ {
+  "number": "0124",
+  "title": "Named groups",
+  "file": "docs/adr/0124-named-groups.md"
+ },
+ {
+  "number": "0125",
+  "title": "Lasso, pinned drawings and a light theme",
+  "file": "docs/adr/0125-lasso-pins-and-themes.md"
+ },
+ {
+  "number": "0126",
+  "title": "Side panels in one place",
+  "file": "docs/adr/0126-panels-in-one-place.md"
+ },
+ {
+  "number": "0127",
+  "title": "Remembered arrangement of the window",
+  "file": "docs/adr/0127-remembered-arrangement.md"
+ },
+ {
+  "number": "0128",
+  "title": "Installer",
+  "file": "docs/adr/0128-installer.md"
+ },
+ {
+  "number": "0129",
+  "title": "Package for Fedora",
+  "file": "docs/adr/0129-linux-package.md"
+ },
+ {
+  "number": "0130",
+  "title": "The name PongoCAD",
+  "file": "docs/adr/0130-pongocad.md"
+ },
+ {
+  "number": "0131",
+  "title": "Package for Debian and Ubuntu",
+  "file": "docs/adr/0131-debian-package.md"
+ },
+ {
+  "number": "0132",
+  "title": "Package for Arch Linux",
+  "file": "docs/adr/0132-arch-package.md"
+ },
+ {
+  "number": "0133",
+  "title": "AppImage",
+  "file": "docs/adr/0133-appimage.md"
+ },
+ {
+  "number": "0134",
+  "title": "Automatic checks on GitHub",
+  "file": "docs/adr/0134-checks-on-github.md"
+ },
+ {
+  "number": "0135",
+  "title": "Fuzzing of the readers of files",
+  "file": "docs/adr/0135-fuzzing.md"
+ }
+]

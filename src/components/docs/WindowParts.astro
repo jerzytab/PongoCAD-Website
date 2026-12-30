@@ -1,0 +1,42 @@
+---
+// The window of the program with numbers, and what they mean.
+import { Image } from 'astro:assets';
+import windowEn from '../../assets/pongocad-window-en.png';
+import windowPl from '../../assets/pongocad-window-pl.png';
+import type { Lang } from '../../data/site';
+const { lang } = Astro.props as { lang: Lang };
+/** Places in a picture 1600 wide and 1094 high. */
+const places = [[700, 48], [1130, 18], [285, 142], [1385, 80], [80, 200], [18, 800], [1581, 770], [700, 200], [1410, 225], [560, 1022], [160, 1081], [1108, 1081]] as const;
+const t = {
+  pl: {
+    alt: 'Okno PongoCAD z numerami od 1 do 12, objaśnionymi pod obrazkiem',
+    parts: [['Menu', 'wszystkie polecenia, uporządkowane według zadań'], ['Wyszukiwarka', 'znajduje polecenia, gdy nie pamiętasz nazwy'], ['Zakładki rysunków', 'każdy otwarty rysunek ma swoją; + tworzy nowy'], ['Style', 'bieżący styl tekstu, wymiarów, tabel i odnośników'], ['Lista warstw', 'warstwa, na którą trafiają nowe obiekty, a obok jej kolor i rodzaj linii'], ['Rysowanie', 'linie, łuki, kreskowanie, tabela i tekst'], ['Edycja', 'usuwanie, kopiowanie, obracanie, przycinanie'], ['Obszar rysunku', 'kółko myszy przybliża, wciśnięte przesuwa widok'], ['Kostka widoku', 'obraca widok i pokazuje układ współrzędnych'], ['Linia poleceń', 'tu piszesz polecenia i tu program mówi, na co czeka'], ['Model i arkusze', 'w modelu rysujesz, na arkuszach przygotowujesz wydruk'], ['Pasek stanu', 'siatka, orto, przyciąganie i skala opisu']],
+  },
+  en: {
+    alt: 'The PongoCAD window with numbers from 1 to 12, explained below the picture',
+    parts: [['Menus', 'all the commands, arranged by task'], ['Search', 'finds commands when you do not remember the name'], ['Tabs of drawings', 'one for each open drawing; + makes a new one'], ['Styles', 'the current style of texts, dimensions, tables and leaders'], ['List of layers', 'the layer that new objects go to, with its color and linetype beside it'], ['Drawing', 'lines, arcs, hatches, a table and a text'], ['Editing', 'erasing, copying, rotating, trimming'], ['Drawing area', 'the wheel zooms, and pressed it pans the view'], ['View cube', 'turns the view and shows the coordinate system'], ['Command line', 'here you type commands and the program says what it waits for'], ['Model and sheets', 'you draw in the model and prepare the printout on sheets'], ['Status bar', 'the grid, ortho, snapping and the annotation scale']],
+  },
+}[lang];
+// The list of layers is marked beside its row.
+const at = places.map(([x, y], i) => (i === 4 ? [395, 111] : [x, y])).map(([x, y]) => `left:${(x! / 16).toFixed(2)}%;top:${(y! / 10.94).toFixed(2)}%`);
+---
+<figure>
+  <div>
+    <Image src={lang === 'pl' ? windowPl : windowEn} alt={t.alt} widths={[640, 960, 1600]} sizes="(max-width: 900px) 92vw, 860px" loading="eager" />
+    {at.map((style, i) => <span style={style} aria-hidden="true">{i + 1}</span>)}
+  </div>
+  <figcaption><ol>{t.parts.map(([name, text]) => <li><strong>{name}</strong> – {text}</li>)}</ol></figcaption>
+</figure>
+<style>
+  figure { margin: 0 0 34px; }
+  div { position: relative; }
+  div :global(img) { width: 100%; border-radius: 8px; }
+  span { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50%; background: var(--rust); color: #fff; font: 700 14px/1 var(--head); transform: translate(-50%, -50%); }
+  ol { columns: 2; column-gap: 44px; margin: 22px 0 0; padding-left: 26px; }
+  li { margin-bottom: 8px; break-inside: avoid; }
+  li::marker { color: var(--rust); font-weight: 600; }
+  @media (max-width: 760px) {
+    ol { columns: 1; }
+    span { width: 19px; height: 19px; border-width: 1px; font-size: 11px; }
+  }
+</style>

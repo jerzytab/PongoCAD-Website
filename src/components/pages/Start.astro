@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CommandDemo from '../CommandDemo.vue';
-import { doc, url, type Lang } from '../../data/site';
+import { url, type Lang } from '../../data/site';
+import { docUrl } from '../../data/docs';
 const { lang } = Astro.props as { lang: Lang };
 const t = {
   pl: {
@@ -40,7 +41,7 @@ const t = {
       <table><thead><tr><th>{t.type}</th><th>{t.full}</th><th>{t.to}</th></tr></thead>
         <tbody>{t.rows.map(([a, b, c]) => <tr><td><kbd>{a}</kbd></td><td><code>{b}</code></td><td>{c}</td></tr>)}</tbody></table>
       <p style="margin-top:28px">{t.note}</p>
-      <div class="actions"><a class="btn" href={url('download', lang)}>{t.get}</a><a class="btn ghost" href={doc('docs/skrypty').replace('/blob/', '/tree/')}>{t.scripts}</a><a class="btn ghost" href={doc('docs/paczki').replace('/blob/', '/tree/')}>{t.packs}</a></div>
+      <div class="actions"><a class="btn" href={url('download', lang)}>{t.get}</a><a class="btn ghost" href={docUrl('python/start', lang)}>{t.scripts}</a><a class="btn ghost" href={docUrl('manual/symbols', lang)}>{t.packs}</a></div>
     </div>
   </section>
 </Base>

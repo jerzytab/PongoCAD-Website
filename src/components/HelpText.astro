@@ -1,10 +1,12 @@
 ---
 // A text of the help: "{TRIM}" in it is a command, shown by its name and as a link.
+import { docUrl } from '../data/docs';
 import type { Lang } from '../data/site';
 import help from '../data/help.json';
 interface Props { text: string; lang: Lang; link?: boolean }
 const { text, lang, link = true } = Astro.props;
 const names = new Map(help.commands.map((c) => [c.id, c.name[lang]]));
+const commands = docUrl('reference/commands', lang);
 const parts = text.split(/\{(-?[A-Z0-9]+)\}/);
 ---
-{parts.map((part, i) => (i % 2 ? (link ? <a href={`#${part.toLowerCase()}`}>{names.get(part) ?? part}</a> : names.get(part) ?? part) : part))}
+{parts.map((part, i) => (i % 2 ? (link ? <a href={`${commands}#${part.toLowerCase()}`}>{names.get(part) ?? part}</a> : names.get(part) ?? part) : part))}

@@ -1,0 +1,32 @@
+---
+// A chapter written in src/content/docs.
+import { Image } from 'astro:assets';
+import DocsPage from './DocsPage.astro';
+import WindowParts from './WindowParts.astro';
+import BlocksArt from '../art/BlocksArt.astro';
+import HolesArt from '../art/HolesArt.astro';
+import PlanArt from '../art/PlanArt.astro';
+import SheetArt from '../art/SheetArt.astro';
+import roomEn from '../../assets/room-en.png';
+import roomPl from '../../assets/room-pl.png';
+import { chapter } from '../../data/docs-text';
+import type { Lang } from '../../data/site';
+const { lang, id } = Astro.props as { lang: Lang; id: string };
+const { title, description, picture, html, headings } = await chapter(id, lang);
+const roomAlt = lang === 'pl' ? 'Gotowy rysunek: pokój ze ścianami, drzwiami, oknem, wymiarem 5000 i napisem' : 'The finished drawing: a room with walls, a door, a window, a dimension of 5000 and a text';
+---
+<DocsPage lang={lang} id={id} title={title} description={description} headings={headings}>
+  {picture === 'window' && <WindowParts lang={lang} />}
+  {picture === 'room' && <figure><Image src={lang === 'pl' ? roomPl : roomEn} alt={roomAlt} widths={[480, 950]} sizes="(max-width: 900px) 90vw, 720px" loading="eager" /></figure>}
+  {picture === 'plan' && <figure class="art"><PlanArt lang={lang} /></figure>}
+  {picture === 'blocks' && <figure class="art"><BlocksArt lang={lang} /></figure>}
+  {picture === 'sheet' && <figure class="art paper"><SheetArt lang={lang} /></figure>}
+  {picture === 'holes' && <figure class="art"><HolesArt lang={lang} /></figure>}
+  <Fragment set:html={html} />
+</DocsPage>
+<style>
+  figure { margin: 0 0 34px; max-width: 760px; }
+  figure :global(img) { width: 100%; border-radius: 8px; }
+  .art { overflow: hidden; border-radius: 8px; background: var(--canvas); }
+  .art.paper { background: var(--rust); }
+</style>

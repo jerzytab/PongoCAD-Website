@@ -9,10 +9,12 @@ import logo from '../assets/logo.png';
 import Flag from '../components/art/Flag.astro';
 import SiteMenu from '../components/SiteMenu.vue';
 import { asset, doc, featuresUrl, gitea, github, labels, languageNames, langs, marketplace, menu, url, websiteRepo, type Lang, type PageId } from '../data/site';
+import { docUrl } from '../data/docs';
 import { release } from '../data/release';
 
-interface Props { lang: Lang; page?: PageId; title: string; description: string }
-const { lang, page, title, description } = Astro.props;
+interface Props { lang: Lang; page?: PageId; title: string; description: string; /** of a page that is not in `paths`, without the beginning */ addresses?: Record<Lang, string> }
+const { lang, page, title, description, addresses } = Astro.props;
+const here = (l: Lang) => (addresses ? asset(`${addresses[l]}/`) : url(page ?? 'home', l));
 
 const t = {
   pl: {
@@ -39,7 +41,7 @@ const to = (id: Exclude<PageId, 'home'>) => [labels[id][lang], url(id, lang)];
 const columns = [
   { title: t.program, links: [to('download'), to('overview'), [t.features, featuresUrl(lang)], to('changelog'), to('roadmap'), ['Marketplace', marketplace]] },
   { title: t.project, links: [to('start'), to('docs'), to('community'), [t.issues, `${github}/issues`], [t.conduct, doc('CODE_OF_CONDUCT.md')], [t.privacy, doc('PRIVACY.md')], [t.security, doc('SECURITY.md')]] },
-  { title: t.code, links: [['GitHub', github], ['Gitea', gitea], [t.build, doc('docs/BUILDING.md')], [t.license, doc('LICENSE')], [t.web, websiteRepo]] },
+  { title: t.code, links: [['GitHub', github], ['Gitea', gitea], [t.build, docUrl('developer/build', lang)], [t.license, doc('LICENSE')], [t.web, websiteRepo]] },
 ];
 const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
@@ -57,10 +59,10 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <meta property="og:type" content="website" />
     {Astro.site && page && (
       <>
-        <link rel="canonical" href={absolute(url(page, lang))} />
-        {langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(url(page, l))} />)}
-        <link rel="alternate" hreflang="x-default" href={absolute(url(page, 'en'))} />
-        <meta property="og:url" content={absolute(url(page, lang))} />
+        <link rel="canonical" href={absolute(here(lang))} />
+        {langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(here(l))} />)}
+        <link rel="alternate" hreflang="x-default" href={absolute(here('en'))} />
+        <meta property="og:url" content={absolute(here(lang))} />
         <meta property="og:image" content={absolute(asset('logo.png'))} />
       </>
     )}
@@ -81,7 +83,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
           <summary><span class="sr">{t.language}: </span><Flag lang={lang} />{languageNames[lang]}<svg class="arrow" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg></summary>
           <ul>
             {langs.map((l) => (
-              <li><a href={url(page ?? 'home', l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}><Flag lang={l} />{languageNames[l]}</a></li>
+              <li><a href={here(l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}><Flag lang={l} />{languageNames[l]}</a></li>
             ))}
           </ul>
         </details>

@@ -1,0 +1,37 @@
+---
+// All the keyboard shortcuts, from the code of the program.
+import DocsPage from './DocsPage.astro';
+import HelpText from '../HelpText.astro';
+import { made } from '../../data/docs';
+import help from '../../data/help.json';
+import type { Lang } from '../../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = {
+  pl: { lead: 'Klawisze możesz zmienić w programie, w oknie tego polecenia:', press: 'Naciśnij', to: 'Aby', switches: 'Przełączniki i nawigacja', commands: 'Polecenia', mac: 'Skróty dotyczą ustawień początkowych.' },
+  en: { lead: 'You can change the keys in the program, in the window of this command:', press: 'Press', to: 'To', switches: 'Switches and moving around', commands: 'Commands', mac: 'These are the keys PongoCAD starts with.' },
+}[lang];
+const page = made['reference/keys']!;
+const about = new Map(help.commands.map((c) => [c.id, c.about[lang]]));
+const parts = [
+  { slug: 'commands', text: t.commands, keys: help.keys.filter((k) => k.command) },
+  { slug: 'switches', text: t.switches, keys: help.keys.filter((k) => !k.command) },
+];
+---
+<DocsPage lang={lang} id="reference/keys" title={page.title[lang]} description={t.mac} headings={parts.map((p) => ({ ...p, depth: 2 }))}>
+  <p>{t.lead} <HelpText text="{SHORTCUTS}" lang={lang} />.</p>
+  {parts.map((part) => (<>
+    <h2 id={part.slug}>{part.text}</h2>
+    <table>
+      <thead><tr><th>{t.press}</th><th>{t.to}</th></tr></thead>
+      <tbody>{part.keys.map((k) => (
+        <tr><td>{k.keys.map((one) => <kbd>{one}</kbd>)}</td>
+          <td>{k.command ? <><HelpText text={`{${k.command}}`} lang={lang} /> – <HelpText text={about.get(k.command) ?? ''} lang={lang} link={false} /></> : k.label?.[lang]}</td></tr>
+      ))}</tbody>
+    </table>
+  </>))}
+</DocsPage>
+<style>
+  td:first-child { width: 220px; }
+  kbd { display: inline-block; margin: 0 8px 4px 0; white-space: nowrap; }
+  @media (max-width: 760px) { td:first-child { width: 125px; } }
+</style>

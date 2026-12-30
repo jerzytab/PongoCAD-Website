@@ -1,0 +1,484 @@
+[
+ {
+  "title": "Points",
+  "items": [
+   {
+    "name": "Point",
+    "code": "Point",
+    "about": "A point or a vector; anywhere one is wanted, a pair (x, y) will do.",
+    "members": [
+     {
+      "name": "length",
+      "code": "length",
+      "about": ""
+     },
+     {
+      "name": "angle",
+      "code": "angle",
+      "about": "The direction in degrees, from the X axis."
+     },
+     {
+      "name": "distance_to",
+      "code": "distance_to(other)",
+      "about": ""
+     },
+     {
+      "name": "polar",
+      "code": "polar(distance, angle)",
+      "about": "The point at this distance and direction from here."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Objects",
+  "items": [
+   {
+    "name": "Entity",
+    "code": "Entity",
+    "about": "An object of the drawing.\n\nIts properties depend on `type`: a line has `start` and `end`, a circle `center` and `radius`, a polyline `points`, `bulges` and `closed`, a text `text`, `position`, `height` and `rotation`, a dimension `kind`, `value`, `first`, `second`, `line_point` and `text`, an insert `block`, `position`, `scale_x`, `scale_y`, `rotation`, `attributes` and, when its block has any, `parameters` (a dict by names: a length is a number, a turn an angle, a mirror image True or False, a move a pair, a list of sizes the name of its row; the nearest the block allows is taken), a table `cells`, a hatch `pattern`, `pattern_scale` and `rotation`, a sheet view `center`, `width`, `height`, `view_center` and `view_scale`. Every one has `layer`, `color` and `linetype` (None: by the layer) and `linetype_scale`; one whose linetype has a text, `line_text`. Setting one changes the drawing.",
+    "members": [
+     {
+      "name": "id",
+      "code": "id",
+      "about": ""
+     },
+     {
+      "name": "update",
+      "code": "update(**values)",
+      "about": "Sets several properties at once."
+     },
+     {
+      "name": "delete",
+      "code": "delete()",
+      "about": ""
+     },
+     {
+      "name": "length",
+      "code": "length",
+      "about": ""
+     },
+     {
+      "name": "area",
+      "code": "area",
+      "about": ""
+     },
+     {
+      "name": "bounds",
+      "code": "bounds",
+      "about": "The lower left and the upper right corner."
+     },
+     {
+      "name": "move",
+      "code": "move(by)",
+      "about": ""
+     },
+     {
+      "name": "copy",
+      "code": "copy(by=(0, 0))",
+      "about": "A copy moved by a vector."
+     },
+     {
+      "name": "rotate",
+      "code": "rotate(about, angle, copy=False)",
+      "about": ""
+     },
+     {
+      "name": "scale",
+      "code": "scale(about, factor, copy=False)",
+      "about": ""
+     },
+     {
+      "name": "mirror",
+      "code": "mirror(a, b, copy=False)",
+      "about": "Reflected in the line through a and b."
+     }
+    ]
+   },
+   {
+    "name": "entities",
+    "code": "entities(type=None, layer=None)",
+    "about": "The objects of the model or of the sheet worked on, all or some of them."
+   },
+   {
+    "name": "selection",
+    "code": "selection()",
+    "about": "The objects selected when the script was started."
+   },
+   {
+    "name": "update",
+    "code": "update(objects, **values)",
+    "about": "Sets the same properties of many objects at once."
+   },
+   {
+    "name": "delete",
+    "code": "delete(objects)",
+    "about": ""
+   },
+   {
+    "name": "add_line",
+    "code": "add_line(start, end, *, layer=None, color=None)",
+    "about": ""
+   },
+   {
+    "name": "add_circle",
+    "code": "add_circle(center, radius, *, layer=None, color=None)",
+    "about": ""
+   },
+   {
+    "name": "add_arc",
+    "code": "add_arc(center, radius, start_angle, end_angle, *, layer=None, color=None)",
+    "about": "Counterclockwise from start_angle to end_angle."
+   },
+   {
+    "name": "add_polyline",
+    "code": "add_polyline(points, *, closed=False, bulges=(), layer=None, color=None)",
+    "about": "A bulge makes the segment after its point an arc: tan(angle / 4)."
+   },
+   {
+    "name": "add_rectangle",
+    "code": "add_rectangle(corner, width, height, *, layer=None, color=None)",
+    "about": ""
+   },
+   {
+    "name": "add_point",
+    "code": "add_point(position, *, layer=None, color=None)",
+    "about": ""
+   },
+   {
+    "name": "add_ellipse",
+    "code": "add_ellipse(center, major_axis, ratio, *, layer=None, color=None)",
+    "about": "major_axis goes from the centre to an end; ratio is minor / major."
+   },
+   {
+    "name": "add_text",
+    "code": "add_text(text, position, height=2.5, rotation=0.0, *, layer=None, color=None)",
+    "about": ""
+   }
+  ]
+ },
+ {
+  "title": "Dimensions",
+  "items": [
+   {
+    "name": "add_linear_dimension",
+    "code": "add_linear_dimension(first, second, line_point, *, rotation=None, text='', layer=None, color=None)",
+    "about": "The distance along a direction, the dimension line going through line_point. Without `rotation` horizontal or vertical, by the side line_point is on, as with WYMLINIOWY. Between points on one level it is always horizontal, between points one above the other always vertical."
+   },
+   {
+    "name": "add_aligned_dimension",
+    "code": "add_aligned_dimension(first, second, line_point, *, text='', layer=None, color=None)",
+    "about": "The distance between two points."
+   },
+   {
+    "name": "add_radius_dimension",
+    "code": "add_radius_dimension(circle, text_point, *, text='', layer=None, color=None)",
+    "about": "Of a circle or an arc; the text goes to text_point."
+   },
+   {
+    "name": "add_diameter_dimension",
+    "code": "add_diameter_dimension(circle, text_point, *, text='', layer=None, color=None)",
+    "about": ""
+   },
+   {
+    "name": "add_angular_dimension",
+    "code": "add_angular_dimension(vertex, first, second, line_point, *, text='', layer=None, color=None)",
+    "about": "The angle at `vertex` between the directions to two points, on the side where line_point is."
+   }
+  ]
+ },
+ {
+  "title": "Linetypes",
+  "items": [
+   {
+    "name": "LineMark",
+    "code": "LineMark(at, text, height, strokes, filled, offset)",
+    "about": "What a linetype draws in every repetition besides its dashes, `at` a distance from its beginning: a text, whose middle lies there, or strokes, lists of points with X along the line and Y to its left. `offset` moves it to the left of the line, a negative one to the right.",
+    "members": []
+   },
+   {
+    "name": "linetypes",
+    "code": "linetypes()",
+    "about": ""
+   },
+   {
+    "name": "define_linetype",
+    "code": "define_linetype(name, pattern, marks=(), *, description='', from_ends=False, replace=False)",
+    "about": "A pattern has dashes above zero, gaps below it and dots equal to it, in units of the drawing. A line with marks alone is one dash. With `from_ends` the marks are counted from both ends of every segment to its middle and look away from them. Gives back the name, for `linetype` of layers and objects."
+   }
+  ]
+ },
+ {
+  "title": "Hatches and tables",
+  "items": [
+   {
+    "name": "HatchLine",
+    "code": "HatchLine(angle, base, offset, dashes)",
+    "about": "A family of parallel lines through `base`, as in .pat files. The next line is `offset` away: X along the line, Y across it.",
+    "members": []
+   },
+   {
+    "name": "HatchPattern",
+    "code": "HatchPattern(name, lines, description)",
+    "about": "A pattern of one's own, for add_hatch().",
+    "members": []
+   },
+   {
+    "name": "add_hatch",
+    "code": "add_hatch(area, pattern='ANSI31', *, scale=1.0, rotation=0.0, layer=None, color=None)",
+    "about": "Fills what the given objects enclose, one within another being a hole, or the closed area around a point. \"SOLID\" is a plain fill."
+   },
+   {
+    "name": "add_table",
+    "code": "add_table(rows, position, *, title='', header=True, column_widths=None, scale=1.0, layer=None, color=None)",
+    "about": "A table hanging down from `position`, its upper left corner. With `header` the first of the rows names the columns. A text like \"=SUMA(B2:B9)\" is a formula. Without widths the columns fit their texts. `scale` is that of the texts."
+   }
+  ]
+ },
+ {
+  "title": "Blocks",
+  "items": [
+   {
+    "name": "Block",
+    "code": "Block(name, attributes)",
+    "about": "",
+    "members": []
+   },
+   {
+    "name": "blocks",
+    "code": "blocks()",
+    "about": ""
+   },
+   {
+    "name": "insert_block",
+    "code": "insert_block(name, position, *, scale=1.0, rotation=0.0, attributes=None, layer=None, color=None)",
+    "about": "Attributes not given have their default values."
+   },
+   {
+    "name": "add_attribute",
+    "code": "add_attribute(tag, position, height=2.5, rotation=0.0, *, default='', prompt='', layer=None, color=None)",
+    "about": "The place of an attribute, to be put into a block with define_block()."
+   },
+   {
+    "name": "define_block",
+    "code": "define_block(name, objects, base=(0, 0), *, replace=False, sign='symbol')",
+    "about": "Moves objects from the drawing into a block; insert_block() places it.\n\n`sign` tells what the Library does with it. A \"symbol\" is inserted. With \"line\" the user draws a line, and every polyline of the block, a sample along X, follows it as far to its left as it is above `base`. With \"area\" the user draws an outline that looks like the first polyline. Smaller outlines run inside it, hatches fill it, and the rest goes to its middle. \"area_along\" also turns the hatches like the first side of the outline. With \"slope\" the user shows a top and a foot, which look like the first and the second polyline, and strokes like the first line are drawn between them. \"opening\" is a gate: the first polyline is stretched between two posts, and the rest keeps its size at a post or in the middle. \"area_corners\" is an outline like \"area\" with what stands at its first corner repeated in every corner."
+   }
+  ]
+ },
+ {
+  "title": "Layers",
+  "items": [
+   {
+    "name": "Layer",
+    "code": "Layer",
+    "about": "Has `name`, `color`, `visible`, `frozen`, `locked`, `printed`, `current`, `linetype` and `lineweight` in millimetres, None being the default one.",
+    "members": [
+     {
+      "name": "make_current",
+      "code": "make_current()",
+      "about": ""
+     }
+    ]
+   },
+   {
+    "name": "Layers",
+    "code": "Layers",
+    "about": "",
+    "members": [
+     {
+      "name": "current",
+      "code": "current",
+      "about": ""
+     },
+     {
+      "name": "ensure",
+      "code": "ensure(name, color=None)",
+      "about": "The layer of this name, made when there is none. One that is there keeps its colour."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Sheets",
+  "items": [
+   {
+    "name": "Model",
+    "code": "Model",
+    "about": "The space where the drawing itself is.",
+    "members": []
+   },
+   {
+    "name": "Layout",
+    "code": "Layout",
+    "about": "A sheet ready to print, in millimetres from its lower left corner.",
+    "members": [
+     {
+      "name": "name",
+      "code": "name",
+      "about": ""
+     },
+     {
+      "name": "width",
+      "code": "width",
+      "about": ""
+     },
+     {
+      "name": "height",
+      "code": "height",
+      "about": ""
+     },
+     {
+      "name": "margin",
+      "code": "margin",
+      "about": ""
+     },
+     {
+      "name": "monochrome",
+      "code": "monochrome",
+      "about": "Is everything printed in black?"
+     },
+     {
+      "name": "printable",
+      "code": "printable",
+      "about": "The corners of the sheet without its margins."
+     },
+     {
+      "name": "update",
+      "code": "update(*, name=None, paper=None, landscape=True, margin=None, monochrome=None)",
+      "about": ""
+     },
+     {
+      "name": "delete",
+      "code": "delete()",
+      "about": "With all that is on it."
+     }
+    ]
+   },
+   {
+    "name": "layouts",
+    "code": "layouts()",
+    "about": "In the order of their tabs."
+   },
+   {
+    "name": "add_layout",
+    "code": "add_layout(name='', paper='A4', *, landscape=True, margin=10.0, monochrome=False, view=True)",
+    "about": "A new sheet. With `view` it shows the whole model already."
+   },
+   {
+    "name": "add_view",
+    "code": "add_view(corner, width, height, *, scale=None, view_center=None, layer=None, color=None)",
+    "about": "A window onto the model, on the sheet worked on; `corner` is its lower left one. The scale is a text like \"1:50\" or paper millimetres per unit; without it and view_center the whole model is shown."
+   }
+  ]
+ },
+ {
+  "title": "Drawings and files",
+  "items": [
+   {
+    "name": "Drawing",
+    "code": "Drawing",
+    "about": "A drawing worked on. `path` is None when it has no file yet; `skipped` tells how many objects of a DXF file PongoCAD could not read.",
+    "members": [
+     {
+      "name": "close",
+      "code": "close()",
+      "about": "Changes that were not saved are lost. The drawing opened before is worked on again."
+     },
+     {
+      "name": "save",
+      "code": "save(path=None)",
+      "about": "Without a path to the file it was opened from. The extension, .pongo or .dxf, tells the format."
+     },
+     {
+      "name": "export_pdf",
+      "code": "export_pdf(path, spaces=None, *, paper='A4', landscape=True, scale=None, monochrome=None)",
+      "about": "One file, a page for each sheet: all of them, or those given, `model` too. A drawing without sheets gives a page with the model. `paper`, `landscape` and `scale` are for the model; without a scale it is as large as fits."
+     }
+    ]
+   },
+   {
+    "name": "drawing",
+    "code": "drawing()",
+    "about": "The one worked on: that shown, or the last one the script opened."
+   },
+   {
+    "name": "open_drawing",
+    "code": "open_drawing(path)",
+    "about": "Opens a .pongo or .dxf file without showing it. Until it is closed all functions work on it:\n\n    with pc.open_drawing(path) as drawing:\n        for text in pc.entities(\"text\"):\n            text.height = 3.5\n        drawing.save()"
+   },
+   {
+    "name": "new_drawing",
+    "code": "new_drawing()",
+    "about": "An empty one, used like that of open_drawing()."
+   }
+  ]
+ },
+ {
+  "title": "Questions",
+  "items": [
+   {
+    "name": "ask_point",
+    "code": "ask_point(prompt='', *, base=None)",
+    "about": "A point clicked or typed; with `base` a line is drawn from there."
+   },
+   {
+    "name": "ask_number",
+    "code": "ask_number(prompt='', *, default=None)",
+    "about": ""
+   },
+   {
+    "name": "ask_integer",
+    "code": "ask_integer(prompt='', *, default=None)",
+    "about": ""
+   },
+   {
+    "name": "ask_text",
+    "code": "ask_text(prompt='', *, default=None)",
+    "about": ""
+   },
+   {
+    "name": "ask_choice",
+    "code": "ask_choice(prompt, options, *, default=None)",
+    "about": ""
+   },
+   {
+    "name": "ask_yes_no",
+    "code": "ask_yes_no(prompt, *, default=None)",
+    "about": ""
+   },
+   {
+    "name": "ask_selection",
+    "code": "ask_selection(prompt='')",
+    "about": "Objects the user selects. The first question takes those selected before."
+   },
+   {
+    "name": "ask_folder",
+    "code": "ask_folder(prompt='')",
+    "about": "Giving up the window ends the command, as Esc does."
+   },
+   {
+    "name": "ask_files",
+    "code": "ask_files(prompt='', *, filter='')",
+    "about": ""
+   },
+   {
+    "name": "ask_save_file",
+    "code": "ask_save_file(prompt='', *, name='', filter='')",
+    "about": "The window asks before a file is replaced."
+   }
+  ]
+ },
+ {
+  "title": "Commands",
+  "items": [
+   {
+    "name": "command",
+    "code": "command(name, *, title='', labels=None)",
+    "about": "Makes a function a command of PongoCAD. It is asked for its parameters first, by their types and with their defaults; `labels` are the questions. `name` and `title` have to be plain texts: PongoCAD reads them without running the file."
+   }
+  ]
+ }
+]

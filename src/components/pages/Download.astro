@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import DownloadPicker from '../DownloadPicker.vue';
-import { doc, github, url, type Lang } from '../../data/site';
+import { github, url, type Lang } from '../../data/site';
+import { docUrl } from '../../data/docs';
 import { files, fileUrl, megabytes, release, sourceFile } from '../../data/release';
 const { lang } = Astro.props as { lang: Lang };
 const date = new Date(release.date).toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -47,7 +48,7 @@ const t = {
           <tbody>{files.map((f) => <tr><td>{f.system[lang]}</td><td><a href={fileUrl(f.file)}>{f.file}</a></td><td style="white-space:nowrap">{megabytes(f.bytes, lang)}</td></tr>)}</tbody>
         </table>
       </div>
-      <p class="links"><a href={release.notes}>{t.notes}</a><a href={`${github}/releases`}>{t.older}</a><a href={fileUrl(sourceFile)}>{t.source}</a><a href={doc('docs/BUILDING.md')}>{t.build}</a></p>
+      <p class="links"><a href={release.notes}>{t.notes}</a><a href={`${github}/releases`}>{t.older}</a><a href={fileUrl(sourceFile)}>{t.source}</a><a href={docUrl('developer/build', lang)}>{t.build}</a></p>
     </div>
   </section>
 </Base>

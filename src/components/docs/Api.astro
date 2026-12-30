@@ -1,0 +1,53 @@
+---
+// The pongocad library, from its code: scripts/read-code.py. Polish descriptions are in src/data/api-notes.ts.
+import DocsPage from './DocsPage.astro';
+import api from '../../data/api.json';
+import { groupNames, notes } from '../../data/api-notes';
+import { made } from '../../data/docs';
+import type { Lang } from '../../data/site';
+const { lang } = Astro.props as { lang: Lang };
+const lead = {
+  pl: 'Nazwy poprzedzaj skrótem pc, na przykład pc.add_line((0, 0), (100, 0)). Punkt to para (x, y), długości są w jednostkach rysunku, a kąty w stopniach, przeciwnie do ruchu wskazówek zegara. Argumenty po gwiazdce podaje się z nazwą.',
+  en: 'Put pc before the names, for example pc.add_line((0, 0), (100, 0)). A point is a pair (x, y), lengths are in the units of the drawing and angles in degrees, counterclockwise. Arguments after the asterisk are given with their names.',
+}[lang];
+const page = made['python/api']!;
+/** A paragraph that is indented is an example in code. */
+const paragraphs = (name: string, own: string) => {
+  const note = notes[name];
+  const text = lang === 'pl' ? note?.pl : own || note?.en;
+  if (!text) throw new Error(`src/data/api-notes.ts does not describe ${name} (${lang})`);
+  return text.split('\n\n');
+};
+const groups = api.map((group) => {
+  const names = groupNames[group.title];
+  if (!names) throw new Error(`src/data/api-notes.ts has no name for ${group.title}`);
+  return { ...group, slug: `g-${group.title.toLowerCase().replaceAll(' ', '-')}`, text: names[lang], depth: 2 };
+});
+const pieces = (text: string) => text.split('`');
+---
+<DocsPage lang={lang} id="python/api" title={page.title[lang]} description={page.description[lang]} headings={groups}>
+  <p>{lead}</p>
+  {groups.map((group) => (<>
+    <h2 id={group.slug}>{group.text}</h2>
+    {group.items.map((item) => (
+      <section id={item.name}>
+        <h3><code>{item.code}</code></h3>
+        {paragraphs(item.name, item.about).map((text) => (text.startsWith('    ')
+          ? <pre>{text.replace(/^ {4}/gm, '')}</pre>
+          : <p>{pieces(text).map((part, i) => (i % 2 ? <code>{part}</code> : part))}</p>))}
+        {'members' in item && item.members && item.members.length > 0 && (
+          <dl>{item.members.map((m) => <div><dt><code>.{m.code}</code></dt><dd>{paragraphs(`${item.name}.${m.name}`, m.about).join(' ')}</dd></div>)}</dl>
+        )}
+      </section>
+    ))}
+  </>))}
+</DocsPage>
+<style>
+  section { padding: 16px 0 6px; border-top: 1px solid var(--rule); }
+  h3 { margin: 0 0 8px; font: 400 18px/1.5 var(--mono); }
+  h3 code { padding: 0; background: none; font-size: 1em; color: var(--rust); overflow-wrap: anywhere; }
+  dl { margin: 0 0 14px 20px; }
+  dl div { padding: 7px 0; }
+  dt code { overflow-wrap: anywhere; }
+  dd { margin: 0 0 0 14px; color: var(--muted); }
+</style>
