@@ -6,8 +6,8 @@ import { release } from '../../data/release';
 import { github, url, type Lang } from '../../data/site';
 const { lang } = Astro.props as { lang: Lang };
 const t = {
-  pl: { title: 'Dziennik zmian', description: 'Co nowego w kolejnych wersjach PongoCAD, także w tej, która dopiero powstaje.', lead: 'Co doszło i co zostało naprawione, od najnowszej wersji.', released: 'Wydana', soon: 'W przygotowaniu', get: 'Pobierz tę wersję', notes: 'Pełny opis wydania', plan: 'Zobacz plan rozwoju', commits: 'Wszystkie zmiany w kodzie' },
-  en: { title: 'Changelog', description: 'What is new in each version of PongoCAD, also in the one still being made.', lead: 'What was added and what was repaired, from the newest version.', released: 'Released on', soon: 'In progress', get: 'Download this version', notes: 'Full release notes', plan: 'See the roadmap', commits: 'All changes in the code' },
+  pl: { title: 'Dziennik zmian', description: 'Co nowego w kolejnych wersjach PongoCAD, także w tej, która dopiero powstaje.', lead: 'Co doszło i co zostało naprawione, od najnowszej wersji.', released: 'Wydana', soon: 'W przygotowaniu', show: 'Pokaż zmiany', hide: 'Zwiń zmiany', get: 'Pobierz tę wersję', notes: 'Pełny opis wydania', plan: 'Zobacz plan rozwoju', commits: 'Wszystkie zmiany w kodzie' },
+  en: { title: 'Changelog', description: 'What is new in each version of PongoCAD, also in the one still being made.', lead: 'What was added and what was repaired, from the newest version.', released: 'Released on', soon: 'In progress', show: 'Show changes', hide: 'Hide changes', get: 'Download this version', notes: 'Full release notes', plan: 'See the roadmap', commits: 'All changes in the code' },
 }[lang];
 const day = (date: string) => new Date(date).toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
@@ -18,12 +18,15 @@ const day = (date: string) => new Date(date).toLocaleDateString(lang === 'pl' ? 
       {changelog.map((v) => (
         <VersionEntry id={`v${v.number}`} number={v.number} name={v.name} now={!v.date} state={v.date ? `${t.released} ${day(v.date)}` : t.soon}>
           <p>{v.intro[lang]}</p>
-          {v.groups.map((group) => (
-            <>
-              <h3 class="group">{group.title[lang]}</h3>
-              <dl>{group.changes.map((c) => <div><dt>{c.title[lang]}</dt><dd>{c.text[lang]}</dd></div>)}</dl>
-            </>
-          ))}
+          <details class="changes">
+            <summary><span class="show">{t.show} ({v.groups.reduce((sum, group) => sum + group.changes.length, 0)})</span><span class="hide">{t.hide}</span></summary>
+            {v.groups.map((group) => (
+              <>
+                <h3 class="group">{group.title[lang]}</h3>
+                <dl>{group.changes.map((c) => <div><dt>{c.title[lang]}</dt><dd>{c.text[lang]}</dd></div>)}</dl>
+              </>
+            ))}
+          </details>
           {v.date === release.date && (
             <div class="actions links"><a class="btn" href={url('download', lang)}>{t.get}</a><a class="btn ghost" href={release.notes}>{t.notes}</a></div>
           )}
@@ -38,5 +41,14 @@ const day = (date: string) => new Date(date).toLocaleDateString(lang === 'pl' ? 
   dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px 40px; }
   dt { font-weight: 600; }
   dd { margin: 0; opacity: .82; }
-  .links { margin-top: 36px; }
+  .links { margin-top: 28px; }
+  .changes { margin-top: 18px; }
+  summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 600 18px/1.2 var(--head); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ''; width: 8px; height: 8px; margin: 0 3px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); }
+  [open] > summary::before { transform: rotate(45deg); }
+  summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .hide, [open] > summary .show { display: none; }
+  [open] > summary .hide { display: inline; }
+  .changes .group { margin-top: 18px; }
 </style>

@@ -7,7 +7,7 @@ import '@fontsource/barlow-semi-condensed/700.css';
 import '../styles/global.css';
 import logo from '../assets/logo.png';
 import SiteMenu from '../components/SiteMenu.vue';
-import { asset, doc, featuresUrl, gitea, github, labels, langs, marketplace, menu, url, websiteRepo, type Lang, type PageId } from '../data/site';
+import { asset, doc, featuresUrl, gitea, github, labels, languageNames, langs, marketplace, menu, url, websiteRepo, type Lang, type PageId } from '../data/site';
 import { release } from '../data/release';
 
 interface Props { lang: Lang; page?: PageId; title: string; description: string }
@@ -75,11 +75,14 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <div class="strip">
       <div class="wrap">
         <span>{t.news} <a href={url('changelog', lang)}>{t.newsText}</a></span>
-        <nav aria-label={t.language}>
-          {langs.map((l) => (
-            <a href={url(page ?? 'home', l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l === 'pl' ? 'Polski' : 'English'}</a>
-          ))}
-        </nav>
+        <details class="languages">
+          <summary><span class="sr">{t.language}: </span>{languageNames[lang]}<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg></summary>
+          <ul>
+            {langs.map((l) => (
+              <li><a href={url(page ?? 'home', l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{languageNames[l]}</a></li>
+            ))}
+          </ul>
+        </details>
       </div>
     </div>
     <main id="main"><slot /></main>
@@ -97,6 +100,18 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
         <p class="legal">© 2026 {t.people}. {t.legal}</p>
       </div>
     </footer>
+    <script>
+      // The list of languages closes like a menu: with Escape and with a click elsewhere.
+      const list = document.querySelector<HTMLDetailsElement>('.languages')!;
+      addEventListener('pointerdown', (event) => {
+        if (!list.contains(event.target as Node)) list.open = false;
+      });
+      addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !list.open) return;
+        list.open = false;
+        list.querySelector('summary')!.focus();
+      });
+    </script>
   </body>
 </html>
 
@@ -109,10 +124,15 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
   .strip { background: var(--canvas-2); color: #fff; padding-inline: var(--gutter); font-size: 16px; }
   .strip .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; align-items: center; min-height: 48px; }
   .strip a { color: var(--orange); }
-  .strip nav { display: flex; gap: 18px; }
-  .strip nav a { color: #c6cad2; text-decoration: none; padding-block: 9px; }
-  .strip nav a:hover { color: #fff; }
-  .strip nav a[aria-current] { color: #fff; box-shadow: inset 0 -3px var(--orange); }
+  .languages { position: relative; }
+  .languages summary { display: flex; align-items: center; gap: 9px; min-height: 48px; cursor: pointer; list-style: none; }
+  .languages summary::-webkit-details-marker { display: none; }
+  .languages summary:hover { color: var(--orange); }
+  .languages[open] svg { transform: scaleY(-1); }
+  .languages ul { position: absolute; z-index: 5; top: 100%; right: 0; min-width: 170px; margin: 0; padding: 8px; list-style: none; background: #fff; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 14px 30px rgb(0 0 0 / .3); }
+  .languages a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+  .languages a:hover { background: var(--soft); }
+  .languages a[aria-current] { color: var(--rust); font-weight: 600; }
   footer { background: var(--canvas); color: #fff; padding: 64px var(--gutter) 36px; border-top: 1px solid var(--line); }
   .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; align-items: start; }
   footer .brand { color: #fff !important; }
@@ -123,6 +143,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
   .legal { margin: 40px 0 0; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; max-width: none; color: #a7adb8; }
   @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 460px) {
+    .languages ul { right: auto; left: 0; }
     .cols { grid-template-columns: 1fr; }
     .brand { font-size: 22px; gap: 8px; }
     .top { gap: 8px; }

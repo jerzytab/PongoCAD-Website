@@ -2,6 +2,7 @@ export type Lang = 'pl' | 'en';
 export type PageId = 'home' | 'overview' | 'changelog' | 'download' | 'start' | 'roadmap' | 'community';
 
 export const langs: Lang[] = ['pl', 'en'];
+export const languageNames: Record<Lang, string> = { pl: 'Polski', en: 'English' };
 
 /** Polish is the default language and lives at the root; English lives under /en/. */
 export const paths: Record<PageId, Record<Lang, string>> = {
