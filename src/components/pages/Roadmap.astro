@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { github, type Lang } from '../../data/site';
+import VersionEntry from '../VersionEntry.astro';
+import { github, url, type Lang } from '../../data/site';
 const { lang } = Astro.props as { lang: Lang };
 // Follows "Versions" in docs/PLAN.md of the program (branch development), as of 2026-12-30.
 type Item = [text: string, done?: boolean];
@@ -9,7 +10,7 @@ const t = {
   pl: {
     title: 'Plan rozwoju', description: 'Co jest gotowe i co będzie w kolejnych wersjach PongoCAD.',
     lead: 'Wydania mają numery i łacińskie nazwy, ale nie mają dat. Kolejność może się zmienić.',
-    done: 'gotowe', link: 'Pełny plan w repozytorium', idea: 'Zaproponuj zmianę',
+    done: 'gotowe', link: 'Pełny plan w repozytorium', idea: 'Zaproponuj zmianę', log: 'Dziennik zmian',
     versions: [
       { number: '0.1', name: 'Prototypus', state: 'Wydana 29 grudnia 2026', text: 'Pierwsza publiczna wersja, do wypróbowania.' },
       { number: '0.2', name: 'Aquaeductus', state: 'W przygotowaniu', now: true, text: 'Jak akwedukt łączy PongoCAD z innymi programami i danymi, a przy okazji przyspiesza codzienne rysowanie.', items: [['Przycinanie przez przeciągnięcie', true], ['Jedno pole wyszukiwania poleceń, warstw i ustawień', true], ['Kontrola i naprawa rysunku', true], ['Porównywanie rysunków i historia wersji', true], ['Własne dane obiektów, na przykład numer działki', true], ['PDF jako podkład', true], ['Projekt modułów'], ['Pliki DWG'], ['GIS: dane map i układy współrzędnych']] },
@@ -21,7 +22,7 @@ const t = {
   en: {
     title: 'Roadmap', description: 'What is ready and what comes in the next versions of PongoCAD.',
     lead: 'Releases have numbers and Latin names, but no dates. The order may change.',
-    done: 'done', link: 'The full plan in the repository', idea: 'Propose a change',
+    done: 'done', link: 'The full plan in the repository', idea: 'Propose a change', log: 'Changelog',
     versions: [
       { number: '0.1', name: 'Prototypus', state: 'Released on 29 December 2026', text: 'The first public version, to be tried.' },
       { number: '0.2', name: 'Aquaeductus', state: 'In progress', now: true, text: 'Like an aqueduct, it connects PongoCAD with other programs and data, and it makes everyday drawing quicker.', items: [['Trimming by dragging', true], ['One search field for commands, layers and settings', true], ['Checking and repairing a drawing', true], ['Comparing drawings and a history of versions', true], ['Own data of objects, such as the number of a plot', true], ['PDF as an underlay', true], ['The design of modules'], ['DWG files'], ['GIS: data of maps and coordinate systems']] },
@@ -37,31 +38,12 @@ const t = {
   <section class="band">
     <div class="wrap">
       {t.versions.map((v) => (
-        <article class:list={{ now: v.now }}>
-          <div class="number">{v.number}</div>
-          <div>
-            <h2>{v.name}</h2><p class="state">{v.state}</p><p>{v.text}</p>
-            {v.items && <ul>{v.items.map(([text, done]) => <li class:list={{ done }}>{text}{done && <span class="sr"> ({t.done})</span>}</li>)}</ul>}
-          </div>
-        </article>
+        <VersionEntry number={v.number} name={v.name} state={v.state} now={v.now}>
+          <p>{v.text}</p>
+          {v.items && <ul class="ticks">{v.items.map(([text, done]) => <li class:list={{ done }}>{text}{done && <span class="sr"> ({t.done})</span>}</li>)}</ul>}
+        </VersionEntry>
       ))}
-      <div class="actions" style="margin-top:44px"><a class="btn" href={`${github}/blob/development/docs/PLAN.md`}>{t.link}</a><a class="btn ghost" href={`${github}/issues`}>{t.idea}</a></div>
+      <div class="actions" style="margin-top:44px"><a class="btn" href={`${github}/blob/development/docs/PLAN.md`}>{t.link}</a><a class="btn ghost" href={url('changelog', lang)}>{t.log}</a><a class="btn ghost" href={`${github}/issues`}>{t.idea}</a></div>
     </div>
   </section>
 </Base>
-<style>
-  article { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
-  article.now { background: var(--canvas); color: #fff; border: 0; border-radius: 8px; padding: 36px clamp(18px, 3vw, 36px); margin-block: 8px; }
-  .number { font: 700 68px/.9 var(--head); }
-  .now .number { color: var(--orange); }
-  h2 { font-size: 32px; margin-bottom: .1em; }
-  .state { color: var(--muted); font-weight: 600; margin-bottom: .6em; }
-  .now .state { color: var(--orange); }
-  p { margin-bottom: 0; }
-  ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px 32px; }
-  li { padding-left: 34px; position: relative; }
-  li::before { content: ''; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border: 2px solid #8d939f; border-radius: 4px; }
-  li.done::before { background: var(--green); border-color: var(--green); }
-  li.done::after { content: ''; position: absolute; left: 8px; top: 7px; width: 5px; height: 10px; border: solid var(--canvas); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
-  @media (max-width: 640px) { article { grid-template-columns: minmax(0, 1fr); gap: 8px; } .number { font-size: 52px; } }
-</style>

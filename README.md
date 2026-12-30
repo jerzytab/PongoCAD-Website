@@ -31,7 +31,7 @@
   <ol>
     <li><a href="#-project-overview">🚀 Project Overview</a></li>
     <li><a href="#-license">📜 License</a></li>
-    <li><a href="#-getting-started">🧑‍💻 Getting Started</a></li>
+    <li><a href="#-getting-started">💻 Getting Started</a></li>
     <li><a href="#-folder-structure">📂 Folder Structure</a></li>
     <li><a href="#-after-a-release-of-pongocad">📦 After a Release of PongoCAD</a></li>
     <li><a href="#-languages">🌍 Languages</a></li>
@@ -53,8 +53,10 @@
 | :--- | :--- | :--- | :--- |
 | 🏠 Home | `/` | `/en/` | What the program can do, with drawings |
 | 📥 Download | `/pobierz/` | `/en/download/` | Files for every system, chosen by the system of the visitor |
+| 🦧 In brief | `/w-skrocie/` | `/en/overview/` | Facts, parts, formats and the story of the program |
 | 📐 First steps | `/pierwsze-kroki/` | `/en/first-steps/` | A command line that really draws, and more commands |
 | 🗺️ Roadmap | `/plan-rozwoju/` | `/en/roadmap/` | Versions, and what is already done |
+| 📝 Changelog | `/dziennik-zmian/` | `/en/changelog/` | What each version brought, also the one in progress |
 | 💬 Community | `/spolecznosc/` | `/en/community/` | How to report a problem and how to help |
 
 The pages are plain HTML made by Astro. Vue runs only where something moves: the menu, the choice of the system and
@@ -71,7 +73,7 @@ PongoCAD itself has a different license, the
 
 ![-----------------------------------------------------](./img/orange-gradient.png)
 
-## 🧑‍💻 Getting Started
+## 💻 Getting Started
 
 You need [Node.js](https://nodejs.org) 22.23.4 or newer.
 
@@ -102,6 +104,7 @@ PongoCAD-Website/
   │   │   ├── 📐  art/          # Drawings (SVG)
   │   │   └── 📄  pages/        # Pages, each with its texts in both languages
   │   ├── 🗄️  data/
+  │   │   ├── 📝  changelog.ts  # What changed in each version
   │   │   ├── 📦  release.ts    # Version, files, sizes and SHA-256 sums
   │   │   └── 🔗  site.ts       # Addresses of pages, menu, links to repositories
   │   ├── 🧱  layouts/          # Header, footer and everything around a page
@@ -117,10 +120,11 @@ PongoCAD-Website/
 ## 📦 After a Release of PongoCAD
 
 1. Change the version, name, date, files, sizes and SHA-256 sums in [`src/data/release.ts`](./src/data/release.ts).
-2. Mark what is done in [`src/components/pages/Roadmap.astro`](./src/components/pages/Roadmap.astro).
-3. If the window of the program looks different, replace
+2. In [`src/data/changelog.ts`](./src/data/changelog.ts) give the version its date and start the next one.
+3. Mark what is done in [`src/components/pages/Roadmap.astro`](./src/components/pages/Roadmap.astro).
+4. If the window of the program looks different, replace
    [`src/assets/pongocad-window.png`](./src/assets/pongocad-window.png).
-4. Check the "young program" part of [`src/components/pages/Home.astro`](./src/components/pages/Home.astro): it says
+5. Check the "young program" part of [`src/components/pages/Home.astro`](./src/components/pages/Home.astro): it says
    what PongoCAD cannot do yet.
 
 ![-----------------------------------------------------](./img/orange-gradient.png)

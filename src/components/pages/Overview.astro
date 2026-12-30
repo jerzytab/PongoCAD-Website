@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import windowShot from '../../assets/pongocad-window.png';
+import Base from '../../layouts/Base.astro';
+import { doc, featuresUrl, github, marketplace, url, type Lang } from '../../data/site';
+import { release } from '../../data/release';
+const { lang } = Astro.props as { lang: Lang };
+const gpl = doc('LICENSE');
+const t = {
+  pl: {
+    title: 'PongoCAD w skrócie', description: 'Czym jest PongoCAD, dla kogo powstaje, z czego się składa i jakie pliki obsługuje.',
+    lead: 'Program do dokładnych rysunków płaskich: planów, detali, schematów i map. Działa na Twoim komputerze, także bez internetu.',
+    get: 'Pobierz', features: 'Zobacz możliwości', shot: 'Okno PongoCAD z rzutem mieszkania, wymiarami i tabelą pomieszczeń',
+    facts: [['Wersja', `${release.version} „${release.name}”`, url('changelog', lang)], ['Systemy', 'Windows i Linux', url('download', lang)], ['Języki', 'polski i angielski, także nazwy poleceń'], ['Cena', 'za darmo, bez konta'], ['Licencja', 'GNU GPL 3 lub nowsza', gpl], ['Autor', 'Krzysztof Łągiewczyk i współtwórcy', url('community', lang)]],
+    whoTitle: 'Dla kogo',
+    who: [['Uczysz się lub uczysz innych', 'Rysunku technicznego można uczyć się bez kosztów, w szkole i w domu. Pomoc z przykładami jest w programie, pod F1.'], ['Rysujesz w pracy', 'Małe biuro projektowe albo geodezyjne znajdzie tu znajome polecenia i wymianę plików przez DXF.'], ['Planujesz coś swojego', 'Dom, działkę albo okolicę. Do otwarcia i poprawienia planu nie trzeba kupować licencji.']],
+    partsTitle: 'Z czego się składa',
+    parts: [['Program', 'Rysowanie, wymiary, bloki, arkusze i wydruk. Wszystko, czego potrzeba do rysunku, w jednym oknie.', 'Zobacz możliwości', featuresUrl(lang)], ['Marketplace', 'Paczki symboli i skryptów, które instalujesz z programu. Każda jest sprawdzana przed publikacją.', 'Otwórz Marketplace', marketplace], ['Skrypty', 'Własne polecenia w Pythonie, które rysują i liczą za Ciebie.', 'Przykłady', `${github}/tree/main/docs/skrypty`], ['Czat AI', 'Dodatek dla chętnych, domyślnie wyłączony. Wszystko inne działa bez niego.', 'Co i komu wysyła', doc('PRIVACY.md')]],
+    filesTitle: 'Pliki', format: 'Format', what: 'Do czego',
+    files: [['.pongo', 'Własny format programu. Zachowuje cały rysunek.'], ['.dxf', 'Wymiana z AutoCAD-em i innymi programami, w obie strony. Czego DXF nie zna, to przepada.'], ['.pdf', 'Gotowe arkusze do druku i wysłania.'], ['.csv', 'Zestawienia bloków, długości i powierzchni do arkusza kalkulacyjnego.'], ['.dwg', 'Jeszcze nie. Jest w planie wersji 0.2.']],
+    storyTitle: 'Krótka historia',
+    story: [['Październik 2026', 'Pierwszy kod. Projekt zaczyna się od pustego okna, siatki i widoku.'], ['Grudzień 2026', 'MicroCAD, bo tak się wtedy nazywał, zmienia nazwę na PongoCAD. Pongo to łacińska nazwa orangutana, którego widać w logo.'], ['29 grudnia 2026', 'Wychodzi 0.1 „Prototypus”, pierwsza publiczna wersja.']],
+    more: 'Co dalej: plan rozwoju',
+  },
+  en: {
+    title: 'PongoCAD in brief', description: 'What PongoCAD is, who it is for, what it is made of and which files it handles.',
+    lead: 'A program for exact flat drawings: plans, details, diagrams and maps. It works on your computer, also without the internet.',
+    get: 'Download', features: 'See the features', shot: 'The PongoCAD window with a plan of a flat, dimensions and a table of rooms',
+    facts: [['Version', `${release.version} “${release.name}”`, url('changelog', lang)], ['Systems', 'Windows and Linux', url('download', lang)], ['Languages', 'English and Polish, also the names of commands'], ['Price', 'free, without an account'], ['License', 'GNU GPL 3 or later', gpl], ['Author', 'Krzysztof Łągiewczyk and contributors', url('community', lang)]],
+    whoTitle: 'Who it is for',
+    who: [['You learn or teach', 'Technical drawing can be learned at no cost, at school and at home. Help with examples is in the program, under F1.'], ['You draw at work', 'A small design or surveying office will find familiar commands and an exchange of files through DXF.'], ['You plan something of your own', 'A house, a plot or a neighbourhood. Opening and correcting a plan does not take buying a license.']],
+    partsTitle: 'What it is made of',
+    parts: [['The program', 'Drawing, dimensions, blocks, sheets and printing. All that a drawing needs, in one window.', 'See the features', featuresUrl(lang)], ['Marketplace', 'Packages of symbols and scripts that you install from the program. Each is reviewed before it is published.', 'Open the Marketplace', marketplace], ['Scripts', 'Your own commands in Python, which draw and count for you.', 'Examples', `${github}/tree/main/docs/skrypty`], ['AI chat', 'An extra for those who want it, off by default. Everything else works without it.', 'What it sends and to whom', doc('PRIVACY.md')]],
+    filesTitle: 'Files', format: 'Format', what: 'What it is for',
+    files: [['.pongo', 'The program’s own format. It keeps the whole drawing.'], ['.dxf', 'Exchange with AutoCAD and other programs, both ways. What DXF cannot hold is lost.'], ['.pdf', 'Finished sheets to print and send.'], ['.csv', 'Lists of blocks, lengths and areas for a spreadsheet.'], ['.dwg', 'Not yet. It is planned for version 0.2.']],
+    storyTitle: 'A short history',
+    story: [['October 2026', 'The first code. The project starts from an empty window, a grid and a view.'], ['December 2026', 'MicroCAD, as it was called then, becomes PongoCAD. Pongo is the Latin name of the orangutan you can see in the logo.'], ['29 December 2026', '0.1 “Prototypus” comes out, the first public version.']],
+    more: 'What comes next: the roadmap',
+  },
+}[lang];
+---
+<Base lang={lang} page="overview" title={t.title} description={t.description}>
+  <div class="page-head cad-grid">
+    <div class="wrap">
+      <h1>{t.title}</h1><p>{t.lead}</p>
+      <div class="actions"><a class="btn" href={url('download', lang)}>{t.get}</a><a class="btn ghost" href={featuresUrl(lang)}>{t.features}</a></div>
+    </div>
+  </div>
+  <section class="band">
+    <div class="wrap about">
+      <Image src={windowShot} alt={t.shot} widths={[640, 960, 1500]} sizes="(max-width: 900px) 95vw, 720px" loading="eager" />
+      <dl>{t.facts.map(([name, value, href]) => <div><dt>{name}</dt><dd>{href ? <a href={href}>{value}</a> : value}</dd></div>)}</dl>
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="wrap"><h2>{t.whoTitle}</h2><div class="grid3">{t.who.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div></div>
+  </section>
+  <section class="band">
+    <div class="wrap"><h2>{t.partsTitle}</h2><div class="parts">{t.parts.map(([a, b, label, href]) => <div><h3>{a}</h3><p>{b}</p><a href={href}>{label}</a></div>)}</div></div>
+  </section>
+  <section class="band dark cad-grid">
+    <div class="wrap files">
+      <h2>{t.filesTitle}</h2>
+      <table><thead><tr><th>{t.format}</th><th>{t.what}</th></tr></thead><tbody>{t.files.map(([a, b]) => <tr><td><code>{a}</code></td><td>{b}</td></tr>)}</tbody></table>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>{t.storyTitle}</h2>
+      <ol>{t.story.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
+      <a class="btn ghost" href={url('roadmap', lang)}>{t.more}</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .page-head .actions { margin-top: 28px; }
+  .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+  .about img { width: 100%; border-radius: 8px; }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  dt { font: 600 18px/1.5 var(--head); }
+  dd { margin: 0; }
+  .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 72px; }
+  .parts p { margin-bottom: .4em; color: var(--muted); }
+  .parts a { font-weight: 600; }
+  .files { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 60px; }
+  .files th, .files td { border-color: var(--line); }
+  .files code { color: var(--yellow); font-size: 17px; }
+  ol { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 0; }
+  li { position: relative; padding: 28px 36px 0 0; border-top: 3px solid var(--rust); }
+  li::before { content: ''; position: absolute; top: -10px; left: 0; width: 17px; height: 17px; background: var(--rust); }
+  li p { margin: 0; color: var(--muted); }
+  @media (max-width: 900px) { .about, .files { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .parts, ol { grid-template-columns: minmax(0, 1fr); } }
+</style>

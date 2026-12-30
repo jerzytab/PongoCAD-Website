@@ -7,7 +7,7 @@ import '@fontsource/barlow-semi-condensed/700.css';
 import '../styles/global.css';
 import logo from '../assets/logo.png';
 import SiteMenu from '../components/SiteMenu.vue';
-import { asset, doc, gitea, github, langs, marketplace, nav, url, websiteRepo, type Lang, type PageId } from '../data/site';
+import { asset, doc, featuresUrl, gitea, github, labels, langs, marketplace, menu, url, websiteRepo, type Lang, type PageId } from '../data/site';
 import { release } from '../data/release';
 
 interface Props { lang: Lang; page?: PageId; title: string; description: string }
@@ -17,7 +17,7 @@ const t = {
   pl: {
     skip: 'Przejdź do treści', features: 'Możliwości', download: 'Pobierz', menu: 'Menu', close: 'Zamknij',
     news: 'Nowość:', newsText: `PongoCAD ${release.version} „${release.name}” do pobrania`, language: 'Język strony',
-    program: 'Program', project: 'Projekt', code: 'Kod', notes: 'Opis wydania', privacy: 'Prywatność',
+    program: 'Program', project: 'Projekt', code: 'Kod', privacy: 'Prywatność',
     issues: 'Zgłoś błąd', conduct: 'Kodeks postępowania', security: 'Bezpieczeństwo', license: 'Licencja GPL-3.0',
     build: 'Budowanie programu', web: 'Kod tej strony',
     legal: 'PongoCAD to niezależny projekt, niezwiązany z firmą Autodesk. AutoCAD i DWG są znakami towarowymi Autodesk, Inc.',
@@ -26,7 +26,7 @@ const t = {
   en: {
     skip: 'Skip to content', features: 'Features', download: 'Download', menu: 'Menu', close: 'Close',
     news: 'New:', newsText: `PongoCAD ${release.version} “${release.name}” is ready to download`, language: 'Language of the page',
-    program: 'Program', project: 'Project', code: 'Code', notes: 'Release notes', privacy: 'Privacy',
+    program: 'Program', project: 'Project', code: 'Code', privacy: 'Privacy',
     issues: 'Report a problem', conduct: 'Code of conduct', security: 'Security', license: 'GPL-3.0 license',
     build: 'Building the program', web: 'Code of this website',
     legal: 'PongoCAD is an independent project, not connected with Autodesk. AutoCAD and DWG are trademarks of Autodesk, Inc.',
@@ -34,15 +34,11 @@ const t = {
   },
 }[lang];
 
-const features = `${url('home', lang)}#${lang === 'pl' ? 'mozliwosci' : 'features'}`;
-const links = [
-  { href: features, label: t.features, current: false },
-  ...nav[lang].map((item) => ({ href: url(item.page, lang), label: item.label, current: item.page === page })),
-];
+const to = (id: Exclude<PageId, 'home'>) => [labels[id][lang], url(id, lang)];
 const columns = [
-  { title: t.program, links: [[t.download, url('download', lang)], [t.features, features], [t.notes, release.notes], ['Marketplace', marketplace]] },
-  { title: t.project, links: [...nav[lang].map((i) => [i.label, url(i.page, lang)]), [t.issues, `${github}/issues`], [t.conduct, doc('CODE_OF_CONDUCT.md')]] },
-  { title: t.code, links: [['GitHub', github], ['Gitea', gitea], [t.build, doc('docs/BUILDING.md')], [t.license, doc('LICENSE')], [t.privacy, doc('PRIVACY.md')], [t.security, doc('SECURITY.md')], [t.web, websiteRepo]] },
+  { title: t.program, links: [to('download'), to('overview'), [t.features, featuresUrl(lang)], to('changelog'), to('roadmap'), ['Marketplace', marketplace]] },
+  { title: t.project, links: [to('start'), to('community'), [t.issues, `${github}/issues`], [t.conduct, doc('CODE_OF_CONDUCT.md')], [t.privacy, doc('PRIVACY.md')], [t.security, doc('SECURITY.md')]] },
+  { title: t.code, links: [['GitHub', github], ['Gitea', gitea], [t.build, doc('docs/BUILDING.md')], [t.license, doc('LICENSE')], [t.web, websiteRepo]] },
 ];
 const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
@@ -72,13 +68,13 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <header>
       <div class="wrap top">
         <a class="brand" href={url('home', lang)}><Image src={logo} alt="" width={44} height={44} densities={[1, 2]} loading="eager" />PongoCAD</a>
-        <SiteMenu client:load links={links} openLabel={t.menu} closeLabel={t.close} />
+        <SiteMenu client:load items={menu(lang, page)} openLabel={t.menu} closeLabel={t.close} />
         <a class="btn" href={url('download', lang)}>{t.download}</a>
       </div>
     </header>
     <div class="strip">
       <div class="wrap">
-        <span>{t.news} <a href={release.notes}>{t.newsText}</a></span>
+        <span>{t.news} <a href={url('changelog', lang)}>{t.newsText}</a></span>
         <nav aria-label={t.language}>
           {langs.map((l) => (
             <a href={url(page ?? 'home', l)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l === 'pl' ? 'Polski' : 'English'}</a>
