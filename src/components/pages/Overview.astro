@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import windowShot from '../../assets/pongocad-window.png';
+import windowEn from '../../assets/pongocad-window-en.png';
+import windowPl from '../../assets/pongocad-window-pl.png';
 import Base from '../../layouts/Base.astro';
 import { doc, featuresUrl, github, marketplace, url, type Lang } from '../../data/site';
 import { release } from '../../data/release';
@@ -10,7 +11,7 @@ const t = {
   pl: {
     title: 'PongoCAD w skrócie', description: 'Czym jest PongoCAD, dla kogo powstaje, z czego się składa i jakie pliki obsługuje.',
     lead: 'Program do dokładnych rysunków płaskich: planów, detali, schematów i map. Działa na Twoim komputerze, także bez internetu.',
-    get: 'Pobierz', features: 'Zobacz możliwości', shot: 'Okno PongoCAD z rzutem mieszkania, wymiarami i tabelą pomieszczeń',
+    get: 'Pobierz', features: 'Zobacz możliwości', shot: 'Okno PongoCAD z rzutem parteru domu, wymiarami i zestawieniami',
     facts: [['Wersja', `${release.version} „${release.name}”`, url('changelog', lang)], ['Systemy', 'Windows i Linux', url('download', lang)], ['Języki', 'polski i angielski, także nazwy poleceń'], ['Cena', 'za darmo, bez konta'], ['Licencja', 'GNU GPL 3 lub nowsza', gpl], ['Autor', 'Krzysztof Łągiewczyk i współtwórcy', url('community', lang)]],
     whoTitle: 'Dla kogo',
     who: [['Uczysz się lub uczysz innych', 'Rysunku technicznego można uczyć się bez kosztów, w szkole i w domu. Pomoc z przykładami jest w programie, pod F1.'], ['Rysujesz w pracy', 'Małe biuro projektowe albo geodezyjne znajdzie tu znajome polecenia i wymianę plików przez DXF.'], ['Planujesz coś swojego', 'Dom, działkę albo okolicę. Do otwarcia i poprawienia planu nie trzeba kupować licencji.']],
@@ -25,7 +26,7 @@ const t = {
   en: {
     title: 'PongoCAD in brief', description: 'What PongoCAD is, who it is for, what it is made of and which files it handles.',
     lead: 'A program for exact flat drawings: plans, details, diagrams and maps. It works on your computer, also without the internet.',
-    get: 'Download', features: 'See the features', shot: 'The PongoCAD window with a plan of a flat, dimensions and a table of rooms',
+    get: 'Download', features: 'See the features', shot: 'The PongoCAD window with a ground floor plan, dimensions and schedules',
     facts: [['Version', `${release.version} “${release.name}”`, url('changelog', lang)], ['Systems', 'Windows and Linux', url('download', lang)], ['Languages', 'English and Polish, also the names of commands'], ['Price', 'free, without an account'], ['License', 'GNU GPL 3 or later', gpl], ['Author', 'Krzysztof Łągiewczyk and contributors', url('community', lang)]],
     whoTitle: 'Who it is for',
     who: [['You learn or teach', 'Technical drawing can be learned at no cost, at school and at home. Help with examples is in the program, under F1.'], ['You draw at work', 'A small design or surveying office will find familiar commands and an exchange of files through DXF.'], ['You plan something of your own', 'A house, a plot or a neighbourhood. Opening and correcting a plan does not take buying a license.']],
@@ -48,7 +49,7 @@ const t = {
   </div>
   <section class="band">
     <div class="wrap about">
-      <Image src={windowShot} alt={t.shot} widths={[640, 960, 1500]} sizes="(max-width: 900px) 95vw, 720px" loading="eager" />
+      <Image src={lang === 'pl' ? windowPl : windowEn} alt={t.shot} widths={[640, 960, 1600]} sizes="(max-width: 900px) 95vw, 720px" loading="eager" />
       <dl>{t.facts.map(([name, value, href]) => <div><dt>{name}</dt><dd>{href ? <a href={href}>{value}</a> : value}</dd></div>)}</dl>
     </div>
   </section>

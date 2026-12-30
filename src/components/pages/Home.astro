@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import windowShot from '../../assets/pongocad-window.png';
+import windowEn from '../../assets/pongocad-window-en.png';
+import windowPl from '../../assets/pongocad-window-pl.png';
 import Base from '../../layouts/Base.astro';
 import BlocksArt from '../art/BlocksArt.astro';
 import HolesArt from '../art/HolesArt.astro';
@@ -19,7 +20,7 @@ const t = {
     h1: 'Otwarty CAD do rysunków 2D',
     lead: 'Darmowy program CAD 2D do planów, detali, schematów i map. Bez konta, a rysunki zostają na Twoim komputerze.',
     get: 'Pobierz PongoCAD', whatsNew: 'Zobacz, co nowego w wersji', systems: 'Dostępne systemy',
-    shot: 'Okno PongoCAD z rzutem mieszkania, wymiarami i tabelą pomieszczeń', id: 'mozliwosci',
+    shot: 'Okno PongoCAD z rzutem parteru domu, wymiarami i zestawieniami pomieszczeń, okien i drzwi', id: 'mozliwosci',
     script: '"""Rząd zwymiarowanych otworów."""\nimport pongocad as pc\n\n@pc.command("OTWORY")\ndef holes(count: int = 5, spacing: float = 20.0):\n    start = pc.ask_point("Pierwszy otwór")\n    layer = pc.layers.ensure("Otwory", color="red")\n    for i in range(count):\n        pc.add_circle(start + (i * spacing, 0), 4, layer=layer)',
     scriptNote: 'To skrócony przykład. Pełny skrypt dodaje też wymiary i tabelę:', scriptLink: 'zobacz otwory.py',
     statusTitle: 'To młody program',
@@ -47,7 +48,7 @@ const t = {
     h1: 'Open source for CAD',
     lead: 'A free 2D CAD program for plans, details, diagrams and maps. No account, and your drawings stay on your computer.',
     get: 'Download PongoCAD', whatsNew: "See what's new in version", systems: 'Available systems',
-    shot: 'The PongoCAD window with a plan of a flat, dimensions and a table of rooms', id: 'features',
+    shot: 'The PongoCAD window with a ground floor plan, dimensions and schedules of rooms, windows and doors', id: 'features',
     script: '"""A row of holes with dimensions."""\nimport pongocad as pc\n\n@pc.command("HOLES")\ndef holes(count: int = 5, spacing: float = 20.0):\n    start = pc.ask_point("First hole")\n    layer = pc.layers.ensure("Holes", color="red")\n    for i in range(count):\n        pc.add_circle(start + (i * spacing, 0), 4, layer=layer)',
     scriptNote: 'This is a shortened example. The full script also adds the dimensions and the table:', scriptLink: 'see otwory.py (in Polish)',
     statusTitle: 'The program is young',
@@ -140,7 +141,7 @@ const features = {
           <li><SystemIcon system="linux" />GNU/Linux</li>
         </ul>
       </div>
-      <div class="shot"><Image src={windowShot} alt={t.shot} widths={[640, 960, 1500]} sizes="(max-width: 900px) 95vw, 1000px" loading="eager" fetchpriority="high" /></div>
+      <div class="shot"><Image src={lang === 'pl' ? windowPl : windowEn} alt={t.shot} widths={[640, 960, 1600]} sizes="(max-width: 900px) 95vw, 1000px" loading="eager" fetchpriority="high" /></div>
     </div>
   </section>
 

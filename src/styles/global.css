@@ -76,3 +76,7 @@ th { font: 600 17px/1.3 var(--head); }
   .grid3 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* colours of the layers of a drawing, on the screen and on paper */
+.on-canvas { --floor: #303339; --insulation: #6b5320; --poche: #7d838f; --partitions: #6d727d; --furniture: #9aa1af; --openings: #5b9df5; --walls: #f2f4f8; --axes: #d0565c; --dimensions: #6bc98a; --text: #f3c04f; --marks: #f58a52; }
+.on-paper { --floor: #dfe2e7; --insulation: #d8b25c; --poche: #8a909b; --partitions: #a9aeb8; --furniture: #7b818d; --openings: #1f62bd; --walls: #1c1d21; --axes: #b5421a; --dimensions: #3d4350; --text: #1c1d21; --marks: #1c1d21; }

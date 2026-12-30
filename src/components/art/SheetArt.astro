@@ -1,24 +1,39 @@
 ---
 import type { Lang } from '../../data/site';
-import PlanLines from './PlanLines.astro';
 import { release } from '../../data/release';
+import { around, elevation, names, plan } from '../../drawings/house';
+import { box, corners, label, path, type Shape } from '../../drawings/shapes';
+import Drawing from './Drawing.astro';
 const { lang } = Astro.props as { lang: Lang };
-const t = lang === 'pl'
-  ? { alt: 'Arkusz A3 z rzutem w skali 1:50 i drzwiami w skali 1:20', plan: 'Rzut mieszkania', door: 'Drzwi wejściowe', sheet: 'Arkusz 1' }
-  : { alt: 'An A3 sheet with a plan at 1:50 and a door at 1:20', plan: 'Plan of the flat', door: 'Entrance door', sheet: 'Sheet 1' };
-// The sheet is drawn in millimetres of paper: 1 unit of the plan is 0.4 mm at 1:50 and 1 mm at 1:20.
+const pl = lang === 'pl';
+const t = names(lang);
+const alt = pl ? 'Arkusz A3 z rzutem domu w skali 1:75, elewacją 1:100 i ścianą 1:10' : 'An A3 sheet with a plan of a house at 1:75, an elevation at 1:100 and a wall at 1:10';
+
+// A piece of the outer wall, from the outside: plaster, insulation, blocks, plaster.
+const layers = pl ? ['Tynk cienkowarstwowy 5 mm', 'Wełna mineralna 140 mm', 'Bloczek 240 mm', 'Tynk gipsowy 10 mm'] : ['Thin render 5 mm', 'Mineral wool 140 mm', 'Block 240 mm', 'Gypsum plaster 10 mm'];
+const wool: Shape[] = Array.from({ length: 9 }, (_, i) => path('insulation', [[8, i * 90], [137, i * 90 + 45], [8, i * 90 + 90]]));
+const wall: Shape[] = [
+  ...wool, { kind: 'hatch', layer: 'poche', points: corners(145, 0, 240, 810), lines: [{ angle: 45, gap: 34 }] },
+  ...[0, 5, 145, 385, 395].map((x) => path('walls', [[x, 0], [x, 810]])), path('walls', [[145, 270], [385, 270]]), path('walls', [[145, 540], [385, 540]]),
+  path('text', [[-40, 0], [170, 0], [190, 40], [210, -40], [230, 0], [435, 0]]), path('text', [[-40, 810], [170, 810], [190, 850], [210, 770], [230, 810], [435, 810]]),
+  ...layers.flatMap((text, i) => [path('text', [[[3, 75, 265, 390][i]!, 700 - i * 150], [520, 700 - i * 150]]), label(text, 545, 700 - i * 150, 50, { align: 'left' })]),
+];
+const facts = [[pl ? 'Projekt' : 'Project', t.project], [pl ? 'Rysunek' : 'Drawing', pl ? 'Rzut, elewacja, detal' : 'Plan, elevation, detail'], [pl ? 'Program' : 'Program', `PongoCAD ${release.version}`]];
+// The sheet is drawn in millimetres of paper; each view has a scale of its own.
 ---
-<svg viewBox="-14 -14 448 325" role="img" aria-label={t.alt} style="--wall:#1c1d21;--opening:#1f62bd;--thing:#7b818d;--paper:#fff">
-  <rect x="5" y="6" width="420" height="297" fill="#0004" />
+<svg viewBox="-12 -12 444 321" role="img" aria-label={alt} class="on-paper">
+  <rect x="4" y="5" width="420" height="297" fill="#0005" />
   <rect width="420" height="297" fill="#fff" />
-  <path d="M20 10H410V287H20Z" fill="none" stroke="#1c1d21" />
-  <svg x="36" y="36" width="190" height="130" viewBox="68 18 475 325"><PlanLines /></svg>
-  <svg x="262" y="36" width="120" height="110" viewBox="50 45 120 110"><PlanLines /></svg>
-  <path d="M262 36h120v110h-120z" fill="none" stroke="#9aa0ab" stroke-dasharray="5 3" />
-  <g fill="#1c1d21" font-size="11">
-    <text x="36" y="184" font-size="13" font-weight="600">{t.plan}</text><text x="36" y="198">1:50</text>
-    <text x="262" y="164" font-size="13" font-weight="600">{t.door}</text><text x="262" y="178">1:20</text>
+  <path d="M20 8H412V289H20Z" fill="none" stroke="#1c1d21" stroke-width="1.2" />
+  <svg x="24" y="16" width="212" height="183.3" viewBox="-2700 -10900 15900 13750"><Drawing shapes={[...plan(lang), ...around()]} thick={0.6} /></svg>
+  <svg x="240" y="20" width="170" height="84" viewBox="-2300 -7750 17000 8400"><Drawing shapes={elevation()} thick={0.7} /></svg>
+  <svg x="244" y="122" width="160" height="90" viewBox="-60 -870 1600 900"><Drawing shapes={wall} thick={0.8} /></svg>
+  <g fill="#1c1d21">
+    {[[30, 207, t.title, '1:75'], [244, 113, t.elevation, '1:100'], [244, 221, t.detail, '1:10']].map(([x, y, name, scale]) => <><text x={x} y={y} font-size="7.5" font-weight="600">{name}</text><text x={x} y={+y! + 8} font-size="6">{scale}</text></>)}
   </g>
-  <path d="M230 237H410M230 237V287M340 237V287M230 262H340" fill="none" stroke="#1c1d21" />
-  <g fill="#1c1d21" font-size="12"><text x="237" y="254" font-weight="600">{t.plan}</text><text x="237" y="279">PongoCAD {release.version}</text><text x="350" y="267">{t.sheet}</text></g>
+  <path d="M252 235H412M252 235V289M252 253H372M252 271H372M288 235V289M372 235V289" fill="none" stroke="#1c1d21" />
+  <g fill="#1c1d21" font-size="6.4">
+    {facts.map(([what, value], i) => <><text x="256" y={246 + i * 18} fill="#5b606b">{what}</text><text x="292" y={246 + i * 18} font-weight="600">{value}</text></>)}
+    <text x="392" y="259" text-anchor="middle" fill="#5b606b">{pl ? 'Arkusz' : 'Sheet'}</text><text x="392" y="277" text-anchor="middle" font-size="15" font-weight="600">A-01</text>
+  </g>
 </svg>

@@ -99,7 +99,7 @@ The website then waits at <http://localhost:4321> and refreshes itself after eve
 PongoCAD-Website/
   ├── 🖼️  img/                  # Images of this README
   ├── 📄  public/               # Files served as they are (icon, logo)
-  ├── 🔧  scripts/              # Reads the help from the code of PongoCAD
+  ├── 🔧  scripts/              # Reads the help of PongoCAD, writes the house as a .pongo file
   ├── 💻  src/
   │   ├── 🖼️  assets/           # Images that Astro makes smaller
   │   ├── 🧩  components/       # Interactive parts in Vue
@@ -110,6 +110,7 @@ PongoCAD-Website/
   │   │   ├── 📖  help.json     # The help of the program, written by scripts/read-help.mjs
   │   │   ├── 📦  release.ts    # Version, files, sizes and SHA-256 sums
   │   │   └── 🔗  site.ts       # Addresses of pages, menu, links to repositories
+  │   ├── 🏠  drawings/         # The house shown on the pages, as shapes in millimetres
   │   ├── 🧱  layouts/          # Header, footer and everything around a page
   │   ├── 🧭  pages/            # Makes the addresses of both languages
   │   └── 🎨  styles/           # Colours, type and shared styles
@@ -127,8 +128,8 @@ PongoCAD-Website/
 3. Mark what is done in [`src/components/pages/Roadmap.astro`](./src/components/pages/Roadmap.astro).
 4. Read the help of the new version into the documentation, with the folder of the PongoCAD repository:
    `node scripts/read-help.mjs ../PongoCAD v0.2.0`. Do not change `src/data/help.json` by hand.
-5. If the window of the program looks different, replace
-   [`src/assets/pongocad-window.png`](./src/assets/pongocad-window.png).
+5. If the window of the program looks different, write its drawing with `node scripts/write-house.mjs en House.pongo`
+   (and `pl Dom.pongo`), open it in PongoCAD and replace the pictures `src/assets/pongocad-window-en.png` and `-pl.png`.
 6. Check the "young program" part of [`src/components/pages/Home.astro`](./src/components/pages/Home.astro): it says
    what PongoCAD cannot do yet.
 

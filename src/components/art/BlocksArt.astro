@@ -1,23 +1,36 @@
 ---
 import type { Lang } from '../../data/site';
+import { box, circle, corners, label, path, type Shape } from '../../drawings/shapes';
+import Drawing from './Drawing.astro';
 const { lang } = Astro.props as { lang: Lang };
-const t = lang === 'pl'
-  ? { alt: 'Ten sam blok drzwi w trzech szerokościach, w rzucie i w widoku', plan: 'Rzut', front: 'Widok' }
-  : { alt: 'The same door block in three widths, as a plan and as a front view', plan: 'Plan', front: 'Front' };
-const doors = [{ x: 70, w: 700 }, { x: 215, w: 800 }, { x: 375, w: 900 }].map((d) => ({ ...d, s: d.w / 9 }));
+const pl = lang === 'pl';
+const alt = pl ? 'Ten sam blok drzwi w trzech szerokościach, w rzucie i w widoku' : 'The same door block in three widths, as a plan and as a front view';
+
+const shapes: Shape[] = [];
+let x = 0;
+for (const width of [700, 800, 900]) {
+  const [w, high] = [width + 100, 2100];
+  // front view: a frame, panels, a pane of glass and a handle
+  const inner = width - 240;
+  shapes.push(
+    box('walls', x, 0, w, high + 50), box('openings', x + 50, 0, width, high), path('openings', [[x, high + 50], [x + 50, high]]), path('openings', [[x + w, high + 50], [x + w - 50, high]]),
+    ...[[180, 640], [900, 1080]].flatMap(([y, h]) => [box('furniture', x + 170, y!, inner, h!), box('furniture', x + 200, y! + 30, inner - 60, h! - 60)]),
+    ...[1260, 1620].map((y) => path('furniture', [[x + 200, y], [x + 170 + inner - 30, y]])),
+    path('furniture', [[x + 260, 1680], [x + 170 + inner * 0.55, 1900]]), path('furniture', [[x + 230, 1330], [x + 170 + inner * 0.7, 1580]]),
+    circle('text', x + width - 10, 1000, 28), path('text', [[x + width - 10, 1000], [x + width - 130, 1000]], false, 26), circle('text', x + width - 10, 900, 16),
+    { kind: 'dimension', layer: 'dimensions', from: [x + 50, -60], to: [x + 50 + width, -60], line: [x, -330] },
+  );
+  // plan, above
+  const y = 2750;
+  for (const [a, b] of [[x - 130, x], [x + w, x + w + 130]] as const) {
+    shapes.push({ kind: 'hatch', layer: 'poche', points: corners(a, y, b - a, 160), lines: [{ angle: 45, gap: 48 }] }, path('walls', [[a, y], [b, y]]), path('walls', [[a, y + 160], [b, y + 160]]));
+  }
+  shapes.push(
+    box('openings', x, y - 20, 50, 200), box('openings', x + 50 + width, y - 20, 50, 200), box('openings', x + 50, y + 160, 45, width),
+    { kind: 'arc', layer: 'openings', center: [x + 50, y + 160], radius: width, from: 0, to: 90 }, label(`D${width / 10}`, x + w / 2 + 90, y + 330, 120),
+  );
+  x += w + 480;
+}
+shapes.push(path('walls', [[-200, 0], [x - 280, 0]], false, 22), label(pl ? 'Rzut' : 'Plan', -620, 2800, 130, { align: 'left', layer: 'marks' }), label(pl ? 'Widok' : 'Front', -620, 1060, 130, { align: 'left', layer: 'marks' }));
 ---
-<svg viewBox="0 0 536 412" role="img" aria-label={t.alt} fill="none" font-size="14">
-  <g fill="#a9aebb"><text x="14" y="26">{t.plan}</text><text x="14" y="196">{t.front}</text></g>
-  {doors.map(({ x, w, s }) => (
-    <>
-      <path d={`M${x - 26} 140h26v12h-26zM${x + s} 140h26v12h-26z`} fill="#e8eaf0" />
-      <path d={`M${x} 140V${140 - s}A${s} ${s} 0 0 1 ${x + s} 140`} stroke="#5b9df5" stroke-width="1.6" />
-      <path d={`M${x} 204h${s}v156h-${s}zM${x - 6} 360V198h${s + 12}v162`} stroke="#e8eaf0" stroke-width="1.6" />
-      <path d={`M${x + 14} 218h${s - 28}v54h-${s - 28}zM${x + 14} 292h${s - 28}v54h-${s - 28}z`} stroke="#a9aebb" />
-      <path d={`M${x + s - 9} 284h-12`} stroke="#f3c04f" stroke-width="3" />
-      <path d={`M${x} 366v26M${x + s} 366v26M${x} 386h${s}`} stroke="#6bc98a" />
-      <path d={`M${x - 4} 390l8-8M${x + s - 4} 390l8-8`} stroke="#6bc98a" stroke-width="2" />
-      <text x={x + s / 2} y="381" text-anchor="middle" fill="#6bc98a">{w}</text>
-    </>
-  ))}
-</svg>
+<svg viewBox="-680 -3950 4350 4480" role="img" aria-label={alt} class="on-canvas"><Drawing shapes={shapes} dimensionText={165} /></svg>

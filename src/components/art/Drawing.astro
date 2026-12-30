@@ -1,0 +1,74 @@
+---
+// Shapes of a drawing as SVG. Colours come from CSS variables, one for a layer, such as --walls.
+import type { LayerName, P, Shape } from '../../drawings/shapes';
+interface Props { shapes: Shape[]; thick?: number; dimensionText?: number }
+const { shapes, thick = 1, dimensionText = 250 } = Astro.props;
+
+const r = (value: number) => Math.round(value);
+const at = ([x, y]: P) => `${r(x)} ${r(-y)}`;
+const d = (points: P[], closed = false) => `M${points.map(at).join('L')}${closed ? 'Z' : ''}`;
+const polar = ([x, y]: P, radius: number, angle: number): P => [x + radius * Math.cos((angle * Math.PI) / 180), y + radius * Math.sin((angle * Math.PI) / 180)];
+
+/** The part of a line inside a shape without hollows, or nothing. */
+function lines(points: P[], angle: number, gap: number) {
+  const [dx, dy] = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)];
+  const across = points.map(([x, y]) => -x * dy + y * dx);
+  let out = '';
+  for (let k = Math.ceil(Math.min(...across) / gap + 1e-6); k * gap < Math.max(...across) - 1e-6; k++) {
+    const hits: number[] = [];
+    points.forEach((p, i) => {
+      const q = points[(i + 1) % points.length]!;
+      const [a, b] = [across[i]! - k * gap, across[(i + 1) % points.length]! - k * gap];
+      if (a < 0 !== b < 0) {
+        const s = a / (a - b);
+        hits.push((p[0] + (q[0] - p[0]) * s) * dx + (p[1] + (q[1] - p[1]) * s) * dy);
+      }
+    });
+    if (hits.length > 1) out += d([Math.min(...hits), Math.max(...hits)].map((h): P => [h * dx - k * gap * dy, h * dy + k * gap * dx]));
+  }
+  return out;
+}
+
+const order: LayerName[] = ['floor', 'insulation', 'poche', 'partitions', 'furniture', 'openings', 'walls', 'axes', 'dimensions', 'text', 'marks'];
+const layers = order.map((layer) => {
+  let stroke = '';
+  let round = ''; // never dashed
+  let fill = '';
+  const wide: { d: string; width: number }[] = [];
+  const texts: { x: number; y: number; height: number; text: string; turn: number; left?: boolean }[] = [];
+  for (const s of shapes.filter((one) => one.layer === layer)) {
+    if (s.kind === 'path') s.width ? wide.push({ d: d(s.points, s.closed), width: s.width }) : (stroke += d(s.points, s.closed));
+    else if (s.kind === 'circle' || s.kind === 'ellipse') {
+      const [rx, ry, turn] = s.kind === 'circle' ? [s.radius, s.radius, 0] : [s.rx, s.ry, s.turn];
+      const [a, b] = [polar(s.center, rx, turn), polar(s.center, rx, turn + 180)];
+      round += `M${at(a)}A${r(rx)} ${r(ry)} ${-turn} 1 0 ${at(b)}A${r(rx)} ${r(ry)} ${-turn} 1 0 ${at(a)}`;
+    } else if (s.kind === 'arc') stroke += `M${at(polar(s.center, s.radius, s.from))}A${r(s.radius)} ${r(s.radius)} 0 0 0 ${at(polar(s.center, s.radius, s.to))}`;
+    else if (s.kind === 'hatch') s.lines ? s.lines.forEach((l) => (stroke += lines(s.points, l.angle, l.gap))) : (fill += d(s.points, true));
+    else if (s.kind === 'text') texts.push({ x: s.at[0], y: -s.at[1] + s.height * 0.36, height: s.height * 1.38, text: s.text, turn: s.turn ?? 0, left: s.align === 'left' });
+    else if (s.kind === 'dimension') {
+      const swap = ([x, y]: P): P => (s.upright ? [y, x] : [x, y]);
+      const [a, b, line] = [swap(s.from), swap(s.to), swap(s.line)[1]];
+      const tick = dimensionText * 0.3;
+      const beyond = line - tick * 1.6;
+      stroke += d([swap([a[0], a[1]]), swap([a[0], beyond])]) + d([swap([b[0], b[1]]), swap([b[0], beyond])]) + d([swap([a[0], line]), swap([b[0], line])]);
+      for (const x of [a[0], b[0]]) {
+        const [cx, cy] = swap([x, line]);
+        wide.push({ d: d([[cx - tick, cy - tick], [cx + tick, cy + tick]]), width: tick * 0.45 });
+      }
+      const middle = (a[0] + b[0]) / 2;
+      const value = `${r(Math.abs(b[0] - a[0]))}`;
+      texts.push(s.upright ? { x: line - tick, y: -middle, height: dimensionText, text: value, turn: -90 } : { x: middle, y: -(line + tick), height: dimensionText, text: value, turn: 0 });
+    }
+  }
+  return { layer, stroke, round, fill, wide, texts };
+}).filter((one) => one.stroke || one.round || one.fill || one.wide.length || one.texts.length);
+---
+{layers.map(({ layer, stroke, round, fill, wide, texts }) => (
+  <g style={`color:var(--${layer})`}>
+    {fill && <path d={fill} fill="currentColor" stroke="none" />}
+    {stroke && <path d={stroke} fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width={(layer === 'walls' ? 1.5 : layer === 'floor' || layer === 'poche' ? 0.7 : 1) * thick} stroke-dasharray={layer === 'axes' ? '14 3 3 3' : undefined} />}
+    {round && <path d={round} fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width={thick} />}
+    {wide.map((w) => <path d={w.d} fill="none" stroke="currentColor" stroke-width={w.width} />)}
+    {texts.map((t) => <text x={r(t.x)} y={r(t.y)} font-size={r(t.height)} fill="currentColor" text-anchor={t.left ? 'start' : 'middle'} transform={t.turn ? `rotate(${t.turn} ${r(t.x)} ${r(t.y)})` : undefined}>{t.text}</text>)}
+  </g>
+))}
