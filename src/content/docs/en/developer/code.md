@@ -14,6 +14,10 @@ A module may use only those below it. The lower ones do not know about windows, 
 | `src/automation` | scripts in Python |
 | `src/tools` | commands that ask for points and draw |
 | `src/io` | `.pongo`, DXF, packages and patterns |
+| `src/io/geo` {since:0.2} | maps: GeoPackage, SHP, GML, GeoJSON and the answers of WMS, WMTS and WFS services |
+| `src/io/pdf` {since:0.2} | lines from pages of PDF files, for snapping |
+| `src/io/dwg` {since:0.2} | `pongocad-dwg`, a separate program that turns DWG into DXF and back |
+| `src/geodesy` {since:0.2} | coordinate systems of maps, the PROJ library |
 | `src/core/snap` | snapping and ortho |
 | `src/core/commands` | changes of a drawing that can be undone |
 | `src/core/model` | the drawing: objects, layers, styles |
@@ -21,7 +25,7 @@ A module may use only those below it. The lower ones do not know about windows, 
 | `src/core/geometry` | points, lines, arcs and calculations |
 | `src/core/text` | the language of the program |
 
-Nothing in `src/core` and `src/tools` uses Qt.
+Nothing in `src/core` and `src/tools` uses Qt. Neither do the modules of maps and PDF: they read files and answers of servers, and `src/ui` does the downloading.
 
 ## The way of a command
 

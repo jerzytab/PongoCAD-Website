@@ -29,13 +29,15 @@ To, co narysuje, jest tylko propozycją, dopóki jej nie przyjmiesz. Sprawdź wy
 
 ## Prywatność
 
-PongoCAD nie ma kont, reklam ani statystyk. Z internetu korzysta tylko wtedy, gdy otwierasz Marketplace, używasz czatu albo klikasz odnośnik.
+PongoCAD nie ma kont, reklam ani statystyk. Z internetu korzysta tylko wtedy, gdy otwierasz Marketplace, używasz czatu albo klikasz odnośnik. Dochodzi do tego, gdy wysyłasz commity na serwer, oglądasz [mapy z internetu](doc:manual/maps#mapa-z-internetu) albo szukasz działki {since:0.2}.
 
 | Co | Gdzie na Windowsie |
 | --- | --- |
 | Ustawienia i ostatnie pliki | rejestr, `HKEY_CURRENT_USER\Software\PongoCAD` |
 | Kopie na wypadek awarii | `%LOCALAPPDATA%\PongoCAD\PongoCAD\autosave` |
 | Paczki, skrypty i rozmowy | ten sam folder: `packages`, `scripts`, `chats` |
+| Pobrane mapy, do 200 MB {since:0.2} | ten sam folder: `cache\maps` |
+| Zapisane wersje rysunku {since:0.2} | plik `.pongohistory` obok rysunku |
 | Klucze czatu | Menedżer poświadczeń systemu Windows |
 
 Na Linuksie klucz czatu nie jest przechowywany: wpisujesz go po każdym uruchomieniu. Pełny opis jest w dokumencie [PRIVACY.md](repo:PRIVACY.md), po angielsku.

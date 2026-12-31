@@ -28,7 +28,9 @@ git switch -c feature/moja-zmiana
 | CMake | 3.25 lub nowszy |
 | Qt | 6.8 lub nowsze: Core, Gui, Network, Widgets, PrintSupport, Svg |
 
-Pozostałe biblioteki, na przykład Catch2 do testów i libdxfrw do DXF, CMake pobiera przy pierwszej konfiguracji.
+Do podkładów PDF potrzebny jest też moduł Qt Pdf, w instalatorze Qt pod **Extensions → Qt PDF** {since:0.2}. Bez niego reszta programu działa.
+
+Pozostałe biblioteki, na przykład Catch2 do testów i libdxfrw do DXF, CMake pobiera przy pierwszej konfiguracji. Na gałęzi `development` są wśród nich też LibreDWG i PROJ, więc pierwsze budowanie trwa kilka minut dłużej.
 
 ## Linux
 

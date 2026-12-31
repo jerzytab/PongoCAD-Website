@@ -133,7 +133,7 @@ PongoCAD-Website/
 4. Read the help of the new version into the documentation, with the folder of the PongoCAD repository:
    `node scripts/read-help.mjs ../PongoCAD v0.2.0`. Do not change `src/data/help.json` by hand.
    Then read the Python library and the decisions: `py scripts/read-code.py ../PongoCAD v0.2.0` (`python3` on Linux).
-5. Read the chapters in `src/content/docs` that the new version changes. When DWG opens, `files.md` has to say so.
+5. Read the chapters in `src/content/docs` that the new version changes. Remove what was said only for the version before it.
 6. If the window of the program looks different, write its drawing with `node scripts/write-house.mjs en House.pongo`
    (and `pl Dom.pongo`), open it in PongoCAD and replace the pictures `src/assets/pongocad-window-en.png` and `-pl.png`.
 7. Check the "young program" part of [`src/components/pages/Home.astro`](./src/components/pages/Home.astro): it says
@@ -157,9 +157,14 @@ A chapter is a Markdown file in `src/content/docs/en` and another in `pl`. A new
 | You write | You get |
 | :--- | :--- |
 | `{TRIM}` | The command in the language of the page, linked to its description. The build stops if there is no such command |
+| `{since:0.2}` | A mark with the version that brought it; in a line of its own it is said in words |
 | `[layers](doc:manual/layers)` | A link to a chapter; add `#heading` for a part of it |
 | `[download](page:download)` | A link to another page of the website |
 | `[license](repo:LICENSE)` | A link to a file of PongoCAD |
+
+What is on the branch `development` of PongoCAD but not released yet is described too, with that mark. For new commands the
+mark is made by itself: read the help and the code with `origin/development` as the last word of the two commands
+[above](#-after-a-release-of-pongocad). When a version gets its date in the changelog, the marks change to “Since version…”.
 
 ![-----------------------------------------------------](./img/orange-gradient.png)
 

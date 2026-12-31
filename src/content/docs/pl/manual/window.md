@@ -14,6 +14,12 @@ Po prostu zacznij pisać, także z kursorem nad rysunkiem. Lista pokazuje pasuj�
 
 Przyciski i menu uruchamiają te same polecenia, więc używaj tego, co wolisz. Wiele poleceń ma [krótkie nazwy](doc:reference/commands), na przykład `L` to {LINE}.
 
+## Szukanie w całym programie
+
+{since:0.2}
+
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> albo {SEARCH} otwiera jedno pole, które znajduje polecenia, warstwy, ustawienia i ostatnie rysunki. Wystarczy kawałek nazwy albo opisu, także bez polskich znaków. <kbd>Enter</kbd> uruchamia polecenie, ustawia warstwę jako bieżącą albo otwiera rysunek.
+
 ## Poruszanie się po rysunku
 
 - **Obróć kółko myszy**, żeby przybliżyć lub oddalić miejsce pod kursorem.

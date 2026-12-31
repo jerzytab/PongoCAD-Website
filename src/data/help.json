@@ -64,6 +64,7 @@
  "commands": [
   {
    "id": "LINE",
+   "since": "0.1",
    "name": {
     "pl": "LINIA",
     "en": "LINE"
@@ -95,6 +96,7 @@
   },
   {
    "id": "PLINE",
+   "since": "0.1",
    "name": {
     "pl": "PLINIA",
     "en": "PLINE"
@@ -128,6 +130,7 @@
   },
   {
    "id": "MLINE",
+   "since": "0.1",
    "name": {
     "pl": "MLINIA",
     "en": "MLINE"
@@ -161,6 +164,7 @@
   },
   {
    "id": "MLSTYLE",
+   "since": "0.1",
    "name": {
     "pl": "STYLMLINII",
     "en": "MLSTYLE"
@@ -192,6 +196,7 @@
   },
   {
    "id": "XLINE",
+   "since": "0.1",
    "name": {
     "pl": "PROSTA",
     "en": "XLINE"
@@ -223,6 +228,7 @@
   },
   {
    "id": "RAY",
+   "since": "0.1",
    "name": {
     "pl": "PÓŁPROSTA",
     "en": "RAY"
@@ -256,6 +262,7 @@
   },
   {
    "id": "POLYGON",
+   "since": "0.1",
    "name": {
     "pl": "WIELOBOK",
     "en": "POLYGON"
@@ -287,6 +294,7 @@
   },
   {
    "id": "RECTANG",
+   "since": "0.1",
    "name": {
     "pl": "PROSTOKĄT",
     "en": "RECTANG"
@@ -318,6 +326,7 @@
   },
   {
    "id": "ARC",
+   "since": "0.1",
    "name": {
     "pl": "ŁUK",
     "en": "ARC"
@@ -349,6 +358,7 @@
   },
   {
    "id": "CIRCLE",
+   "since": "0.1",
    "name": {
     "pl": "OKRĄG",
     "en": "CIRCLE"
@@ -380,6 +390,7 @@
   },
   {
    "id": "REVCLOUD",
+   "since": "0.1",
    "name": {
     "pl": "CHMURKA",
     "en": "REVCLOUD"
@@ -411,6 +422,7 @@
   },
   {
    "id": "DONUT",
+   "since": "0.1",
    "name": {
     "pl": "PIERŚCIEŃ",
     "en": "DONUT"
@@ -442,6 +454,7 @@
   },
   {
    "id": "SPLINE",
+   "since": "0.1",
    "name": {
     "pl": "SPLAJN",
     "en": "SPLINE"
@@ -473,6 +486,7 @@
   },
   {
    "id": "ELLIPSE",
+   "since": "0.1",
    "name": {
     "pl": "ELIPSA",
     "en": "ELLIPSE"
@@ -504,6 +518,7 @@
   },
   {
    "id": "ELC",
+   "since": "0.1",
    "name": {
     "pl": "ELIPSAŚRODEK",
     "en": "ELC"
@@ -535,6 +550,7 @@
   },
   {
    "id": "ELA",
+   "since": "0.1",
    "name": {
     "pl": "ŁUKELIPT",
     "en": "ELA"
@@ -566,6 +582,7 @@
   },
   {
    "id": "POINT",
+   "since": "0.1",
    "name": {
     "pl": "PUNKT",
     "en": "POINT"
@@ -597,6 +614,7 @@
   },
   {
    "id": "MULTIPLE",
+   "since": "0.1",
    "name": {
     "pl": "PUNKTYWIELE",
     "en": "MULTIPLE"
@@ -628,6 +646,7 @@
   },
   {
    "id": "DIVIDE",
+   "since": "0.1",
    "name": {
     "pl": "PODZIEL",
     "en": "DIVIDE"
@@ -659,6 +678,7 @@
   },
   {
    "id": "MEASURE",
+   "since": "0.1",
    "name": {
     "pl": "ZMIERZ",
     "en": "MEASURE"
@@ -690,6 +710,7 @@
   },
   {
    "id": "SLOPE",
+   "since": "0.1",
    "name": {
     "pl": "SKARPA",
     "en": "SLOPE"
@@ -724,6 +745,7 @@
   },
   {
    "id": "ERASE",
+   "since": "0.1",
    "name": {
     "pl": "WYMAŻ",
     "en": "ERASE"
@@ -757,6 +779,7 @@
   },
   {
    "id": "COPY",
+   "since": "0.1",
    "name": {
     "pl": "KOPIUJ",
     "en": "COPY"
@@ -788,6 +811,7 @@
   },
   {
    "id": "MOVE",
+   "since": "0.1",
    "name": {
     "pl": "PRZESUŃ",
     "en": "MOVE"
@@ -819,6 +843,7 @@
   },
   {
    "id": "ROTATE",
+   "since": "0.1",
    "name": {
     "pl": "OBRÓĆ",
     "en": "ROTATE"
@@ -850,6 +875,7 @@
   },
   {
    "id": "SCALE",
+   "since": "0.1",
    "name": {
     "pl": "SKALA",
     "en": "SCALE"
@@ -881,6 +907,7 @@
   },
   {
    "id": "ALIGN",
+   "since": "0.1",
    "name": {
     "pl": "DOPASUJPOŁOŻENIE",
     "en": "ALIGN"
@@ -912,6 +939,7 @@
   },
   {
    "id": "GROUP",
+   "since": "0.1",
    "name": {
     "pl": "GRUPA",
     "en": "GROUP"
@@ -945,6 +973,7 @@
   },
   {
    "id": "CLASSICGROUP",
+   "since": "0.1",
    "name": {
     "pl": "GRUPY",
     "en": "CLASSICGROUP"
@@ -978,6 +1007,7 @@
   },
   {
    "id": "UNGROUP",
+   "since": "0.1",
    "name": {
     "pl": "ROZGRUPUJ",
     "en": "UNGROUP"
@@ -1009,6 +1039,7 @@
   },
   {
    "id": "PICKSTYLE",
+   "since": "0.1",
    "name": {
     "pl": "WYBÓRGRUP",
     "en": "PICKSTYLE"
@@ -1040,6 +1071,7 @@
   },
   {
    "id": "MIRROR",
+   "since": "0.1",
    "name": {
     "pl": "LUSTRO",
     "en": "MIRROR"
@@ -1071,6 +1103,7 @@
   },
   {
    "id": "OFFSET",
+   "since": "0.1",
    "name": {
     "pl": "ODSUNIĘCIE",
     "en": "OFFSET"
@@ -1104,6 +1137,7 @@
   },
   {
    "id": "ARRAY",
+   "since": "0.1",
    "name": {
     "pl": "SZYK",
     "en": "ARRAY"
@@ -1135,6 +1169,7 @@
   },
   {
    "id": "ARRAYCLASSIC",
+   "since": "0.1",
    "name": {
     "pl": "SZYKKLAS",
     "en": "ARRAYCLASSIC"
@@ -1166,6 +1201,7 @@
   },
   {
    "id": "STRETCH",
+   "since": "0.1",
    "name": {
     "pl": "ROZCIĄGNIJ",
     "en": "STRETCH"
@@ -1197,6 +1233,8 @@
   },
   {
    "id": "TRIM",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "PRZETNIJ",
     "en": "TRIM"
@@ -1220,8 +1258,8 @@
     "en": "Cuts off the part of an object between its crossings with others."
    },
    "steps": {
-    "pl": "Klikaj fragmenty, które mają zniknąć. Przed kliknięciem przygasają. Krawędziami tnącymi są wszystkie obiekty.|Krawędzie tnące (T) biorą tylko wybrane obiekty; Tryb (R) sprawia, że program pyta o nie za każdym razem.|Przetnij (P) ucina wszystko, czego dotyka okno, Wymaż (W) usuwa całe obiekty, Cofnij (C) cofa ostatni krok.|Multilinia zostaje multilinią; przy innej multilinii kończy się na jej bliższej stronie.|Enter kończy.",
-    "en": "Click the parts you want to remove. They fade before the click. All objects are cutting edges.|Cutting edges (T) takes only the objects you select; Mode (O) makes it ask for them each time.|Crossing (C) trims all that a window touches, Erase (R) removes whole objects, Undo (U) takes back the last step.|A multiline stays a multiline; at another one it ends at its near side.|Enter ends."
+    "pl": "Klikaj fragmenty, które mają zniknąć. Przed kliknięciem przygasają. Krawędziami tnącymi są wszystkie obiekty.|Przytrzymaj przycisk i przeciągnij przez kilka fragmentów, żeby usunąć je razem.|Krawędzie tnące (T) biorą tylko wybrane obiekty; Tryb (R) sprawia, że program pyta o nie za każdym razem.|Przetnij (P) ucina wszystko, czego dotyka okno, Wymaż (W) usuwa całe obiekty, Cofnij (C) cofa ostatni krok.|Multilinia zostaje multilinią; przy innej multilinii kończy się na jej bliższej stronie.|Enter kończy.",
+    "en": "Click the parts you want to remove. They fade before the click. All objects are cutting edges.|Hold the button and drag across several parts to remove them together.|Cutting edges (T) takes only the objects you select; Mode (O) makes it ask for them each time.|Crossing (C) trims all that a window touches, Erase (R) removes whole objects, Undo (U) takes back the last step.|A multiline stays a multiline; at another one it ends at its near side.|Enter ends."
    },
    "example": {
     "pl": "",
@@ -1230,6 +1268,8 @@
   },
   {
    "id": "EXTEND",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "WYDŁUŻ",
     "en": "EXTEND"
@@ -1251,8 +1291,8 @@
     "en": "Lengthens an object to the nearest one in its way."
    },
    "steps": {
-    "pl": "Klikaj obiekt blisko końca, który ma się wydłużyć.|Granice (G) biorą tylko wybrane obiekty; Tryb (R) sprawia, że program pyta o nie za każdym razem.|Przetnij (P) wydłuża wszystko, czego dotyka okno, Cofnij (C) cofa ostatni krok.|Enter kończy.",
-    "en": "Click the object near the end you want to lengthen.|Boundary edges (B) takes only the objects you select; Mode (O) makes it ask for them each time.|Crossing (C) lengthens all that a window touches, Undo (U) takes back the last step.|Enter ends."
+    "pl": "Klikaj obiekt blisko końca, który ma się wydłużyć.|Przytrzymaj przycisk i przeciągnij przez kilka obiektów blisko ich końców, żeby wydłużyć je razem.|Granice (G) biorą tylko wybrane obiekty; Tryb (R) sprawia, że program pyta o nie za każdym razem.|Przetnij (P) wydłuża wszystko, czego dotyka okno, Cofnij (C) cofa ostatni krok.|Enter kończy.",
+    "en": "Click the object near the end you want to lengthen.|Hold the button and drag across several objects near their ends to lengthen them together.|Boundary edges (B) takes only the objects you select; Mode (O) makes it ask for them each time.|Crossing (C) lengthens all that a window touches, Undo (U) takes back the last step.|Enter ends."
    },
    "example": {
     "pl": "",
@@ -1261,6 +1301,7 @@
   },
   {
    "id": "LENGTHEN",
+   "since": "0.1",
    "name": {
     "pl": "PRZEDŁUŻ",
     "en": "LENGTHEN"
@@ -1292,6 +1333,7 @@
   },
   {
    "id": "BREAK",
+   "since": "0.1",
    "name": {
     "pl": "PRZERWIJ",
     "en": "BREAK"
@@ -1323,6 +1365,7 @@
   },
   {
    "id": "BREAKATPOINT",
+   "since": "0.1",
    "name": {
     "pl": "PRZERWIJPUNKT",
     "en": "BREAKATPOINT"
@@ -1354,6 +1397,7 @@
   },
   {
    "id": "JOIN",
+   "since": "0.1",
    "name": {
     "pl": "POŁĄCZ",
     "en": "JOIN"
@@ -1388,6 +1432,7 @@
   },
   {
    "id": "PEDIT",
+   "since": "0.1",
    "name": {
     "pl": "EDPLIN",
     "en": "PEDIT"
@@ -1419,6 +1464,7 @@
   },
   {
    "id": "MLEDIT",
+   "since": "0.1",
    "name": {
     "pl": "EDMLINIA",
     "en": "MLEDIT"
@@ -1450,6 +1496,7 @@
   },
   {
    "id": "SPLINEDIT",
+   "since": "0.1",
    "name": {
     "pl": "EDSPLAJN",
     "en": "SPLINEDIT"
@@ -1481,6 +1528,7 @@
   },
   {
    "id": "SETBYLAYER",
+   "since": "0.1",
    "name": {
     "pl": "JAKWARSTWA",
     "en": "SETBYLAYER"
@@ -1512,6 +1560,7 @@
   },
   {
    "id": "CHSPACE",
+   "since": "0.1",
    "name": {
     "pl": "ZMIEŃOBSZAR",
     "en": "CHSPACE"
@@ -1543,6 +1592,7 @@
   },
   {
    "id": "CHAMFER",
+   "since": "0.1",
    "name": {
     "pl": "FAZUJ",
     "en": "CHAMFER"
@@ -1574,6 +1624,7 @@
   },
   {
    "id": "FILLET",
+   "since": "0.1",
    "name": {
     "pl": "ZAOKRĄGL",
     "en": "FILLET"
@@ -1607,6 +1658,7 @@
   },
   {
    "id": "BLEND",
+   "since": "0.1",
    "name": {
     "pl": "ZESPÓLKRZYWE",
     "en": "BLEND"
@@ -1640,6 +1692,7 @@
   },
   {
    "id": "EXPLODE",
+   "since": "0.1",
    "name": {
     "pl": "ROZBIJ",
     "en": "EXPLODE"
@@ -1671,6 +1724,7 @@
   },
   {
    "id": "MATCHPROP",
+   "since": "0.1",
    "name": {
     "pl": "DOPASUJ",
     "en": "MATCHPROP"
@@ -1704,6 +1758,7 @@
   },
   {
    "id": "PROPERTIES",
+   "since": "0.1",
    "name": {
     "pl": "WŁAŚCIWOŚCI",
     "en": "PROPERTIES"
@@ -1737,6 +1792,7 @@
   },
   {
    "id": "CUTCLIP",
+   "since": "0.1",
    "name": {
     "pl": "WYTNIJ",
     "en": "CUTCLIP"
@@ -1768,6 +1824,7 @@
   },
   {
    "id": "COPYCLIP",
+   "since": "0.1",
    "name": {
     "pl": "KOPIUJSCHOWEK",
     "en": "COPYCLIP"
@@ -1799,6 +1856,7 @@
   },
   {
    "id": "COPYBASE",
+   "since": "0.1",
    "name": {
     "pl": "KOPIUJBAZ",
     "en": "COPYBASE"
@@ -1830,6 +1888,7 @@
   },
   {
    "id": "PASTECLIP",
+   "since": "0.1",
    "name": {
     "pl": "WKLEJ",
     "en": "PASTECLIP"
@@ -1861,6 +1920,7 @@
   },
   {
    "id": "PASTEBLOCK",
+   "since": "0.1",
    "name": {
     "pl": "WKLEJBLOK",
     "en": "PASTEBLOCK"
@@ -1892,6 +1952,7 @@
   },
   {
    "id": "PASTEORIG",
+   "since": "0.1",
    "name": {
     "pl": "WKLEJORYG",
     "en": "PASTEORIG"
@@ -1923,6 +1984,7 @@
   },
   {
    "id": "DRAWORDER",
+   "since": "0.1",
    "name": {
     "pl": "PORZĄDEKRYS",
     "en": "DRAWORDER"
@@ -1954,6 +2016,7 @@
   },
   {
    "id": "BRINGTOFRONT",
+   "since": "0.1",
    "name": {
     "pl": "NAWIERZCH",
     "en": "BRINGTOFRONT"
@@ -1985,6 +2048,7 @@
   },
   {
    "id": "SENDTOBACK",
+   "since": "0.1",
    "name": {
     "pl": "NASPÓD",
     "en": "SENDTOBACK"
@@ -2016,6 +2080,7 @@
   },
   {
    "id": "BRINGABOVE",
+   "since": "0.1",
    "name": {
     "pl": "NADOBIEKT",
     "en": "BRINGABOVE"
@@ -2047,6 +2112,7 @@
   },
   {
    "id": "SENDUNDER",
+   "since": "0.1",
    "name": {
     "pl": "PODOBIEKT",
     "en": "SENDUNDER"
@@ -2078,6 +2144,7 @@
   },
   {
    "id": "UNDO",
+   "since": "0.1",
    "name": {
     "pl": "COFNIJ",
     "en": "UNDO"
@@ -2109,6 +2176,7 @@
   },
   {
    "id": "REDO",
+   "since": "0.1",
    "name": {
     "pl": "PONÓW",
     "en": "REDO"
@@ -2140,6 +2208,7 @@
   },
   {
    "id": "HATCH",
+   "since": "0.1",
    "name": {
     "pl": "KRESKOWANIE",
     "en": "HATCH"
@@ -2173,6 +2242,7 @@
   },
   {
    "id": "HATCHEDIT",
+   "since": "0.1",
    "name": {
     "pl": "EDKRESK",
     "en": "HATCHEDIT"
@@ -2204,6 +2274,7 @@
   },
   {
    "id": "GRADIENT",
+   "since": "0.1",
    "name": {
     "pl": "GRADIENT",
     "en": "GRADIENT"
@@ -2235,6 +2306,7 @@
   },
   {
    "id": "SOLID",
+   "since": "0.1",
    "name": {
     "pl": "CZWOROKĄT",
     "en": "SOLID"
@@ -2268,6 +2340,7 @@
   },
   {
    "id": "WIPEOUT",
+   "since": "0.1",
    "name": {
     "pl": "PRZYKRYCIE",
     "en": "WIPEOUT"
@@ -2299,6 +2372,7 @@
   },
   {
    "id": "BOUNDARY",
+   "since": "0.1",
    "name": {
     "pl": "OBWIEDNIA",
     "en": "BOUNDARY"
@@ -2330,6 +2404,7 @@
   },
   {
    "id": "REGION",
+   "since": "0.1",
    "name": {
     "pl": "REGION",
     "en": "REGION"
@@ -2361,6 +2436,7 @@
   },
   {
    "id": "UNION",
+   "since": "0.1",
    "name": {
     "pl": "SUMA",
     "en": "UNION"
@@ -2392,6 +2468,7 @@
   },
   {
    "id": "SUBTRACT",
+   "since": "0.1",
    "name": {
     "pl": "RÓŻNICA",
     "en": "SUBTRACT"
@@ -2423,6 +2500,7 @@
   },
   {
    "id": "INTERSECT",
+   "since": "0.1",
    "name": {
     "pl": "ILOCZYN",
     "en": "INTERSECT"
@@ -2454,6 +2532,7 @@
   },
   {
    "id": "MTEXT",
+   "since": "0.1",
    "name": {
     "pl": "WTEKST",
     "en": "MTEXT"
@@ -2487,6 +2566,7 @@
   },
   {
    "id": "TEXT",
+   "since": "0.1",
    "name": {
     "pl": "TEKST",
     "en": "TEXT"
@@ -2518,6 +2598,7 @@
   },
   {
    "id": "TEXTEDIT",
+   "since": "0.1",
    "name": {
     "pl": "TEKSTEDYCJA",
     "en": "TEXTEDIT"
@@ -2553,6 +2634,7 @@
   },
   {
    "id": "SCALETEXT",
+   "since": "0.1",
    "name": {
     "pl": "SKALUJTEKST",
     "en": "SCALETEXT"
@@ -2584,6 +2666,7 @@
   },
   {
    "id": "TEXTALIGN",
+   "since": "0.1",
    "name": {
     "pl": "TEKSTYWLINII",
     "en": "TEXTALIGN"
@@ -2615,6 +2698,7 @@
   },
   {
    "id": "JUSTIFYTEXT",
+   "since": "0.1",
    "name": {
     "pl": "WYRÓWNAJTEKST",
     "en": "JUSTIFYTEXT"
@@ -2646,6 +2730,8 @@
   },
   {
    "id": "FIELD",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "WSTAWPOLE",
     "en": "FIELD"
@@ -2663,8 +2749,8 @@
     "en": "Texts and tables"
    },
    "about": {
-    "pl": "Wstawia tekst, który sam się aktualizuje: pole powierzchni obrysu, datę, nazwę pliku.",
-    "en": "Inserts a text that updates itself: the area of an outline, a date, the name of the file."
+    "pl": "Wstawia tekst, który sam się aktualizuje: pole powierzchni obrysu, dane obiektu, datę, nazwę pliku.",
+    "en": "Inserts a text that updates itself: the area of an outline, the data of an object, a date, the name of the file."
    },
    "steps": {
     "pl": "Wybierz, co pokazać. Obiekt wskaż na rysunku.|Określ miejsce tekstu.|Gdy obiekt zniknie, pole pokaże ####.",
@@ -2677,6 +2763,7 @@
   },
   {
    "id": "UPDATEFIELD",
+   "since": "0.1",
    "name": {
     "pl": "AKTUALIZUJPOLE",
     "en": "UPDATEFIELD"
@@ -2708,6 +2795,7 @@
   },
   {
    "id": "STYLE",
+   "since": "0.1",
    "name": {
     "pl": "STYL",
     "en": "STYLE"
@@ -2739,6 +2827,7 @@
   },
   {
    "id": "TABLE",
+   "since": "0.1",
    "name": {
     "pl": "TABELA",
     "en": "TABLE"
@@ -2770,6 +2859,7 @@
   },
   {
    "id": "TABLEDIT",
+   "since": "0.1",
    "name": {
     "pl": "TABEDYCJA",
     "en": "TABLEDIT"
@@ -2803,6 +2893,8 @@
   },
   {
    "id": "DATAEXTRACTION",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "WYODRDANE",
     "en": "DATAEXTRACTION"
@@ -2822,8 +2914,8 @@
     "en": "Texts and tables"
    },
    "about": {
-    "pl": "Zestawia, z czego składa się rysunek: ile jest bloków każdego rodzaju albo długości i pola według warstw.",
-    "en": "Lists what the drawing is made of: how many blocks of each kind there are, or lengths and areas by layers."
+    "pl": "Zestawia, z czego składa się rysunek: ile jest bloków każdego rodzaju, długości i pola według warstw albo dane obiektów.",
+    "en": "Lists what the drawing is made of: how many blocks of each kind there are, lengths and areas by layers, or the data of objects."
    },
    "steps": {
     "pl": "Wybierz, co zestawić. Gdy coś jest zaznaczone, zestawienie może objąć tylko to.|Wstaw zestawienie do rysunku jako tabelę albo zapisz jako plik CSV dla Excela.|To, co jest w środku bloków, się nie liczy. Zestawienie nie zmienia się razem z rysunkiem.",
@@ -2836,6 +2928,7 @@
   },
   {
    "id": "TABLESTYLE",
+   "since": "0.1",
    "name": {
     "pl": "STYLTABELI",
     "en": "TABLESTYLE"
@@ -2867,6 +2960,7 @@
   },
   {
    "id": "DIM",
+   "since": "0.1",
    "name": {
     "pl": "WYMIAR",
     "en": "DIM"
@@ -2898,6 +2992,7 @@
   },
   {
    "id": "DIMLINEAR",
+   "since": "0.1",
    "name": {
     "pl": "WYMLINIOWY",
     "en": "DIMLINEAR"
@@ -2932,6 +3027,7 @@
   },
   {
    "id": "DIMALIGNED",
+   "since": "0.1",
    "name": {
     "pl": "WYMNORMALNY",
     "en": "DIMALIGNED"
@@ -2965,6 +3061,7 @@
   },
   {
    "id": "DIMRADIUS",
+   "since": "0.1",
    "name": {
     "pl": "WYMPROMIEŃ",
     "en": "DIMRADIUS"
@@ -2998,6 +3095,7 @@
   },
   {
    "id": "DIMDIAMETER",
+   "since": "0.1",
    "name": {
     "pl": "WYMŚREDNICA",
     "en": "DIMDIAMETER"
@@ -3031,6 +3129,7 @@
   },
   {
    "id": "DIMANGULAR",
+   "since": "0.1",
    "name": {
     "pl": "WYMKĄT",
     "en": "DIMANGULAR"
@@ -3062,6 +3161,7 @@
   },
   {
    "id": "DIMBASELINE",
+   "since": "0.1",
    "name": {
     "pl": "WYMBAZA",
     "en": "DIMBASELINE"
@@ -3093,6 +3193,7 @@
   },
   {
    "id": "DIMCONTINUE",
+   "since": "0.1",
    "name": {
     "pl": "WYMSZEREG",
     "en": "DIMCONTINUE"
@@ -3126,6 +3227,7 @@
   },
   {
    "id": "DIMARC",
+   "since": "0.1",
    "name": {
     "pl": "WYMŁUK",
     "en": "DIMARC"
@@ -3157,6 +3259,7 @@
   },
   {
    "id": "DIMORDINATE",
+   "since": "0.1",
    "name": {
     "pl": "WYMWSPÓŁ",
     "en": "DIMORDINATE"
@@ -3190,6 +3293,7 @@
   },
   {
    "id": "DIMJOGGED",
+   "since": "0.1",
    "name": {
     "pl": "WYMZAŁAMANY",
     "en": "DIMJOGGED"
@@ -3223,6 +3327,7 @@
   },
   {
    "id": "QDIM",
+   "since": "0.1",
    "name": {
     "pl": "SWYMIAR",
     "en": "QDIM"
@@ -3256,6 +3361,7 @@
   },
   {
    "id": "DIMCENTER",
+   "since": "0.1",
    "name": {
     "pl": "WYMCENTRUM",
     "en": "DIMCENTER"
@@ -3289,6 +3395,7 @@
   },
   {
    "id": "DIMSPACE",
+   "since": "0.1",
    "name": {
     "pl": "WYMODSTĘP",
     "en": "DIMSPACE"
@@ -3322,6 +3429,7 @@
   },
   {
    "id": "DIMBREAK",
+   "since": "0.1",
    "name": {
     "pl": "WYMPRZERWIJ",
     "en": "DIMBREAK"
@@ -3353,6 +3461,7 @@
   },
   {
    "id": "DIMOBLIQUE",
+   "since": "0.1",
    "name": {
     "pl": "WYMPOCHYL",
     "en": "DIMOBLIQUE"
@@ -3384,6 +3493,7 @@
   },
   {
    "id": "DIMTEXTHOME",
+   "since": "0.1",
    "name": {
     "pl": "WYMTEKSTDOMYŚLNY",
     "en": "DIMTEXTHOME"
@@ -3415,6 +3525,7 @@
   },
   {
    "id": "DIMTEXTANGLE",
+   "since": "0.1",
    "name": {
     "pl": "WYMTEKSTKĄT",
     "en": "DIMTEXTANGLE"
@@ -3446,6 +3557,7 @@
   },
   {
    "id": "DIMTEXTLEFT",
+   "since": "0.1",
    "name": {
     "pl": "WYMTEKSTLEWO",
     "en": "DIMTEXTLEFT"
@@ -3477,6 +3589,7 @@
   },
   {
    "id": "DIMTEXTCENTER",
+   "since": "0.1",
    "name": {
     "pl": "WYMTEKSTŚRODEK",
     "en": "DIMTEXTCENTER"
@@ -3508,6 +3621,7 @@
   },
   {
    "id": "DIMTEXTRIGHT",
+   "since": "0.1",
    "name": {
     "pl": "WYMTEKSTPRAWO",
     "en": "DIMTEXTRIGHT"
@@ -3539,6 +3653,7 @@
   },
   {
    "id": "DIMUPDATE",
+   "since": "0.1",
    "name": {
     "pl": "WYMAKTUALIZUJ",
     "en": "DIMUPDATE"
@@ -3570,6 +3685,7 @@
   },
   {
    "id": "DIMREASSOCIATE",
+   "since": "0.1",
    "name": {
     "pl": "WYMSKOJARZ",
     "en": "DIMREASSOCIATE"
@@ -3601,6 +3717,7 @@
   },
   {
    "id": "DIMDISASSOCIATE",
+   "since": "0.1",
    "name": {
     "pl": "WYMODŁĄCZ",
     "en": "DIMDISASSOCIATE"
@@ -3632,6 +3749,7 @@
   },
   {
    "id": "MLEADER",
+   "since": "0.1",
    "name": {
     "pl": "WLODN",
     "en": "MLEADER"
@@ -3666,6 +3784,7 @@
   },
   {
    "id": "MLEADERALIGN",
+   "since": "0.1",
    "name": {
     "pl": "WYRÓWNAJWLODN",
     "en": "MLEADERALIGN"
@@ -3697,6 +3816,7 @@
   },
   {
    "id": "AIMLEADEREDITADD",
+   "since": "0.1",
    "name": {
     "pl": "DODAJLINIĘWLODN",
     "en": "AIMLEADEREDITADD"
@@ -3730,6 +3850,7 @@
   },
   {
    "id": "AIMLEADEREDITREMOVE",
+   "since": "0.1",
    "name": {
     "pl": "USUŃLINIĘWLODN",
     "en": "AIMLEADEREDITREMOVE"
@@ -3761,6 +3882,7 @@
   },
   {
    "id": "MLEADERCOLLECT",
+   "since": "0.1",
    "name": {
     "pl": "ZBIERZWLODN",
     "en": "MLEADERCOLLECT"
@@ -3792,6 +3914,7 @@
   },
   {
    "id": "DIMSTYLE",
+   "since": "0.1",
    "name": {
     "pl": "STYLWYM",
     "en": "DIMSTYLE"
@@ -3825,6 +3948,7 @@
   },
   {
    "id": "MLEADERSTYLE",
+   "since": "0.1",
    "name": {
     "pl": "STYLWLODN",
     "en": "MLEADERSTYLE"
@@ -3856,6 +3980,7 @@
   },
   {
    "id": "MEASUREGEOM",
+   "since": "0.1",
    "name": {
     "pl": "ZMIERZGEOM",
     "en": "MEASUREGEOM"
@@ -3887,6 +4012,7 @@
   },
   {
    "id": "DIST",
+   "since": "0.1",
    "name": {
     "pl": "ODLEG",
     "en": "DIST"
@@ -3920,6 +4046,7 @@
   },
   {
    "id": "AREA",
+   "since": "0.1",
    "name": {
     "pl": "POLE",
     "en": "AREA"
@@ -3953,6 +4080,7 @@
   },
   {
    "id": "MEASURERADIUS",
+   "since": "0.1",
    "name": {
     "pl": "ZMIERZPROMIEŃ",
     "en": "MEASURERADIUS"
@@ -3986,6 +4114,7 @@
   },
   {
    "id": "MEASUREANGLE",
+   "since": "0.1",
    "name": {
     "pl": "ZMIERZKĄT",
     "en": "MEASUREANGLE"
@@ -4019,6 +4148,7 @@
   },
   {
    "id": "ID",
+   "since": "0.1",
    "name": {
     "pl": "ID",
     "en": "ID"
@@ -4050,6 +4180,7 @@
   },
   {
    "id": "LIST",
+   "since": "0.1",
    "name": {
     "pl": "LISTA",
     "en": "LIST"
@@ -4085,6 +4216,7 @@
   },
   {
    "id": "QUICKCALC",
+   "since": "0.1",
    "name": {
     "pl": "KALKULATOR",
     "en": "QUICKCALC"
@@ -4118,6 +4250,7 @@
   },
   {
    "id": "BLOCK",
+   "since": "0.1",
    "name": {
     "pl": "BLOK",
     "en": "BLOCK"
@@ -4149,6 +4282,7 @@
   },
   {
    "id": "INSERT",
+   "since": "0.1",
    "name": {
     "pl": "WSTAW",
     "en": "INSERT"
@@ -4180,6 +4314,7 @@
   },
   {
    "id": "EATTEDIT",
+   "since": "0.1",
    "name": {
     "pl": "EDATRYB",
     "en": "EATTEDIT"
@@ -4211,6 +4346,7 @@
   },
   {
    "id": "ATTEDIT",
+   "since": "0.1",
    "name": {
     "pl": "ZMIEŃATRYBUTY",
     "en": "ATTEDIT"
@@ -4242,6 +4378,7 @@
   },
   {
    "id": "BATTMAN",
+   "since": "0.1",
    "name": {
     "pl": "MENATRYB",
     "en": "BATTMAN"
@@ -4273,6 +4410,7 @@
   },
   {
    "id": "BLOCKDESC",
+   "since": "0.1",
    "name": {
     "pl": "OPISBLOKU",
     "en": "BLOCKDESC"
@@ -4304,6 +4442,7 @@
   },
   {
    "id": "BLOCKS",
+   "since": "0.1",
    "name": {
     "pl": "BLOKI",
     "en": "BLOCKS"
@@ -4335,6 +4474,7 @@
   },
   {
    "id": "WBLOCK",
+   "since": "0.1",
    "name": {
     "pl": "PISZBLOK",
     "en": "WBLOCK"
@@ -4366,6 +4506,7 @@
   },
   {
    "id": "ATTDEF",
+   "since": "0.1",
    "name": {
     "pl": "DEFATR",
     "en": "ATTDEF"
@@ -4397,6 +4538,7 @@
   },
   {
    "id": "BEDIT",
+   "since": "0.1",
    "name": {
     "pl": "EDYTORBLOKU",
     "en": "BEDIT"
@@ -4430,6 +4572,7 @@
   },
   {
    "id": "BSAVE",
+   "since": "0.1",
    "name": {
     "pl": "ZAPISZBLOK",
     "en": "BSAVE"
@@ -4461,6 +4604,7 @@
   },
   {
    "id": "BCLOSE",
+   "since": "0.1",
    "name": {
     "pl": "ZAMKNIJBLOK",
     "en": "BCLOSE"
@@ -4492,6 +4636,7 @@
   },
   {
    "id": "LIBRARY",
+   "since": "0.1",
    "name": {
     "pl": "BIBLIOTEKA",
     "en": "LIBRARY"
@@ -4523,6 +4668,7 @@
   },
   {
    "id": "PACKAGE",
+   "since": "0.1",
    "name": {
     "pl": "PACZKA",
     "en": "PACKAGE"
@@ -4554,6 +4700,7 @@
   },
   {
    "id": "MARKETPLACE",
+   "since": "0.1",
    "name": {
     "pl": "MARKETPLACE",
     "en": "MARKETPLACE"
@@ -4585,6 +4732,7 @@
   },
   {
    "id": "BPARAMETER",
+   "since": "0.1",
    "name": {
     "pl": "PARAMETRBLOKU",
     "en": "BPARAMETER"
@@ -4619,6 +4767,7 @@
   },
   {
    "id": "BACTION",
+   "since": "0.1",
    "name": {
     "pl": "DZIAŁANIEBLOKU",
     "en": "BACTION"
@@ -4653,6 +4802,7 @@
   },
   {
    "id": "BLOCKPARAMETERS",
+   "since": "0.1",
    "name": {
     "pl": "PARAMETRYBLOKU",
     "en": "BLOCKPARAMETERS"
@@ -4686,6 +4836,7 @@
   },
   {
    "id": "BLOOKUPTABLE",
+   "since": "0.1",
    "name": {
     "pl": "LISTAROZMIARÓW",
     "en": "BLOOKUPTABLE"
@@ -4717,6 +4868,7 @@
   },
   {
    "id": "BVSTATE",
+   "since": "0.1",
    "name": {
     "pl": "WYGLĄDYBLOKU",
     "en": "BVSTATE"
@@ -4750,6 +4902,7 @@
   },
   {
    "id": "BVSHOW",
+   "since": "0.1",
    "name": {
     "pl": "POKAŻWWYGLĄDZIE",
     "en": "BVSHOW"
@@ -4783,6 +4936,7 @@
   },
   {
    "id": "BVHIDE",
+   "since": "0.1",
    "name": {
     "pl": "UKRYJWWYGLĄDZIE",
     "en": "BVHIDE"
@@ -4816,6 +4970,7 @@
   },
   {
    "id": "BVMODE",
+   "since": "0.1",
    "name": {
     "pl": "INNEWYGLĄDY",
     "en": "BVMODE"
@@ -4847,6 +5002,7 @@
   },
   {
    "id": "BLISTGRIP",
+   "since": "0.1",
    "name": {
     "pl": "UCHWYTLISTY",
     "en": "BLISTGRIP"
@@ -4878,6 +5034,7 @@
   },
   {
    "id": "GEOMCONSTRAINT",
+   "since": "0.1",
    "name": {
     "pl": "WIĄZANIEGEOM",
     "en": "GEOMCONSTRAINT"
@@ -4912,6 +5069,7 @@
   },
   {
    "id": "AUTOCONSTRAIN",
+   "since": "0.1",
    "name": {
     "pl": "WIĄZANIAAUTO",
     "en": "AUTOCONSTRAIN"
@@ -4945,6 +5103,7 @@
   },
   {
    "id": "DIMCONSTRAINT",
+   "since": "0.1",
    "name": {
     "pl": "WIĄZANIEWYM",
     "en": "DIMCONSTRAINT"
@@ -4978,6 +5137,7 @@
   },
   {
    "id": "PARAMETERS",
+   "since": "0.1",
    "name": {
     "pl": "PARAMETRY",
     "en": "PARAMETERS"
@@ -5009,6 +5169,7 @@
   },
   {
    "id": "CONSTRAINTBAR",
+   "since": "0.1",
    "name": {
     "pl": "PASEKWIĄZAŃ",
     "en": "CONSTRAINTBAR"
@@ -5040,6 +5201,7 @@
   },
   {
    "id": "DELCONSTRAINT",
+   "since": "0.1",
    "name": {
     "pl": "USUŃWIĄZANIA",
     "en": "DELCONSTRAINT"
@@ -5073,6 +5235,7 @@
   },
   {
    "id": "LAYER",
+   "since": "0.1",
    "name": {
     "pl": "WARSTWA",
     "en": "LAYER"
@@ -5104,6 +5267,7 @@
   },
   {
    "id": "LAYMCUR",
+   "since": "0.1",
    "name": {
     "pl": "WARSTWABIEŻ",
     "en": "LAYMCUR"
@@ -5135,6 +5299,7 @@
   },
   {
    "id": "LAYERP",
+   "since": "0.1",
    "name": {
     "pl": "WARSTWAPOPRZ",
     "en": "LAYERP"
@@ -5166,6 +5331,7 @@
   },
   {
    "id": "LAYOFF",
+   "since": "0.1",
    "name": {
     "pl": "WYŁĄCZWARSTWĘ",
     "en": "LAYOFF"
@@ -5197,6 +5363,7 @@
   },
   {
    "id": "LAYON",
+   "since": "0.1",
    "name": {
     "pl": "WŁĄCZWSZYSTKIE",
     "en": "LAYON"
@@ -5228,6 +5395,7 @@
   },
   {
    "id": "LAYFRZ",
+   "since": "0.1",
    "name": {
     "pl": "ZAMROŹWARSTWĘ",
     "en": "LAYFRZ"
@@ -5259,6 +5427,7 @@
   },
   {
    "id": "LAYTHW",
+   "since": "0.1",
    "name": {
     "pl": "ROZMROŹWSZYSTKIE",
     "en": "LAYTHW"
@@ -5290,6 +5459,7 @@
   },
   {
    "id": "LAYLCK",
+   "since": "0.1",
    "name": {
     "pl": "ZABLOKUJWARSTWĘ",
     "en": "LAYLCK"
@@ -5321,6 +5491,7 @@
   },
   {
    "id": "LAYULK",
+   "since": "0.1",
    "name": {
     "pl": "ODBLOKUJWARSTWĘ",
     "en": "LAYULK"
@@ -5352,6 +5523,7 @@
   },
   {
    "id": "LAYISO",
+   "since": "0.1",
    "name": {
     "pl": "IZOLUJWARSTWĘ",
     "en": "LAYISO"
@@ -5385,6 +5557,7 @@
   },
   {
    "id": "LAYUNISO",
+   "since": "0.1",
    "name": {
     "pl": "ODIZOLUJWARSTWĘ",
     "en": "LAYUNISO"
@@ -5416,6 +5589,7 @@
   },
   {
    "id": "LAYCUR",
+   "since": "0.1",
    "name": {
     "pl": "ZMIEŃNAWARSTWĘBIEŻ",
     "en": "LAYCUR"
@@ -5447,6 +5621,7 @@
   },
   {
    "id": "LAYMCH",
+   "since": "0.1",
    "name": {
     "pl": "DOPASUJWARSTWĘ",
     "en": "LAYMCH"
@@ -5478,6 +5653,7 @@
   },
   {
    "id": "LAYMRG",
+   "since": "0.1",
    "name": {
     "pl": "SCALWARSTWY",
     "en": "LAYMRG"
@@ -5509,6 +5685,7 @@
   },
   {
    "id": "LAYDEL",
+   "since": "0.1",
    "name": {
     "pl": "USUŃWARSTWĘ",
     "en": "LAYDEL"
@@ -5540,6 +5717,7 @@
   },
   {
    "id": "COPYTOLAYER",
+   "since": "0.1",
    "name": {
     "pl": "KOPIUJNAWARSTWĘ",
     "en": "COPYTOLAYER"
@@ -5571,6 +5749,7 @@
   },
   {
    "id": "LAYVPI",
+   "since": "0.1",
    "name": {
     "pl": "IZOLUJWRZUTNI",
     "en": "LAYVPI"
@@ -5602,6 +5781,7 @@
   },
   {
    "id": "LAYWALK",
+   "since": "0.1",
    "name": {
     "pl": "SPACERWARSTW",
     "en": "LAYWALK"
@@ -5633,6 +5813,7 @@
   },
   {
    "id": "LAYERSTATE",
+   "since": "0.1",
    "name": {
     "pl": "STANWARSTW",
     "en": "LAYERSTATE"
@@ -5664,6 +5845,7 @@
   },
   {
    "id": "LAYLOCKFADECTL",
+   "since": "0.1",
    "name": {
     "pl": "PRZYGASZANIE",
     "en": "LAYLOCKFADECTL"
@@ -5695,6 +5877,7 @@
   },
   {
    "id": "LINETYPE",
+   "since": "0.1",
    "name": {
     "pl": "RODZAJLINII",
     "en": "LINETYPE"
@@ -5728,6 +5911,7 @@
   },
   {
    "id": "LTSCALE",
+   "since": "0.1",
    "name": {
     "pl": "SKALARL",
     "en": "LTSCALE"
@@ -5759,6 +5943,7 @@
   },
   {
    "id": "LWEIGHT",
+   "since": "0.1",
    "name": {
     "pl": "SZERLINII",
     "en": "LWEIGHT"
@@ -5792,6 +5977,7 @@
   },
   {
    "id": "EXTERNALREFERENCES",
+   "since": "0.1",
    "name": {
     "pl": "ODNOŚNIKI",
     "en": "EXTERNALREFERENCES"
@@ -5827,6 +6013,7 @@
   },
   {
    "id": "XATTACH",
+   "since": "0.1",
    "name": {
     "pl": "DOŁĄCZODNOŚNIK",
     "en": "XATTACH"
@@ -5858,6 +6045,7 @@
   },
   {
    "id": "XBIND",
+   "since": "0.1",
    "name": {
     "pl": "USTALODNOŚNIK",
     "en": "XBIND"
@@ -5889,6 +6077,7 @@
   },
   {
    "id": "XCLIP",
+   "since": "0.1",
    "name": {
     "pl": "PRZYTNIJODNOŚNIK",
     "en": "XCLIP"
@@ -5920,6 +6109,7 @@
   },
   {
    "id": "XCLIPFRAME",
+   "since": "0.1",
    "name": {
     "pl": "RAMKAODNOŚNIKA",
     "en": "XCLIPFRAME"
@@ -5951,6 +6141,7 @@
   },
   {
    "id": "IMAGEATTACH",
+   "since": "0.1",
    "name": {
     "pl": "DOŁĄCZOBRAZ",
     "en": "IMAGEATTACH"
@@ -5985,7 +6176,40 @@
    }
   },
   {
+   "id": "PDFATTACH",
+   "since": "0.2",
+   "name": {
+    "pl": "DOŁĄCZPDF",
+    "en": "PDFATTACH"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Podkłady i obrazy",
+    "en": "Underlays and images"
+   },
+   "about": {
+    "pl": "Podkłada stronę pliku PDF pod rysunek.",
+    "en": "Puts a page of a PDF file under the drawing."
+   },
+   "steps": {
+    "pl": "Wybierz plik, stronę i skalę, w jakiej jest narysowana. Skalę zapisaną na stronie program odczytuje sam.|Wskaż lewy dolny narożnik: ramka strony idzie za kursorem.|Dopasuj ją do znanych punktów poleceniem {FITIMAGE}, a część pokaż poleceniem {IMAGECLIP}.|Rysuj po niej: kursor przyciąga się do jej linii, o ile to nie skan. Wyłącza to {OSNAP}.|Późniejsze zmiany w pliku wczytuje Odśwież w {EXTERNALREFERENCES}.",
+    "en": "Choose the file, the page and the scale it is drawn in. A scale written on the page is read by itself.|Specify the lower left corner: the frame of the page goes with the cursor.|Move it to known points with {FITIMAGE}, show only a part of it with {IMAGECLIP}.|Draw on it: the cursor snaps to its lines, unless it is a scan. {OSNAP} switches that off.|Later changes in the file are loaded by Reload in {EXTERNALREFERENCES}."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
    "id": "FITIMAGE",
+   "since": "0.1",
    "name": {
     "pl": "DOPASUJOBRAZ",
     "en": "FITIMAGE"
@@ -6019,6 +6243,7 @@
   },
   {
    "id": "IMAGEADJUST",
+   "since": "0.1",
    "name": {
     "pl": "REGULUJOBRAZ",
     "en": "IMAGEADJUST"
@@ -6029,7 +6254,9 @@
    },
    "others": {
     "pl": [],
-    "en": []
+    "en": [
+     "PDFADJUST"
+    ]
    },
    "group": {
     "pl": "Podkłady i obrazy",
@@ -6050,6 +6277,7 @@
   },
   {
    "id": "IMAGECLIP",
+   "since": "0.1",
    "name": {
     "pl": "PRZYTNIJOBRAZ",
     "en": "IMAGECLIP"
@@ -6060,7 +6288,9 @@
    },
    "others": {
     "pl": [],
-    "en": []
+    "en": [
+     "PDFCLIP"
+    ]
    },
    "group": {
     "pl": "Podkłady i obrazy",
@@ -6081,6 +6311,7 @@
   },
   {
    "id": "IMAGEFRAME",
+   "since": "0.1",
    "name": {
     "pl": "RAMKAOBRAZU",
     "en": "IMAGEFRAME"
@@ -6112,6 +6343,7 @@
   },
   {
    "id": "IMAGEQUALITY",
+   "since": "0.1",
    "name": {
     "pl": "JAKOŚĆOBRAZU",
     "en": "IMAGEQUALITY"
@@ -6143,6 +6375,7 @@
   },
   {
    "id": "TRANSPARENCY",
+   "since": "0.1",
    "name": {
     "pl": "PRZEZROCZYSTOŚĆOBRAZU",
     "en": "TRANSPARENCY"
@@ -6174,6 +6407,7 @@
   },
   {
    "id": "HYPERLINK",
+   "since": "0.1",
    "name": {
     "pl": "HIPERŁĄCZE",
     "en": "HYPERLINK"
@@ -6205,6 +6439,7 @@
   },
   {
    "id": "LAYOUT",
+   "since": "0.1",
    "name": {
     "pl": "NOWYUKŁAD",
     "en": "LAYOUT"
@@ -6238,6 +6473,8 @@
   },
   {
    "id": "LAYOUTTEMPLATE",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "UKŁADZSZABLONU",
     "en": "LAYOUTTEMPLATE"
@@ -6259,8 +6496,8 @@
     "en": "Adds a ready sheet from another drawing: its paper, frame, title block and viewports."
    },
    "steps": {
-    "pl": "Wybierz plik .pongo albo .dxf.|Jeśli ma kilka układów, zaznacz te, które chcesz dodać.|Rzutnie pokazują ten rysunek w tej samej skali. Warstwy, style i bloki, których tu nie ma, przychodzą razem z arkuszem.",
-    "en": "Select a .pongo or .dxf file.|If it has several layouts, select those to add.|The viewports show this drawing at the same scale. Layers, styles and blocks that are missing here come with the sheet."
+    "pl": "Wybierz plik .pongo, .dxf albo .dwg.|Jeśli ma kilka układów, zaznacz te, które chcesz dodać.|Rzutnie pokazują ten rysunek w tej samej skali. Warstwy, style i bloki, których tu nie ma, przychodzą razem z arkuszem.",
+    "en": "Select a .pongo, .dxf or .dwg file.|If it has several layouts, select those to add.|The viewports show this drawing at the same scale. Layers, styles and blocks that are missing here come with the sheet."
    },
    "example": {
     "pl": "",
@@ -6269,6 +6506,7 @@
   },
   {
    "id": "MVIEW",
+   "since": "0.1",
    "name": {
     "pl": "RZUTNIA",
     "en": "MVIEW"
@@ -6300,6 +6538,7 @@
   },
   {
    "id": "MSPACE",
+   "since": "0.1",
    "name": {
     "pl": "OBSZARM",
     "en": "MSPACE"
@@ -6331,6 +6570,7 @@
   },
   {
    "id": "PSPACE",
+   "since": "0.1",
    "name": {
     "pl": "OBSZARP",
     "en": "PSPACE"
@@ -6362,6 +6602,7 @@
   },
   {
    "id": "VPORTS",
+   "since": "0.1",
    "name": {
     "pl": "RZUTNIE",
     "en": "VPORTS"
@@ -6393,6 +6634,7 @@
   },
   {
    "id": "NAMEDVPORTS",
+   "since": "0.1",
    "name": {
     "pl": "NAZWANERZUTNIE",
     "en": "NAMEDVPORTS"
@@ -6424,6 +6666,7 @@
   },
   {
    "id": "VPORTS1",
+   "since": "0.1",
    "name": {
     "pl": "RZUTNIE1",
     "en": "VPORTS1"
@@ -6455,6 +6698,7 @@
   },
   {
    "id": "VPORTS2",
+   "since": "0.1",
    "name": {
     "pl": "RZUTNIE2",
     "en": "VPORTS2"
@@ -6486,6 +6730,7 @@
   },
   {
    "id": "VPORTS3",
+   "since": "0.1",
    "name": {
     "pl": "RZUTNIE3",
     "en": "VPORTS3"
@@ -6517,6 +6762,7 @@
   },
   {
    "id": "VPORTS4",
+   "since": "0.1",
    "name": {
     "pl": "RZUTNIE4",
     "en": "VPORTS4"
@@ -6548,6 +6794,7 @@
   },
   {
    "id": "PAGESETUP",
+   "since": "0.1",
    "name": {
     "pl": "USTAWIENIASTRONY",
     "en": "PAGESETUP"
@@ -6581,6 +6828,7 @@
   },
   {
    "id": "PRINT",
+   "since": "0.1",
    "name": {
     "pl": "DRUKUJ",
     "en": "PRINT"
@@ -6614,6 +6862,7 @@
   },
   {
    "id": "PREVIEW",
+   "since": "0.1",
    "name": {
     "pl": "PODGLĄD",
     "en": "PREVIEW"
@@ -6645,6 +6894,7 @@
   },
   {
    "id": "EXPORTPDF",
+   "since": "0.1",
    "name": {
     "pl": "EKSPORTPDF",
     "en": "EXPORTPDF"
@@ -6676,6 +6926,7 @@
   },
   {
    "id": "SELECTLAYOUTS",
+   "since": "0.1",
    "name": {
     "pl": "ZAZNACZUKŁADY",
     "en": "SELECTLAYOUTS"
@@ -6707,6 +6958,7 @@
   },
   {
    "id": "PUBLISH",
+   "since": "0.1",
    "name": {
     "pl": "OPUBLIKUJ",
     "en": "PUBLISH"
@@ -6740,6 +6992,7 @@
   },
   {
    "id": "CANNOSCALE",
+   "since": "0.1",
    "name": {
     "pl": "SKALAOPISU",
     "en": "CANNOSCALE"
@@ -6771,6 +7024,7 @@
   },
   {
    "id": "ANNOALLVISIBLE",
+   "since": "0.1",
    "name": {
     "pl": "OPISYWIDOCZNE",
     "en": "ANNOALLVISIBLE"
@@ -6802,6 +7056,7 @@
   },
   {
    "id": "ANNOAUTOSCALE",
+   "since": "0.1",
    "name": {
     "pl": "OPISYAUTOSKALA",
     "en": "ANNOAUTOSCALE"
@@ -6833,6 +7088,7 @@
   },
   {
    "id": "OBJECTSCALE",
+   "since": "0.1",
    "name": {
     "pl": "SKALAOBIEKTU",
     "en": "OBJECTSCALE"
@@ -6864,6 +7120,7 @@
   },
   {
    "id": "AIOBJECTSCALEADD",
+   "since": "0.1",
    "name": {
     "pl": "DODAJSKALĘ",
     "en": "AIOBJECTSCALEADD"
@@ -6895,6 +7152,7 @@
   },
   {
    "id": "VPCLIP",
+   "since": "0.1",
    "name": {
     "pl": "PRZYTNIJRZUTNIĘ",
     "en": "VPCLIP"
@@ -6926,6 +7184,7 @@
   },
   {
    "id": "AIOBJECTSCALEREMOVE",
+   "since": "0.1",
    "name": {
     "pl": "USUŃSKALĘ",
     "en": "AIOBJECTSCALEREMOVE"
@@ -6957,6 +7216,7 @@
   },
   {
    "id": "UCS",
+   "since": "0.1",
    "name": {
     "pl": "LUW",
     "en": "UCS"
@@ -6988,6 +7248,7 @@
   },
   {
    "id": "UCSORIGIN",
+   "since": "0.1",
    "name": {
     "pl": "LUWPOCZĄTEK",
     "en": "UCSORIGIN"
@@ -7019,6 +7280,7 @@
   },
   {
    "id": "UCSOBJECT",
+   "since": "0.1",
    "name": {
     "pl": "LUWOBIEKT",
     "en": "UCSOBJECT"
@@ -7050,6 +7312,7 @@
   },
   {
    "id": "UCSROTATE",
+   "since": "0.1",
    "name": {
     "pl": "LUWOBRÓT",
     "en": "UCSROTATE"
@@ -7081,6 +7344,7 @@
   },
   {
    "id": "UCSAXISX",
+   "since": "0.1",
    "name": {
     "pl": "LUWOŚX",
     "en": "UCSAXISX"
@@ -7112,6 +7376,7 @@
   },
   {
    "id": "UCSAXISY",
+   "since": "0.1",
    "name": {
     "pl": "LUWOŚY",
     "en": "UCSAXISY"
@@ -7143,6 +7408,7 @@
   },
   {
    "id": "UCSVIEW",
+   "since": "0.1",
    "name": {
     "pl": "LUWWIDOK",
     "en": "UCSVIEW"
@@ -7174,6 +7440,7 @@
   },
   {
    "id": "UCSSAVE",
+   "since": "0.1",
    "name": {
     "pl": "LUWZAPISZ",
     "en": "UCSSAVE"
@@ -7205,6 +7472,7 @@
   },
   {
    "id": "UCSMAN",
+   "since": "0.1",
    "name": {
     "pl": "MENLUW",
     "en": "UCSMAN"
@@ -7238,6 +7506,7 @@
   },
   {
    "id": "UCSPREVIOUS",
+   "since": "0.1",
    "name": {
     "pl": "LUWPOPRZEDNI",
     "en": "UCSPREVIOUS"
@@ -7269,6 +7538,7 @@
   },
   {
    "id": "UCSWORLD",
+   "since": "0.1",
    "name": {
     "pl": "LUWGLOBALNY",
     "en": "UCSWORLD"
@@ -7300,6 +7570,7 @@
   },
   {
    "id": "PLAN",
+   "since": "0.1",
    "name": {
     "pl": "PLAN",
     "en": "PLAN"
@@ -7333,6 +7604,7 @@
   },
   {
    "id": "PLANWORLD",
+   "since": "0.1",
    "name": {
     "pl": "PLANGLOBALNY",
     "en": "PLANWORLD"
@@ -7364,6 +7636,7 @@
   },
   {
    "id": "FIND",
+   "since": "0.1",
    "name": {
     "pl": "ZNAJDŹ",
     "en": "FIND"
@@ -7397,6 +7670,7 @@
   },
   {
    "id": "ZOOM",
+   "since": "0.1",
    "name": {
     "pl": "ZOOM",
     "en": "ZOOM"
@@ -7428,6 +7702,7 @@
   },
   {
    "id": "ZOOMEXTENTS",
+   "since": "0.1",
    "name": {
     "pl": "ZOOMZAKRES",
     "en": "ZOOMEXTENTS"
@@ -7459,6 +7734,7 @@
   },
   {
    "id": "ZOOMWINDOW",
+   "since": "0.1",
    "name": {
     "pl": "ZOOMOKNO",
     "en": "ZOOMWINDOW"
@@ -7490,6 +7766,7 @@
   },
   {
    "id": "ZOOMPREVIOUS",
+   "since": "0.1",
    "name": {
     "pl": "ZOOMPOPRZEDNI",
     "en": "ZOOMPREVIOUS"
@@ -7521,6 +7798,7 @@
   },
   {
    "id": "ZOOMOBJECT",
+   "since": "0.1",
    "name": {
     "pl": "ZOOMOBIEKT",
     "en": "ZOOMOBJECT"
@@ -7552,6 +7830,7 @@
   },
   {
    "id": "PAN",
+   "since": "0.1",
    "name": {
     "pl": "PAN",
     "en": "PAN"
@@ -7583,6 +7862,7 @@
   },
   {
    "id": "REDRAW",
+   "since": "0.1",
    "name": {
     "pl": "PRZERYSUJ",
     "en": "REDRAW"
@@ -7623,6 +7903,7 @@
   },
   {
    "id": "VIEW",
+   "since": "0.1",
    "name": {
     "pl": "WIDOK",
     "en": "VIEW"
@@ -7654,6 +7935,7 @@
   },
   {
    "id": "VIEWGO",
+   "since": "0.1",
    "name": {
     "pl": "IDŹDOWIDOKU",
     "en": "VIEWGO"
@@ -7685,6 +7967,7 @@
   },
   {
    "id": "UCSICON",
+   "since": "0.1",
    "name": {
     "pl": "IKONALUW",
     "en": "UCSICON"
@@ -7716,6 +7999,7 @@
   },
   {
    "id": "NAVVCUBE",
+   "since": "0.1",
    "name": {
     "pl": "KOSTKAWIDOKU",
     "en": "NAVVCUBE"
@@ -7747,6 +8031,7 @@
   },
   {
    "id": "GRID",
+   "since": "0.1",
    "name": {
     "pl": "SIATKA",
     "en": "GRID"
@@ -7778,6 +8063,7 @@
   },
   {
    "id": "SNAP",
+   "since": "0.1",
    "name": {
     "pl": "SKOK",
     "en": "SNAP"
@@ -7809,6 +8095,7 @@
   },
   {
    "id": "OSNAP",
+   "since": "0.1",
    "name": {
     "pl": "OBIEKT",
     "en": "OSNAP"
@@ -7844,6 +8131,7 @@
   },
   {
    "id": "-OSNAP",
+   "since": "0.1",
    "name": {
     "pl": "-OBIEKT",
     "en": "-OSNAP"
@@ -7877,6 +8165,7 @@
   },
   {
    "id": "ORTHO",
+   "since": "0.1",
    "name": {
     "pl": "ORTO",
     "en": "ORTHO"
@@ -7908,6 +8197,7 @@
   },
   {
    "id": "SELECTALL",
+   "since": "0.1",
    "name": {
     "pl": "WYBIERZWSZYSTKO",
     "en": "SELECTALL"
@@ -7939,6 +8229,7 @@
   },
   {
    "id": "FS",
+   "since": "0.1",
    "name": {
     "pl": "ZAZNACZSTYCZNE",
     "en": "FS"
@@ -7974,6 +8265,7 @@
   },
   {
    "id": "HIDEOBJECTS",
+   "since": "0.1",
    "name": {
     "pl": "UKRYJOBIEKTY",
     "en": "HIDEOBJECTS"
@@ -8005,6 +8297,7 @@
   },
   {
    "id": "ISOLATEOBJECTS",
+   "since": "0.1",
    "name": {
     "pl": "IZOLUJOBIEKTY",
     "en": "ISOLATEOBJECTS"
@@ -8038,6 +8331,7 @@
   },
   {
    "id": "UNISOLATEOBJECTS",
+   "since": "0.1",
    "name": {
     "pl": "POKAŻOBIEKTY",
     "en": "UNISOLATEOBJECTS"
@@ -8072,6 +8366,7 @@
   },
   {
    "id": "QSELECT",
+   "since": "0.1",
    "name": {
     "pl": "SZYBKIWYBÓR",
     "en": "QSELECT"
@@ -8105,6 +8400,7 @@
   },
   {
    "id": "QUICKPROPERTIES",
+   "since": "0.1",
    "name": {
     "pl": "SZYBKIEWŁAŚCIWOŚCI",
     "en": "QUICKPROPERTIES"
@@ -8136,6 +8432,7 @@
   },
   {
    "id": "FILTER",
+   "since": "0.1",
    "name": {
     "pl": "FILTR",
     "en": "FILTER"
@@ -8167,6 +8464,7 @@
   },
   {
    "id": "CLEANSCREENON",
+   "since": "0.1",
    "name": {
     "pl": "CZYSTYEKRAN",
     "en": "CLEANSCREENON"
@@ -8198,6 +8496,7 @@
   },
   {
    "id": "COMMANDLINE",
+   "since": "0.1",
    "name": {
     "pl": "LINIAPOLECEŃ",
     "en": "COMMANDLINE"
@@ -8229,6 +8528,7 @@
   },
   {
    "id": "NEW",
+   "since": "0.1",
    "name": {
     "pl": "NOWY",
     "en": "NEW"
@@ -8260,6 +8560,8 @@
   },
   {
    "id": "OPEN",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "OTWÓRZ",
     "en": "OPEN"
@@ -8277,8 +8579,8 @@
     "en": "File and program"
    },
    "about": {
-    "pl": "Otwiera rysunek: .pongo lub .dxf.",
-    "en": "Opens a drawing: .pongo or .dxf."
+    "pl": "Otwiera rysunek: .pongo, .dxf lub .dwg.",
+    "en": "Opens a drawing: .pongo, .dxf or .dwg."
    },
    "steps": {
     "pl": "Wybierz plik. Otworzy się w osobnej zakładce.",
@@ -8291,6 +8593,8 @@
   },
   {
    "id": "QSAVE",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "ZAPISZ",
     "en": "QSAVE"
@@ -8314,8 +8618,8 @@
     "en": "Saves the drawing."
    },
    "steps": {
-    "pl": "Nowy rysunek zapyta o nazwę pliku.",
-    "en": "A new drawing asks for the name of the file."
+    "pl": "Nowy rysunek zapyta o nazwę pliku.|Otwarty DWG zapisuje się w swoim pliku, w formacie AutoCAD-a 2004. Za pierwszym razem dotychczasowy plik zostaje obok, z dopiskiem „ - oryginał” w nazwie.",
+    "en": "A new drawing asks for the name of the file.|An opened DWG is saved in its own file, in the format of AutoCAD 2004. The first time, the file as it was is kept beside it, with “ - original” in its name."
    },
    "example": {
     "pl": "",
@@ -8324,6 +8628,8 @@
   },
   {
    "id": "SAVEAS",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "ZAPISZJAKO",
     "en": "SAVEAS"
@@ -8341,12 +8647,108 @@
     "en": "File and program"
    },
    "about": {
-    "pl": "Zapisuje rysunek pod inną nazwą albo jako DXF, dla innych programów.",
-    "en": "Saves the drawing under another name or as DXF, for other programs."
+    "pl": "Zapisuje rysunek pod inną nazwą albo jako DXF lub DWG, dla innych programów.",
+    "en": "Saves the drawing under another name, or as DXF or DWG, for other programs."
    },
    "steps": {
-    "pl": "Wybierz folder, nazwę i format.|DXF nie przechowuje wszystkiego. Własną kopię trzymaj w .pongo.",
-    "en": "Choose the folder, the name and the format.|DXF does not keep everything. Keep your own copy in .pongo."
+    "pl": "Wybierz folder, nazwę i format.|DXF i DWG nie przechowują wszystkiego. Własną kopię trzymaj w .pongo.",
+    "en": "Choose the folder, the name and the format.|DXF and DWG do not keep everything. Keep your own copy in .pongo."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "SAVEVERSION",
+   "since": "0.2",
+   "name": {
+    "pl": "ZAPISZWERSJĘ",
+    "en": "SAVEVERSION"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Zachowuje obecny stan rysunku w jego historii, żeby później go porównać albo przywrócić z niego części.",
+    "en": "Keeps the drawing as it is now in its history, to compare it or bring parts of it back later."
+   },
+   "steps": {
+    "pl": "Napisz, co jest w tej wersji, na przykład „przed przesunięciem okien”.|{HISTORY} pokazuje listę wersji: kliknij jedną dwa razy, żeby zobaczyć różnice i przywrócić, co chcesz. Tam też można usuwać wersje.|Wersje są w jednym pliku obok rysunku, na przykład plan.pongohistory. Gdy przenosisz rysunek albo zmieniasz jego nazwę, zrób to samo z tym plikiem.|Samego rysunku to nie zapisuje; do tego służy {QSAVE}.",
+    "en": "Write what is in this version, for example “before moving the windows”.|{HISTORY} lists the versions: double-click one to see the differences and restore what you want. Versions can be deleted there too.|They are kept in one file beside the drawing, such as plan.pongohistory. Moving or renaming the drawing, do the same with that file.|The drawing itself is not saved by this; use {QSAVE} for that."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "HISTORY",
+   "since": "0.2",
+   "name": {
+    "pl": "HISTORIA",
+    "en": "HISTORY"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Otwiera lub zamyka panel z wersjami rysunku: zapisanymi poleceniem {SAVEVERSION} i commitami, gdy rysunek leży w repozytorium gita.",
+    "en": "Opens or closes the panel with the versions of the drawing: those saved by {SAVEVERSION} and, when it is in a git repository, its commits."
+   },
+   "steps": {
+    "pl": "Kliknij wersję, żeby zobaczyć, co zmieniła od poprzedniej, a potem zmianę, żeby zobaczyć ją w kolorach na rysunku.|Kliknij wersję dwa razy, żeby porównać z nią rysunek i przywrócić, co chcesz.|Zaznacz dwie wersje z klawiszem Ctrl, żeby porównać je ze sobą. Nowsza otworzy się jako kopia.|„Otwórz jako kopię” pokazuje całą dawną wersję w nowej karcie. Rysunek zostaje bez zmian.|Wpisz coś w polu wyszukiwania, żeby znaleźć wersję po opisie, autorze lub dacie.|Repozytorium jest tylko czytane, a git musi być zainstalowany. Usunąć można tylko wersje zapisane tutaj.",
+    "en": "Click a version to see what it changed since the one before; click a change to see it in colours over the drawing.|Double-click a version to compare the drawing with it and restore what you want.|Choose two versions with Ctrl to compare them with each other. The newer one opens as a copy.|Open as a Copy shows the whole old version in a new tab. The drawing stays as it is.|Write in the search field to find a version by its description, author or date.|A repository is only read, and git has to be installed. Only versions saved here can be deleted."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "COMMIT",
+   "since": "0.2",
+   "name": {
+    "pl": "COMMIT",
+    "en": "COMMIT"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Otwiera lub zamyka panel z plikami repozytorium gita, które zmieniły się od ostatniego commita, i robi commit z wybranych.",
+    "en": "Opens or closes the panel with the files of the git repository that have changed since the last commit, and commits those you choose."
+   },
+   "steps": {
+    "pl": "Zaznacz pliki, które mają trafić do commita. Zmienione rysunki są zaznaczone od razu, a nowe i pozostałe pliki nie.|Kliknij rysunek, żeby zobaczyć, co się w nim zmieniło, a potem zmianę, żeby zobaczyć ją w kolorach na rysunku: usunięte jest czerwone, dodane zielone. Kończy to Esc albo kliknięcie w rysunek.|Napisz, co się zmieniło, i naciśnij Commit. Niezapisane rysunki zostaną najpierw zapisane.|Rysunek spoza repozytorium może je dostać: „Utwórz repozytorium” zakłada je w jego folderze.|Jeśli repozytorium ma własne programy uruchamiane przy commicie, program raz zapyta, czy na to pozwalasz.|Kropka na ikonie panelu znaczy, że jakiś rysunek się zmienił. Commity pokazuje {HISTORY}.|„Commit i wyślij” umieszcza też commity na serwerze repozytorium, a „Wyślij” robi to z wcześniejszymi. O hasło pyta sam git. Gdy nie ma serwera, „Dodaj serwer” pyta o jego adres.|Pobieranie cudzych commitów, gałęzie i scalanie zostają innym programom.",
+    "en": "Tick the files that are to go into the commit. Drawings with changes are ticked at first, other files and new ones are not.|Click a drawing to see what has changed in it; click a change to see it in colours over the drawing: what was removed is red, what was added green. Esc or a click in the drawing ends that.|Write what has changed and press Commit. Drawings with unsaved changes are saved first.|A drawing outside a repository can get one: Create Repository makes it of its folder.|If the repository has programs of its own that run with a commit, you are asked once whether they may.|A dot on the icon of the panel means that some drawing has changed. {HISTORY} shows the commits.|Commit and Send also puts the commits on the server of the repository; Send does it with those made earlier. Git itself asks for the password. Without a server, Add Server asks for its address.|Getting the commits of others, branches and merging are left to other programs."
    },
    "example": {
     "pl": "",
@@ -8355,6 +8757,8 @@
   },
   {
    "id": "IMPORT",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "IMPORTUJ",
     "en": "IMPORT"
@@ -8374,8 +8778,8 @@
     "en": "File and program"
    },
    "about": {
-    "pl": "Dodaje obiekty z innego rysunku, .pongo albo .dxf, do bieżącego.",
-    "en": "Adds the objects of another drawing, .pongo or .dxf, to the current one."
+    "pl": "Dodaje obiekty z innego rysunku, .pongo, .dxf albo .dwg, do bieżącego.",
+    "en": "Adds the objects of another drawing, .pongo, .dxf or .dwg, to the current one."
    },
    "steps": {
     "pl": "Wybierz plik. Obiekty trafią w to samo miejsce co w nim, razem z warstwami i blokami.",
@@ -8388,6 +8792,8 @@
   },
   {
    "id": "EXPORT",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "EKSPORTUJ",
     "en": "EXPORT"
@@ -8405,12 +8811,12 @@
     "en": "File and program"
    },
    "about": {
-    "pl": "Zapisuje rysunek w innym formacie: PDF albo DXF.",
-    "en": "Saves the drawing in another format: PDF or DXF."
+    "pl": "Zapisuje rysunek w innym formacie: PDF, DXF albo DWG.",
+    "en": "Saves the drawing in another format: PDF, DXF or DWG."
    },
    "steps": {
-    "pl": "Wybierz format. {EXPORTPDF} i {EXPORTDXF} robią to bez pytania.",
-    "en": "Choose the format. {EXPORTPDF} and {EXPORTDXF} do it without asking."
+    "pl": "Wybierz format. {EXPORTPDF}, {EXPORTDXF} i {EXPORTDWG} robią to bez pytania.",
+    "en": "Choose the format. {EXPORTPDF}, {EXPORTDXF} and {EXPORTDWG} do it without asking."
    },
    "example": {
     "pl": "",
@@ -8419,6 +8825,7 @@
   },
   {
    "id": "EXPORTDXF",
+   "since": "0.1",
    "name": {
     "pl": "EKSPORTDXF",
     "en": "EXPORTDXF"
@@ -8451,7 +8858,40 @@
    }
   },
   {
+   "id": "EXPORTDWG",
+   "since": "0.2",
+   "name": {
+    "pl": "EKSPORTDWG",
+    "en": "EXPORTDWG"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Zapisuje kopię rysunku jako DWG w formacie AutoCAD-a 2004, który otwierają też nowsze wersje.",
+    "en": "Saves a copy of the drawing as DWG, in the format of AutoCAD 2004, which newer versions open too."
+   },
+   "steps": {
+    "pl": "Wybierz folder i nazwę. Jeśli jest już tam DWG z innego programu, zostanie obok z dopiskiem „ - oryginał” w nazwie.|PongoCAD wczytuje kopię z powrotem i mówi, gdy czegoś w niej brakuje.|Bloki dynamiczne stają się zwykłymi blokami w obecnym wyglądzie. Więzy są pomijane. Swój rysunek trzymaj w .pongo.",
+    "en": "Choose the folder and the name. If there already is a DWG of another program, it is kept beside, with “ - original” in its name.|PongoCAD reads the copy back and tells when something is missing in it.|Dynamic blocks become plain blocks that look as they do now. Constraints are left out. Keep your own copy in .pongo."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
    "id": "DRAWINGRECOVERY",
+   "since": "0.1",
    "name": {
     "pl": "ODZYSKAJRYSUNKI",
     "en": "DRAWINGRECOVERY"
@@ -8483,6 +8923,7 @@
   },
   {
    "id": "CLOSE",
+   "since": "0.1",
    "name": {
     "pl": "ZAMKNIJ",
     "en": "CLOSE"
@@ -8514,6 +8955,7 @@
   },
   {
    "id": "CLOSEALL",
+   "since": "0.1",
    "name": {
     "pl": "ZAMKNIJWSZYSTKO",
     "en": "CLOSEALL"
@@ -8545,6 +8987,7 @@
   },
   {
    "id": "TILEVERTICAL",
+   "since": "0.1",
    "name": {
     "pl": "OBOKSIEBIE",
     "en": "TILEVERTICAL"
@@ -8576,6 +9019,7 @@
   },
   {
    "id": "TILEHORIZONTAL",
+   "since": "0.1",
    "name": {
     "pl": "JEDENPODDRUGIM",
     "en": "TILEHORIZONTAL"
@@ -8607,6 +9051,7 @@
   },
   {
    "id": "SHORTCUTS",
+   "since": "0.1",
    "name": {
     "pl": "SKRÓTY",
     "en": "SHORTCUTS"
@@ -8638,6 +9083,7 @@
   },
   {
    "id": "REPORTBUG",
+   "since": "0.1",
    "name": {
     "pl": "ZGŁOŚBŁĄD",
     "en": "REPORTBUG"
@@ -8669,6 +9115,7 @@
   },
   {
    "id": "QUIT",
+   "since": "0.1",
    "name": {
     "pl": "KONIEC",
     "en": "QUIT"
@@ -8702,6 +9149,7 @@
   },
   {
    "id": "UNITS",
+   "since": "0.1",
    "name": {
     "pl": "JEDN",
     "en": "UNITS"
@@ -8735,6 +9183,7 @@
   },
   {
    "id": "COLOR",
+   "since": "0.1",
    "name": {
     "pl": "KOLOR",
     "en": "COLOR"
@@ -8766,6 +9215,7 @@
   },
   {
    "id": "PTYPE",
+   "since": "0.1",
    "name": {
     "pl": "STYLPUNKTU",
     "en": "PTYPE"
@@ -8801,6 +9251,7 @@
   },
   {
    "id": "SCALELISTEDIT",
+   "since": "0.1",
    "name": {
     "pl": "LISTASKAL",
     "en": "SCALELISTEDIT"
@@ -8831,7 +9282,424 @@
    }
   },
   {
+   "id": "DATASETS",
+   "since": "0.2",
+   "name": {
+    "pl": "ZESTAWYDANYCH",
+    "en": "DATASETS"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Tworzy zestawy pól na własne dane obiektów, np. numer, właściciela i powierzchnię działki.",
+    "en": "Makes sets of fields for your own data of objects, e.g. the number, owner and area of a plot."
+   },
+   "steps": {
+    "pl": "Dodaj zestaw i jego pola: teksty, liczby, daty, listy do wyboru albo tak/nie.|Zaznacz obiekty i dodaj im zestaw we Właściwościach ({PROPERTIES}). Tam też wypełnisz pola, również dla wielu obiektów naraz.|Dane zapisują się w plikach .pongo i .dxf, a {FILTER} może szukać według nich obiektów.",
+    "en": "Add a set and its fields: texts, numbers, dates, lists to choose from or yes/no.|Select objects and add the set to them in Properties ({PROPERTIES}). There you also fill in the fields, for many objects at once too.|The data are saved in .pongo and .dxf files, and {FILTER} can find objects by them."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAP",
+   "since": "0.2",
+   "name": {
+    "pl": "MAPA",
+    "en": "MAP"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Otwiera lub zamyka panel z plikami map pod rysunkiem.",
+    "en": "Opens or closes the panel with the files of maps under the drawing."
+   },
+   "steps": {
+    "pl": "Ptaszek pokazuje i ukrywa warstwę, a dwuklik zmienia jej nazwę. Warstwy leżą w takiej kolejności jak na liście.|Niżej widać dane obiektu wskazanego przez {MAPIDENTIFY}.|Warstwy zapisują się z rysunkiem, ale tylko jako odnośniki do plików.",
+    "en": "A tick shows and hides a layer; a double click changes its name. The order of the list is the order in which they lie.|Below you see the data of the object pointed at with {MAPIDENTIFY}.|Layers are saved with the drawing, but only as links to the files."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPADD",
+   "since": "0.2",
+   "name": {
+    "pl": "DODAJMAPĘ",
+    "en": "MAPADD"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Wkłada pod rysunek pliki map (GeoPackage, SHP, GML, GeoJSON) albo cały projekt QGIS.",
+    "en": "Puts files of maps (GeoPackage, SHP, GML, GeoJSON) or a whole QGIS project under the drawing."
+   },
+   "steps": {
+    "pl": "Wybierz jeden plik lub więcej. Program przelicza je na układ współrzędnych rysunku ({MAPSYSTEM}); pusty rysunek przejmuje układ mapy.|Do map można się przyciągać i widać je na wydruku, ale w plikach nic się nie zmienia. Obiekty rysunku robi z nich {MAPTAKE}.|Z dużych plików wczytaj tylko część: {MAPAREA}.|Z pliku z wieloma warstwami i z projektu QGIS wybierz potrzebne. Projekt nadaje im kolejność i kolory.|Gdy QGIS zmieni plik, program zapyta, czy wczytać go ponownie.",
+    "en": "Choose one file or more. They are moved to the coordinate system of the drawing ({MAPSYSTEM}); an empty drawing takes the system of the map.|You can snap to maps, and they are printed, but nothing changes in the files. {MAPTAKE} makes objects of the drawing from them.|Of large files read only a part: {MAPAREA}.|From a file with many layers and from a QGIS project choose those you need. A project gives them their order and colors.|When QGIS changes a file, the program asks whether to read it again."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPSERVICE",
+   "since": "0.2",
+   "name": {
+    "pl": "MAPAZSIECI",
+    "en": "MAPSERVICE"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Podkłada pod rysunek mapy z internetu (WMS, WMTS, WFS), np. ortofotomapę z Geoportalu.",
+    "en": "Puts maps from the internet (WMS, WMTS, WFS) under the drawing, e.g. aerial photos from Geoportal."
+   },
+   "steps": {
+    "pl": "Wybierz mapę z listy albo wpisz adres usługi, naciśnij Połącz i zaznacz warstwy.|Mapa jest pobierana dla widocznej części rysunku i ponownie po przybliżeniu. Jest też drukowana.|WMS i WMTS dają obrazy. WFS daje obiekty z danymi: możesz przyciągać do nich punkty, pytać o nie ({MAPIDENTIFY}) i przejmować je do rysunku ({MAPTAKE}).|Gdzie obiektów WFS jest więcej niż 5000, widać tylko część, a w panelu przy liczbie jest plus. Przybliż widok, żeby zobaczyć wszystkie.|W panelu ({MAP}) możesz ją wygasić, żeby rysunek był lepiej widoczny.|Program łączy się tylko z serwerami, na które się zgodzisz. Przy rysunku od kogoś innego najpierw zapyta.|To, czy mapę wolno drukować i udostępniać, mówią warunki korzystania z usługi.",
+    "en": "Choose a map from the list or type the address of a service, press Connect and tick the layers.|A map is downloaded for the part of the drawing that you see, and again when you zoom in. It is printed too.|WMS and WMTS give pictures. WFS gives objects with data: you can snap to them, ask about them ({MAPIDENTIFY}) and take them into the drawing ({MAPTAKE}).|Where there are more than 5000 objects of WFS, only some are shown; the panel then has a plus beside the number. Zoom in to see all.|In the panel ({MAP}) you can fade it, so that the drawing shows better.|The program connects only to servers that you have allowed. A drawing from somebody else asks first.|Whether a map may be printed and shared is told by the terms of its service."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPPLOT",
+   "since": "0.2",
+   "name": {
+    "pl": "ZNAJDŹDZIAŁKĘ",
+    "en": "MAPPLOT"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Znajduje w Polsce działkę po numerze i rysuje jej granice.",
+    "en": "Finds a plot in Poland by its number and draws its outline."
+   },
+   "steps": {
+    "pl": "Wpisz obręb i numer, np. Krzewina 134, albo cały identyfikator działki i naciśnij Znajdź.|Wybierz z listy właściwą działkę. Możesz dodać ją do rysunku razem z danymi albo tylko zobaczyć, gdzie leży.|Granice pochodzą z urzędowej usługi ULDK. Pusty rysunek dostaje układ współrzędnych PL-1992; jeśli chcesz inny, wybierz go wcześniej ({MAPSYSTEM}).",
+    "en": "Type the district and the number, e.g. Krzewina 134, or the whole identifier of the plot, and press Find.|Choose the right plot from the list. You can add it to the drawing with its data or only see where it lies.|The outlines come from the official service ULDK. An empty drawing gets the coordinate system PL-1992; to have another one, choose it first ({MAPSYSTEM})."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPAREA",
+   "since": "0.2",
+   "name": {
+    "pl": "OBSZARPROJEKTU",
+    "en": "MAPAREA"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Ustawia obszar projektu; spoza niego nic nie jest wczytywane z map.",
+    "en": "Sets the project area, outside which nothing is read from maps."
+   },
+   "steps": {
+    "pl": "Wskaż dwa narożniki obszaru. Obiekty, które do niego sięgają, widać w całości.|Enter zamiast pierwszego narożnika przywraca całe mapy.",
+    "en": "Point at two corners of the area. Objects that reach into it are shown whole.|Enter in place of the first corner brings back whole maps."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPZOOM",
+   "since": "0.2",
+   "name": {
+    "pl": "POKAŻMAPĘ",
+    "en": "MAPZOOM"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Pokazuje całą warstwę wybraną w panelu mapy.",
+    "en": "Shows the whole layer chosen in the panel of maps."
+   },
+   "steps": {
+    "pl": "Wybierz warstwę w panelu ({MAP}); bez wyboru jest to pierwsza na liście.",
+    "en": "Choose the layer in the panel ({MAP}); without one it is the first on the list."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPIDENTIFY",
+   "since": "0.2",
+   "name": {
+    "pl": "IDENTYFIKUJMAPĘ",
+    "en": "MAPIDENTIFY"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Pokazuje dane obiektu mapy, np. numer działki.",
+    "en": "Shows the data of an object of a map, e.g. the number of a plot."
+   },
+   "steps": {
+    "pl": "Kliknij wewnątrz działki albo na linii. Enter lub Esc kończy.|Gdy w tym miejscu leży kilka obiektów, lista pokazuje wszystkie.",
+    "en": "Click in a plot or on a line. Enter or Esc ends.|When several objects lie there, the list has all of them."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPTAKE",
+   "since": "0.2",
+   "name": {
+    "pl": "PRZEJMIJMAPĘ",
+    "en": "MAPTAKE"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Robi z obiektów map obiekty rysunku.",
+    "en": "Makes objects of the drawing from objects of maps."
+   },
+   "steps": {
+    "pl": "Wskaż dwa narożniki okna: przejmowane są wszystkie obiekty widocznych warstw, których okno dotyka.|Stają się punktami, poliliniami i regionami na warstwie o nazwie mapy, a ich dane trafiają do zestawu danych ({DATASETS}).|Aby przejąć jeden obiekt, wskaż go przez {MAPIDENTIFY} i naciśnij przycisk w panelu.",
+    "en": "Point at two corners of a window: all objects of the shown layers that it touches are taken.|They become points, polylines and regions on a layer named as the map, with their data as a data set ({DATASETS}).|To take one object, point at it with {MAPIDENTIFY} and press the button in the panel."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPFIELDS",
+   "since": "0.2",
+   "name": {
+    "pl": "POLAMAPY",
+    "en": "MAPFIELDS"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Robi zestaw danych z takimi polami, jakie ma mapa.",
+    "en": "Makes a data set with the same fields as a map has."
+   },
+   "steps": {
+    "pl": "Wybierz warstwę w panelu ({MAP}). Zestaw dostaje jej nazwę, a zestaw, który już jest, dostaje tylko brakujące pola.|Potem możesz wypełniać takie same dane dla własnych obiektów.",
+    "en": "Choose the layer in the panel ({MAP}). The set gets its name, and a set that is there already gets only the fields it lacks.|Then you can fill in the same data for your own objects."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPEXPORT",
+   "since": "0.2",
+   "name": {
+    "pl": "EKSPORTUJMAPĘ",
+    "en": "MAPEXPORT"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Zapisuje obiekty rysunku do pliku mapy: GeoPackage, SHP lub GeoJSON.",
+    "en": "Writes objects of the drawing to a file of a map: GeoPackage, SHP or GeoJSON."
+   },
+   "steps": {
+    "pl": "Najpierw zaznacz obiekty; bez zaznaczenia zapisuje się wszystko, co widać w modelu. Dla QGIS najlepszy jest GeoPackage.|Warstwy rysunku stają się warstwami mapy. Zamknięte linie, okręgi i kreskowania stają się obszarami, a teksty i bloki punktami z treścią, atrybutami i obrotem. Własne dane idą razem z obiektami ({DATASETS}).|SHP ma osobny plik na każdą warstwę i skraca nazwy pól do 10 liter. GeoJSON jest zawsze w stopniach.",
+    "en": "Select objects first, or all that are seen in the model are written. The best format for QGIS is GeoPackage.|Layers of the drawing become layers of the map. Closed lines, circles and hatches become areas; texts and blocks become points with their words, attributes and rotation. Your own data go with the objects ({DATASETS}).|SHP has a file for each layer, and cuts names of fields to 10 letters. GeoJSON is always in degrees."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPSYSTEM",
+   "since": "0.2",
+   "name": {
+    "pl": "UKŁADMAPY",
+    "en": "MAPSYSTEM"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Mówi, w jakim układzie współrzędnych jest rysunek, np. PL-2000 lub PL-1992, i czym jest jego jednostka.",
+    "en": "Tells on what map the drawing lies, e.g. PL-2000 or PL-1992, and what one unit of it is."
+   },
+   "steps": {
+    "pl": "Wpisz część nazwy, numer EPSG albo kraj po angielsku i wybierz układ.|Obiekty zostają na swoich miejscach; do innego układu przenosi je {MAPCONVERT}.|Układ zapisuje się w plikach .pongo i .dxf.",
+    "en": "Type a part of the name, the EPSG number or the country, and choose the system.|The objects stay where they are; {MAPCONVERT} moves them to another map.|The system is saved in .pongo and .dxf files."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MAPCONVERT",
+   "since": "0.2",
+   "name": {
+    "pl": "PRZELICZMAPĘ",
+    "en": "MAPCONVERT"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Przelicza rysunek z jednego układu współrzędnych na inny, np. z PL-1992 na PL-2000.",
+    "en": "Moves the drawing from one coordinate system of maps to another, e.g. from PL-1992 to PL-2000."
+   },
+   "steps": {
+    "pl": "Najpierw podaj, w jakim układzie rysunek jest teraz ({MAPSYSTEM}).|Punkty linii trafiają dokładnie na swoje miejsca. Okręgi, bloki i obrazy obracają się i skalują tak, jak mapa w tym miejscu, a teksty zachowują wysokość.|Wiązania znikają, bo długości i kierunki są w innym układzie inne.",
+    "en": "First tell in which system the drawing is now ({MAPSYSTEM}).|Points of lines go exactly to their places. Circles, blocks and images turn and grow as the map does there, and texts keep their height.|Constraints are removed, as lengths and directions differ between maps."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
    "id": "RENAME",
+   "since": "0.1",
    "name": {
     "pl": "ZMIEŃNAZWĘ",
     "en": "RENAME"
@@ -8863,6 +9731,7 @@
   },
   {
    "id": "DWGPROPS",
+   "since": "0.1",
    "name": {
     "pl": "WŁAŚCIWOŚCIRYS",
     "en": "DWGPROPS"
@@ -8897,6 +9766,7 @@
   },
   {
    "id": "PURGE",
+   "since": "0.1",
    "name": {
     "pl": "CZYŚĆ",
     "en": "PURGE"
@@ -8931,6 +9801,8 @@
   },
   {
    "id": "AUDIT",
+   "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "SPRAWDŹ",
     "en": "AUDIT"
@@ -8950,12 +9822,44 @@
     "en": "File and program"
    },
    "about": {
-    "pl": "Szuka obiektów bez żadnego rozmiaru, pustych tekstów, duplikatów leżących dokładnie na sobie i brakujących plików.",
-    "en": "Looks for objects without any size, empty texts, doubles lying exactly on each other and missing files."
+    "pl": "Szuka przerw w obrysach, duplikatów, linii i łuków, które nakładają się na siebie albo są swoim przedłużeniem, obiektów bez rozmiaru i brakujących plików, a potem je naprawia.",
+    "en": "Looks for gaps in outlines, doubles, lines and arcs that cover or continue each other, objects without any size and missing files, and repairs them."
    },
    "steps": {
-    "pl": "Przeczytaj, co znaleziono.|Usuń obiekty albo je zostaw. {UNDO} przywraca usunięte.|Obiekty na zablokowanych warstwach i wewnątrz bloków nie są sprawdzane.",
-    "en": "Read what was found.|Delete the objects or leave them. {UNDO} brings them back.|Objects on locked layers and inside blocks are not checked."
+    "pl": "Ustaw największą przerwę, która jest błędem: szersze zostaną bez zmian.|Kliknij problem, żeby zobaczyć go na rysunku.|Napraw zaznaczone problemy, cały rodzaj po zaznaczeniu jego nagłówka albo wszystko. {UNDO} cofa jedną naprawę w całości.|W jeden obiekt łączone są tylko te, które wyglądają tak samo i leżą na tej samej warstwie.|Obiekty na zablokowanych warstwach i wewnątrz bloków nie są naprawiane.",
+    "en": "Set the largest gap that is a mistake: wider ones are left alone.|Click a problem to see it in the drawing.|Repair the selected problems, a whole kind by its heading, or all of them. {UNDO} takes one repair back at once.|Only objects that look the same and lie on the same layer are made into one.|Objects on locked layers and inside blocks are not repaired."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "COMPARE",
+   "since": "0.2",
+   "name": {
+    "pl": "PORÓWNAJ",
+    "en": "COMPARE"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Pokazuje, czym inny rysunek różni się od otwartego: co dodano, zmieniono i usunięto.",
+    "en": "Shows how another drawing differs from the open one: what was added, changed and removed."
+   },
+   "steps": {
+    "pl": "Wybierz drugi plik: starszą lub nowszą wersję rysunku, .pongo albo .dxf. Plik, w którym zapisano ten rysunek, pokaże zmiany od ostatniego zapisu.|Z dawnymi wersjami tego samego rysunku porównuje {HISTORY}.|Dodane obiekty są zielone, usunięte czerwone, a zmienione pomarańczowe, z dawnym kształtem linią przerywaną. Reszta jest bledsza.|Wskaż, czy ten plik jest nowszy, czy starszy, jeśli program źle to odgadł.|Kliknij różnicę, żeby zobaczyć ją na rysunku.|Przyjmij zaznaczone różnice, cały rodzaj po zaznaczeniu jego nagłówka albo wszystkie, a resztę zostaw. {UNDO} cofa to w całości.|Zamknięcie okna kończy porównanie.|Zawartość bloków i właściwości warstw są tylko wymieniane, gdy się różnią. W plikach z innych programów przesunięty obiekt może być pokazany jako usunięty i dodany.",
+    "en": "Choose the other file: an older or a newer version of the drawing, .pongo, .dxf or .dwg. The file this drawing was saved in shows what has changed since.|{HISTORY} compares the drawing with its own older versions.|Added objects are green, removed ones red, changed ones orange with their old shape dashed. The rest is paler.|Say whether that file is newer or older, if the program has guessed wrong.|Click a difference to see it in the drawing.|Take over the selected ones, a whole kind by its heading, or all of them; leave the rest. {UNDO} takes it back at once.|Closing the window ends the comparison.|The contents of blocks and the properties of layers are only named when they differ. In files from other programs an object that was moved may be shown as removed and added."
    },
    "example": {
     "pl": "",
@@ -8964,6 +9868,7 @@
   },
   {
    "id": "ETRANSMIT",
+   "since": "0.1",
    "name": {
     "pl": "SPAKUJ",
     "en": "ETRANSMIT"
@@ -8995,6 +9900,7 @@
   },
   {
    "id": "OPTIONS",
+   "since": "0.1",
    "name": {
     "pl": "OPCJE",
     "en": "OPTIONS"
@@ -9030,6 +9936,7 @@
   },
   {
    "id": "SCRIPT",
+   "since": "0.1",
    "name": {
     "pl": "SKRYPT",
     "en": "SCRIPT"
@@ -9061,6 +9968,7 @@
   },
   {
    "id": "AICHAT",
+   "since": "0.1",
    "name": {
     "pl": "CZATAI",
     "en": "AICHAT"
@@ -9094,6 +10002,7 @@
   },
   {
    "id": "HELP",
+   "since": "0.1",
    "name": {
     "pl": "POMOC",
     "en": "HELP"
@@ -9124,7 +10033,40 @@
    }
   },
   {
+   "id": "SEARCH",
+   "since": "0.2",
+   "name": {
+    "pl": "SZUKAJ",
+    "en": "SEARCH"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": []
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Znajduje polecenia, warstwy, ustawienia i ostatnie rysunki po dowolnym słowie.",
+    "en": "Finds commands, layers, settings and recent drawings by any word."
+   },
+   "steps": {
+    "pl": "Wpisz część nazwy albo opisu, z polskimi znakami lub bez.|Wybierz strzałkami i naciśnij Enter albo kliknij: polecenie się uruchomi, warstwa stanie się bieżąca, ustawienie się pokaże, a rysunek otworzy.|Samo szukanie nie kończy trwającego polecenia.",
+    "en": "Type a part of the name or of the description, with or without accents.|Choose with the arrows and press Enter, or click: a command starts, a layer becomes current, a setting is shown, a drawing opens.|A command that goes on is not ended by searching."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
    "id": "ABOUT",
+   "since": "0.1",
    "name": {
     "pl": "O_PROGRAMIE",
     "en": "ABOUT"
@@ -9415,6 +10357,12 @@
     "Ctrl+K"
    ],
    "command": "HYPERLINK"
+  },
+  {
+   "keys": [
+    "Ctrl+Shift+K"
+   ],
+   "command": "SEARCH"
   },
   {
    "keys": [

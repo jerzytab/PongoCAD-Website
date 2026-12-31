@@ -67,7 +67,7 @@ They work on 50 thousand objects. Give the numbers from before and after in the 
 
 ## Damaged files
 
-On Linux with Clang, three programs feed PongoCAD with spoiled files and look for crashes:
+On Linux with Clang, a few programs feed PongoCAD with spoiled files, from drawings and packages to maps and PDF, and look for crashes:
 
 ```sh
 cmake --preset fuzz

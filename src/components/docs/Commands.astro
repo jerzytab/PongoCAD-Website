@@ -3,22 +3,27 @@
 import DocsPage from './DocsPage.astro';
 import HelpText from '../HelpText.astro';
 import { made } from '../../data/docs';
+import { changelog } from '../../data/changelog';
 import help from '../../data/help.json';
 import { release } from '../../data/release';
+import { isOut, sinceMark } from '../../data/since';
 import type { Lang } from '../../data/site';
 const { lang } = Astro.props as { lang: Lang };
+const count = help.commands.filter((c) => isOut(c.since)).length;
+const coming = help.commands.length - count;
 const t = {
   pl: {
-    basics: 'Jak wpisywać', commands: 'Polecenia', lead: `${help.commands.length} poleceń wersji ${release.version}. Ten sam opis masz w programie po naciśnięciu F1.`,
+    basics: 'Jak wpisywać', commands: 'Polecenia', lead: `Polecenia wersji ${release.version}: ${count}.${coming ? ` W przygotowaniu: ${coming}, z numerem wersji przy nazwie.` : ''} Ten sam opis masz w programie po naciśnięciu F1.`,
     search: 'Znajdź polecenie', hint: 'np. PRZETNIJ, TRIM albo wymiar', none: 'Nic nie pasuje. Spróbuj innego słowa.', found: 'Znalezione polecenia:',
-    short: 'Skrót', key: 'Klawisze', others: 'Także', other: 'Po angielsku', example: 'Przykład',
+    short: 'Skrót', changed: 'Opis dotyczy wersji', key: 'Klawisze', others: 'Także', other: 'Po angielsku', example: 'Przykład',
   },
   en: {
-    basics: 'How to type', commands: 'Commands', lead: `${help.commands.length} commands of version ${release.version}. The program shows the same help when you press F1.`,
+    basics: 'How to type', commands: 'Commands', lead: `${count} commands of version ${release.version}.${coming ? ` ${coming} more are coming, marked with the number of their version.` : ''} The program shows the same help when you press F1.`,
     search: 'Find a command', hint: 'e.g. TRIM or dimension', none: 'Nothing matches. Try another word.', found: 'Commands found:',
-    short: 'Short name', key: 'Keys', others: 'Also', other: 'In Polish', example: 'Example',
+    short: 'Short name', changed: 'Described as in version', key: 'Keys', others: 'Also', other: 'In Polish', example: 'Example',
   },
 }[lang];
+const first = changelog.at(-1)!.number;
 const page = made['reference/commands']!;
 const headings = [['how-to-type', t.basics], ['all', t.commands]].map(([slug, text]) => ({ slug: slug!, text: text!, depth: 2 }));
 const second: Lang = lang === 'pl' ? 'en' : 'pl';
@@ -57,6 +62,7 @@ const allNames = (c: (typeof help.commands)[number]) => [c.name.pl, c.name.en, c
       {group.commands.map((c) => {
         const made = c.example[lang] && example(c.example[lang]);
         const facts = [
+          [t.changed, 'changed' in c && c.changed && !isOut(c.changed) && c.changed],
           [t.short, c.short[lang]],
           [t.key, keysOf.get(c.id)],
           [t.others, c.others[lang].join(', ')],
@@ -64,7 +70,7 @@ const allNames = (c: (typeof help.commands)[number]) => [c.name.pl, c.name.en, c
         ].filter(([, value]) => value);
         return (
           <details class="command" id={c.id.toLowerCase()} data-names={allNames(c)}>
-            <summary><code>{c.name[lang]}</code><span class="about"><HelpText text={c.about[lang]} lang={lang} link={false} /></span></summary>
+            <summary><span><code>{c.name[lang]}</code>{c.since !== first && <Fragment set:html={` ${sinceMark(c.since, lang)}`} />}</span><span class="about"><HelpText text={c.about[lang]} lang={lang} link={false} /></span></summary>
             <div class="text">
               {steps(c.steps[lang]).length > 1
                 ? <ol>{steps(c.steps[lang]).map((step) => <li><HelpText text={step} lang={lang} /></li>)}</ol>

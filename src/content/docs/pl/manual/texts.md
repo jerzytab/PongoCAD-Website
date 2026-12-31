@@ -14,7 +14,7 @@ Tekst ma być czytelny na papierze. Pomnóż wysokość, jaką ma mieć na wydru
 
 ## Pola
 
-{FIELD} wstawia tekst, który sam się aktualizuje: pole powierzchni pokoju, datę albo nazwę pliku. Gdy przesuniesz ścianę obrysowaną polilinią, powierzchnia się poprawi. Jeśli obiekt zniknie, pole pokaże `####`.
+{FIELD} wstawia tekst, który sam się aktualizuje: pole powierzchni pokoju, datę albo nazwę pliku. Gdy przesuniesz ścianę obrysowaną polilinią, powierzchnia się poprawi. Jeśli obiekt zniknie, pole pokaże `####`. Może też pokazywać [dane obiektu](doc:manual/data), na przykład numer działki {since:0.2}.
 
 ## Tabele
 

@@ -14,6 +14,12 @@ Just start typing, also with the cursor over the drawing. A list shows the comma
 
 Buttons and menus start the same commands, so use what you like. Many commands have [short names](doc:reference/commands), such as `L` for {LINE}.
 
+## Searching the whole program
+
+{since:0.2}
+
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> or {SEARCH} opens one field that finds commands, layers, settings and recent drawings. A part of a name or a description is enough. <kbd>Enter</kbd> runs the command, makes the layer current or opens the drawing.
+
 ## Moving around
 
 - **Turn the wheel** to zoom at the cursor.

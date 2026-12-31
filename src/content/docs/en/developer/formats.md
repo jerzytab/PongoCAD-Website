@@ -58,4 +58,22 @@ A [package](doc:manual/symbols) is one file of JSON text with a description, a d
 
 DXF is read and written with libdxfrw, behind the interfaces `IDxfReader` and `IDxfWriter` in `src/io/dxf`. PongoCAD writes text DXF of AutoCAD 2007 (AC1021). What it could not read is counted and shown to the user.
 
+## DWG
+
+{since:0.2}
+
+DWG is turned into DXF and back by the program `pongocad-dwg`, built from the sources of LibreDWG. It runs as a separate process, so a damaged file cannot close PongoCAD. Files are written in the format of AutoCAD 2004, and the result is read back and compared with the drawing before it replaces a file. The program has to lie beside `PongoCAD.exe`.
+
+## History: .pongohistory
+
+{since:0.2}
+
+Saved versions of a drawing are in one CBOR file: a list of dates, descriptions and whole `.pongo` files. For `plan.pongo` it is `plan.pongohistory`, and for `plan.dxf` it is `plan.dxf.pongohistory`.
+
+## Data and maps in DXF
+
+{since:0.2}
+
+The [data of objects](doc:manual/data) is in DXF as extended data of the application `PONGOCAD_DATA`. The coordinate system and the list of maps are the records `PONGOCAD_COORDINATE_SYSTEM` and `PONGOCAD_MAPS`. Other programs may not show them.
+
 For automatic work with files [Python scripts](doc:python/recipes) are often easier than your own reader.

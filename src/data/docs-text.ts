@@ -1,17 +1,21 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { chapterIds, docUrl, made } from './docs';
 import help from './help.json';
+import { sinceMark } from './since';
 import { github, langs, url, paths, type Lang, type PageId } from './site';
 
 const names = new Map(help.commands.map((c) => [c.id, c.name]));
 
 /** Turns the short marks of the chapters into links. A wrong one stops the build.
+ *  {since:0.2}          which version brought it; in a paragraph of its own it says it in words
  *  {TRIM}               the command, by its name in the language of the page
  *  [text](doc:manual/layers), (page:download), (repo:docs/BUILDING.md), (repo:docs/adr/) */
 function filled(html: string, lang: Lang, chapter: string): string {
   return html
     .split(/(<pre[\s\S]*?<\/pre>)/)
     .map((part, i) => i % 2 ? part : part
+      .replace(/<p>\{since:([\d.]+)\}<\/p>/g, (_, version: string) => sinceMark(version, lang, true))
+      .replace(/\{since:([\d.]+)\}/g, (_, version: string) => sinceMark(version, lang))
       .replace(/\{(-?[A-Z][A-Z0-9]+)\}/g, (_, id: string) => {
         const name = names.get(id);
         if (!name) throw new Error(`${chapter}: there is no command ${id}`);

@@ -32,6 +32,8 @@ Włączone jest orto. Wyłącz je klawiszem <kbd>F8</kbd>.
 
 W obrysie jest przerwa. Zobacz [Kreskowanie](doc:manual/texts#kreskowanie).
 
+Przerwy znajduje {AUDIT} {since:0.2}. Ustaw największą przerwę, która jest błędem, kliknij problem, żeby go zobaczyć, i naciśnij **Napraw zaznaczone**. To samo okno pokazuje linie nałożone na siebie i takie, które mogą być jednym obiektem.
+
 ## Nie widać wymiarów albo tekstów
 
 Są za małe w stosunku do rysunku. Zobacz [Za małe albo za duże](doc:manual/dimensions#za-małe-albo-za-duże).
@@ -43,6 +45,17 @@ Kreski są za krótkie albo za długie w stosunku do rysunku. Zmień je wszystki
 ## Wydruk ma złą skalę
 
 Sprawdź skalę widoku w panelu {PROPERTIES} i wybierz „rzeczywisty rozmiar” w oknie drukarki.
+
+## Nie widać mapy
+
+{since:0.2}
+
+Sprawdź po kolei:
+
+- czy warstwa ma ptaszka w panelu {MAP}, a polecenie {MAPZOOM} ją pokazuje,
+- czy [układ współrzędnych](doc:manual/maps#układ-współrzędnych) i jednostka rysunku są właściwe,
+- czy obszar projektu nie leży gdzie indziej: {MAPAREA} i <kbd>Enter</kbd> przywracają całe mapy,
+- przy mapie z internetu: czy jest połączenie i czy serwer ma Twoją zgodę.
 
 ## Skrypty nie działają
 

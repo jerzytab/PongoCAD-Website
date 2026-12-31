@@ -67,7 +67,7 @@ Działają na 50 tysiącach obiektów. Gdy zmiana dotyczy szybkości, podaj w pu
 
 ## Uszkodzone pliki
 
-Na Linuksie z Clangiem trzy programy podają PongoCAD zepsute pliki i szukają awarii:
+Na Linuksie z Clangiem kilka programów podaje PongoCAD zepsute pliki, od rysunków i paczek po mapy i PDF, i szuka awarii:
 
 ```sh
 cmake --preset fuzz

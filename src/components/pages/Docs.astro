@@ -4,24 +4,26 @@ import Base from '../../layouts/Base.astro';
 import DocsSearch from '../docs/DocsSearch.vue';
 import { docUrl, sections } from '../../data/docs';
 import { chapterTitles } from '../../data/docs-text';
+import { changelog } from '../../data/changelog';
 import { release } from '../../data/release';
 import { asset, url, type Lang } from '../../data/site';
 const { lang } = Astro.props as { lang: Lang };
+const coming = changelog.find((v) => !v.date)?.number;
 const t = {
   pl: {
     title: 'Dokumentacja', description: 'Podręcznik użytkownika, opis poleceń, skrypty w Pythonie i podręcznik programisty PongoCAD.',
-    lead: `Od pierwszej kreski do własnej zmiany w kodzie. Dotyczy wersji ${release.version}.`,
+    lead: `Od pierwszej kreski do własnej zmiany w kodzie. Dotyczy wersji ${release.version}${coming ? `, a nowości wersji ${coming} są oznaczone` : ''}.`,
     search: 'Czego szukasz?', hint: 'np. warstwy, PRZETNIJ, PDF', none: 'Nic nie pasuje. Spróbuj innego słowa.', failed: 'Nie udało się wczytać wyszukiwarki. Sprawdź połączenie i wpisz słowo jeszcze raz.',
     questions: 'Często potrzebne', privacy: 'Prywatność: co program zapisuje i wysyła',
-    links: [['manual/room', 'Pierwszy prawdziwy rysunek: pokój z drzwiami i oknem'], ['manual/files', 'Jak otworzyć plik DWG'], ['manual/sheets', 'Jak wydrukować rysunek w skali'], ['manual/dimensions', 'Wymiary są za małe albo za duże'], ['manual/problems', 'Program działa inaczej, niż się spodziewam']],
+    links: [['manual/room', 'Pierwszy prawdziwy rysunek: pokój z drzwiami i oknem'], ['manual/files', 'Jak otworzyć plik DWG'], ['manual/maps', 'Jak podłożyć mapę albo znaleźć działkę'], ['manual/sheets', 'Jak wydrukować rysunek w skali'], ['manual/dimensions', 'Wymiary są za małe albo za duże'], ['manual/problems', 'Program działa inaczej, niż się spodziewam']],
     empty: 'Nie masz jeszcze programu?', get: 'Pobierz PongoCAD', try: 'Spróbuj tutaj, bez instalowania',
   },
   en: {
     title: 'Documentation', description: 'User manual, commands, Python scripts and developer handbook of PongoCAD.',
-    lead: `From the first line to your own change in the code. For version ${release.version}.`,
+    lead: `From the first line to your own change in the code. For version ${release.version}${coming ? `, with the news of ${coming} marked` : ''}.`,
     search: 'What are you looking for?', hint: 'e.g. layers, TRIM, PDF', none: 'Nothing matches. Try another word.', failed: 'The search could not be loaded. Check the connection and type the word again.',
     questions: 'Often needed', privacy: 'Privacy: what the program keeps and sends',
-    links: [['manual/room', 'The first real drawing: a room with a door and a window'], ['manual/files', 'How to open a DWG file'], ['manual/sheets', 'How to print a drawing to scale'], ['manual/dimensions', 'Dimensions are too small or too large'], ['manual/problems', 'The program does something I do not expect']],
+    links: [['manual/room', 'The first real drawing: a room with a door and a window'], ['manual/files', 'How to open a DWG file'], ['manual/maps', 'How to put a map under a drawing'], ['manual/sheets', 'How to print a drawing to scale'], ['manual/dimensions', 'Dimensions are too small or too large'], ['manual/problems', 'The program does something I do not expect']],
     empty: 'No program yet?', get: 'Download PongoCAD', try: 'Try it here, without installing',
   },
 }[lang];

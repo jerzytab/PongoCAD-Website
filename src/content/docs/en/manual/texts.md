@@ -14,7 +14,7 @@ A text has to be readable on paper. Multiply the height you want there by the sc
 
 ## Fields
 
-{FIELD} puts in a text that updates itself, such as the area of a room, the date or the name of the file. When you move a wall outlined by a polyline, the area corrects itself. If the object is erased, the field shows `####`.
+{FIELD} puts in a text that updates itself, such as the area of a room, the date or the name of the file. When you move a wall outlined by a polyline, the area corrects itself. If the object is erased, the field shows `####`. It can also show the [data of an object](doc:manual/data), such as the number of a plot {since:0.2}.
 
 ## Tables
 

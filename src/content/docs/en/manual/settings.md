@@ -29,13 +29,15 @@ What it draws is only a proposal until you accept it. Check the dimensions: a mo
 
 ## Privacy
 
-PongoCAD has no accounts, advertisements or statistics. It uses the internet only when you open the Marketplace, use the chat or click a link.
+PongoCAD has no accounts, advertisements or statistics. It uses the internet only when you open the Marketplace, use the chat or click a link. Added to that is sending commits to a server, looking at [maps from the internet](doc:manual/maps#a-map-from-the-internet) and finding a plot {since:0.2}.
 
 | What | Where on Windows |
 | --- | --- |
 | Settings and recent files | registry, `HKEY_CURRENT_USER\Software\PongoCAD` |
 | Copies for recovery | `%LOCALAPPDATA%\PongoCAD\PongoCAD\autosave` |
 | Packages, scripts and chats | the same folder: `packages`, `scripts`, `chats` |
+| Downloaded maps, up to 200 MB {since:0.2} | the same folder: `cache\maps` |
+| Saved versions of a drawing {since:0.2} | a `.pongohistory` file beside the drawing |
 | Keys of the chat | Windows Credential Manager |
 
 On Linux the key of the chat is not kept: you type it again after each start. The whole description is in [PRIVACY.md](repo:PRIVACY.md).

@@ -66,10 +66,12 @@ for node in module.body:
         groups.setdefault(title, []).append(described(node))
 write("api.json", [{"title": title, "items": items} for title, items in groups.items()])
 
+# What is not on the branch of released versions yet has to be linked from the other one.
+released = set(git("ls-tree", "-r", "--name-only", "origin/main", "docs/adr").split())
 decisions = []
 for path in git("ls-tree", "-r", "--name-only", version, "docs/adr").split():
     first = git("show", f"{version}:{path}").split("\n", 1)[0]
     number, title = re.fullmatch(r"# ADR (\d+): (.+)", first.strip()).groups()
-    decisions.append({"number": number, "title": title, "file": path})
+    decisions.append({"number": number, "title": title, "file": path, "branch": "main" if path in released else "development"})
 write("decisions.json", decisions)
 print(f"{sum(map(len, groups.values()))} parts of the library, {len(decisions)} decisions")

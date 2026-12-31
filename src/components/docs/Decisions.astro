@@ -3,7 +3,7 @@
 import DocsPage from './DocsPage.astro';
 import decisions from '../../data/decisions.json';
 import { made } from '../../data/docs';
-import { doc, type Lang } from '../../data/site';
+import { github, type Lang } from '../../data/site';
 const { lang } = Astro.props as { lang: Lang };
 const t = {
   pl: { lead: 'Każda większa decyzja ma krótki opis: co było problemem, co wybrano i jakie to ma skutki. Zajrzyj tu, zanim zaproponujesz zmianę, bo pytanie mogło już paść.', note: 'Opisy są po angielsku, na GitHubie. Najnowsze są na górze.', list: 'Lista decyzji' },
@@ -15,7 +15,7 @@ const page = made['developer/decisions']!;
   <p>{t.lead}</p>
   <p>{t.note}</p>
   <h2 id="list">{t.list} ({decisions.length})</h2>
-  <ul lang="en">{decisions.toReversed().map((d) => <li><span>{d.number}</span><a href={doc(d.file)}>{d.title}</a></li>)}</ul>
+  <ul lang="en">{decisions.toReversed().map((d) => <li><span>{d.number}</span><a href={`${github}/blob/${d.branch}/${d.file}`}>{d.title}</a></li>)}</ul>
 </DocsPage>
 <style>
   ul { margin: 0; padding: 0; list-style: none; }

@@ -31,6 +31,8 @@ W dużym rysunku {QSELECT} znajdzie obiekty według rodzaju, warstwy albo koloru
 | {BREAK} | robi przerwę |
 | {STRETCH} | przesuwa część rysunku, a prowadzące do niej linie idą za nią |
 
+Kilka fragmentów naraz {since:0.2}: w {TRIM} i {EXTEND} przytrzymaj przycisk myszy i przeciągnij przez wszystko, co ma zniknąć albo się wydłużyć.
+
 ## Uchwyty
 
 Zaznaczony obiekt pokazuje niebieskie kwadraty. Kliknij jeden i przesuń go albo wpisz długość. To najszybszy sposób, żeby zmienić jedną linię albo promień okręgu.

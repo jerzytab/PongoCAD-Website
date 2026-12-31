@@ -32,6 +32,8 @@ Ortho is on. Turn it off with <kbd>F8</kbd>.
 
 The outline has a gap. See [Hatches](doc:manual/texts#hatches).
 
+{AUDIT} finds gaps {since:0.2}. Set the largest gap that is a mistake, click a problem to see it, and press **Repair Selected**. The same window shows lines that cover each other and those that could be one object.
+
 ## Dimensions or texts cannot be seen
 
 They are too small for the scale of the drawing. See [Too small or too large](doc:manual/dimensions#too-small-or-too-large).
@@ -43,6 +45,17 @@ The dashes are too short or too long for the size of the drawing. Change them al
 ## The printout has the wrong scale
 
 Check the scale of the view in {PROPERTIES}, and choose "actual size" in the window of the printer.
+
+## I cannot see the map
+
+{since:0.2}
+
+Check in this order:
+
+- the layer is ticked in the panel of {MAP}, and {MAPZOOM} shows it,
+- the [coordinate system](doc:manual/maps#the-coordinate-system) and the unit of the drawing are right,
+- the project area is not somewhere else: {MAPAREA} and <kbd>Enter</kbd> bring back whole maps,
+- for a map from the internet: there is a connection, and you have allowed the server.
 
 ## Scripts do not work
 

@@ -58,4 +58,22 @@ Odczyt i zapis są w `src/io/native`.
 
 DXF czyta i zapisuje biblioteka libdxfrw, schowana za interfejsami `IDxfReader` i `IDxfWriter` w `src/io/dxf`. PongoCAD zapisuje tekstowy DXF AutoCAD-a 2007 (AC1021). To, czego nie udało się odczytać, jest liczone i pokazywane użytkownikowi.
 
+## DWG
+
+{since:0.2}
+
+DWG zamienia na DXF i z powrotem program `pongocad-dwg`, zbudowany ze źródeł LibreDWG. Działa jako osobny proces, więc uszkodzony plik nie zamknie PongoCAD. Zapis jest w formacie AutoCAD-a 2004, a wynik zostaje odczytany i porównany z rysunkiem, zanim zastąpi plik. Musi leżeć obok `PongoCAD.exe`.
+
+## Historia: .pongohistory
+
+{since:0.2}
+
+Zapisane wersje rysunku są w jednym pliku CBOR: lista dat, opisów i całych plików `.pongo`. Dla rysunku `plan.pongo` to `plan.pongohistory`, a dla `plan.dxf` to `plan.dxf.pongohistory`.
+
+## Dane i mapy w DXF
+
+{since:0.2}
+
+[Dane obiektów](doc:manual/data) są w DXF jako dane rozszerzone aplikacji `PONGOCAD_DATA`. Układ współrzędnych i lista map to rekordy `PONGOCAD_COORDINATE_SYSTEM` i `PONGOCAD_MAPS`. Inne programy mogą ich nie pokazywać.
+
 Do automatycznej pracy na plikach [skrypty w Pythonie](doc:python/recipes) są często łatwiejsze niż własny program.

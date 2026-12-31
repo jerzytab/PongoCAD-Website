@@ -14,6 +14,10 @@ Moduł może używać tylko tych, które są pod nim. Niższe nie wiedzą nic o 
 | `src/automation` | skrypty w Pythonie |
 | `src/tools` | polecenia, które pytają o punkty i rysują |
 | `src/io` | `.pongo`, DXF, paczki i wzory |
+| `src/io/geo` {since:0.2} | mapy: GeoPackage, SHP, GML, GeoJSON i odpowiedzi usług WMS, WMTS i WFS |
+| `src/io/pdf` {since:0.2} | linie ze stron PDF, do przyciągania |
+| `src/io/dwg` {since:0.2} | `pongocad-dwg`, osobny program, który zamienia DWG na DXF i z powrotem |
+| `src/geodesy` {since:0.2} | układy współrzędnych map, biblioteka PROJ |
 | `src/core/snap` | przyciąganie i orto |
 | `src/core/commands` | zmiany rysunku, które można cofnąć |
 | `src/core/model` | rysunek: obiekty, warstwy, style |
@@ -21,7 +25,7 @@ Moduł może używać tylko tych, które są pod nim. Niższe nie wiedzą nic o 
 | `src/core/geometry` | punkty, linie, łuki i obliczenia |
 | `src/core/text` | język programu |
 
-Nic w `src/core` i `src/tools` nie używa Qt.
+Nic w `src/core` i `src/tools` nie używa Qt. Moduły map i PDF też nie: czytają pliki i odpowiedzi serwerów, a pobieraniem zajmuje się `src/ui`.
 
 ## Droga polecenia
 

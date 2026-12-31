@@ -33,7 +33,7 @@ function rows(source, from = '') {
   // The brace of the table itself is never closed by "}" alone.
   return open.length ? open[0] : all;
 }
-const table = (file, from) => rows(git('show', `${version}:${file}`), from);
+const table = (file, from, at = version) => rows(git('show', `${at}:${file}`), from);
 
 const polish = new Map();
 for (const file of git('ls-tree', '-r', '--name-only', version, 'src/core/text/src').split('\n').filter((f) => /\/Polish\w*\.cpp$/.test(f))) {
@@ -46,11 +46,26 @@ const both = (en) => {
 
 const help = 'src/tools/src/CommandHelp.cpp';
 const names = new Map(table('src/tools/src/CommandCatalog.cpp', 'to_array<CommandInfo>(').map((row) => [row[0], row]));
+/** Which version brought a command, and which last changed it: from the tags of released versions, such as v0.1.0. */
+const minor = (text) => text.match(/(\d+\.\d+)\.\d+/)[1];
+const older = (a, b) => a.localeCompare(b, 'en', { numeric: true }) < 0;
+const number = minor(git('show', `${version}:CMakeLists.txt`).match(/^\s*VERSION (\S+)/m)[1]);
+const released = git('tag', '--list', 'v*', '--sort=version:refname').split('\n').filter(Boolean)
+  .filter((tag) => older(minor(tag), number))
+  .map((tag) => ({ number: minor(tag), helps: new Map(table(help, 'to_array<CommandHelp>(', tag).map((row) => [row[0], row])) }));
+const age = (row) => {
+  const first = released.find((r) => r.helps.has(row[0]));
+  if (!first) return { since: number };
+  const before = released.at(-1).helps.get(row[0]);
+  const same = before && [2, 3].every((i) => before[i] === row[i]);
+  return { since: first.number, ...(same ? {} : { changed: number }) };
+};
+
 const commands = table(help, 'to_array<CommandHelp>(').map(([id, group, about, steps, example]) => {
   const [, short, name, shortName, others = []] = names.get(id) ?? [];
   if (!name) throw new Error(`${id} is not in the catalog`);
   return {
-    id,
+    id, ...age([id, group, about, steps, example]),
     name: { pl: name, en: id },
     short: { pl: shortName, en: short },
     others: { pl: others.filter((o) => !o.startsWith('_')), en: others.filter((o) => o.startsWith('_')).map((o) => o.slice(1)) },

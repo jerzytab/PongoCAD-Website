@@ -28,7 +28,9 @@ git switch -c feature/my-change
 | CMake | 3.25 or newer |
 | Qt | 6.8 or newer: Core, Gui, Network, Widgets, PrintSupport, Svg |
 
-Other libraries, such as Catch2 for tests and libdxfrw for DXF, are downloaded by CMake during the first configuration.
+PDF underlays also need the Qt Pdf module, in the Qt installer under **Extensions → Qt PDF** {since:0.2}. Without it the rest of the program works.
+
+Other libraries, such as Catch2 for tests and libdxfrw for DXF, are downloaded by CMake during the first configuration. On the branch `development` LibreDWG and PROJ are among them, so the first build takes a few minutes longer.
 
 ## Linux
 

@@ -15,7 +15,7 @@ export interface ChangelogVersion {
 const added: Text = { pl: 'Nowe', en: 'New' };
 const fixed: Text = { pl: 'Naprawione', en: 'Fixed' };
 
-/** Newest first. 0.2 follows the branch development of the program, as of 2026-12-30. */
+/** Newest first. 0.2 follows the branch development of the program, as of 2026-12-31. */
 export const changelog: ChangelogVersion[] = [
   {
     number: '0.2',
@@ -36,6 +36,11 @@ export const changelog: ChangelogVersion[] = [
           { title: { pl: 'Praca z gitem', en: 'Working with git' }, text: { pl: 'Jeśli rysunek jest w repozytorium, COMMIT pokazuje zmiany, zapisuje je i wysyła na serwer.', en: 'If the drawing is in a repository, COMMIT shows the changes, commits them and sends them to a server.' } },
           { title: { pl: 'Własne dane obiektów', en: 'Own data of objects' }, text: { pl: 'Na przykład numer i właściciel działki. Można po nich filtrować i pokazywać je w tekstach i tabelach.', en: 'Such as the number and the owner of a plot. Filters, texts and tables can use them.' } },
           { title: { pl: 'PDF jako podkład', en: 'PDF as an underlay' }, text: { pl: 'DOŁĄCZPDF kładzie stronę pod rysunkiem w prawdziwym rozmiarze, a kursor trafia w jej linie.', en: 'PDFATTACH puts a page under the drawing in its real size, and the cursor snaps to its lines.' } },
+          { title: { pl: 'Pliki DWG', en: 'DWG files' }, text: { pl: 'Otwierasz je jak każdy rysunek i zapisujesz z powrotem w formacie AutoCAD-a 2004. Cudzy oryginał zostaje obok.', en: 'They open like any drawing and are saved back in the format of AutoCAD 2004. The original from somebody else is kept beside.' } },
+          { title: { pl: 'Mapy pod rysunkiem', en: 'Maps under the drawing' }, text: { pl: 'Z plików GeoPackage, SHP, GML i GeoJSON, z projektów QGIS albo z internetu, na przykład z Geoportalu. Można do nich przyciągać i pytać o dane.', en: 'From GeoPackage, SHP, GML and GeoJSON files, from QGIS projects or from the internet. You can snap to them and ask for their data.' } },
+          { title: { pl: 'Układy współrzędnych', en: 'Coordinate systems' }, text: { pl: 'UKŁADMAPY mówi, gdzie na Ziemi leży rysunek, a PRZELICZMAPĘ przenosi go na przykład z PL-1992 na PL-2000.', en: 'MAPSYSTEM tells where on Earth the drawing lies, and MAPCONVERT moves it to another system.' } },
+          { title: { pl: 'Działka po numerze', en: 'A plot by its number' }, text: { pl: 'ZNAJDŹDZIAŁKĘ znajduje w Polsce działkę i rysuje jej granice.', en: 'MAPPLOT finds a plot in Poland and draws its outline.' } },
+          { title: { pl: 'Eksport do QGIS', en: 'Export to QGIS' }, text: { pl: 'EKSPORTUJMAPĘ zapisuje obiekty rysunku razem z danymi jako mapę.', en: 'MAPEXPORT saves objects of the drawing with their data as a map.' } },
         ],
       },
       {

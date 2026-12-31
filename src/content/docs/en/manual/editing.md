@@ -31,6 +31,8 @@ In a large drawing {QSELECT} finds objects by kind, layer or color, and {FILTER}
 | {BREAK} | makes a gap |
 | {STRETCH} | moves a part of a drawing, and the lines that lead to it follow |
 
+Several parts at once {since:0.2}: in {TRIM} and {EXTEND} hold the mouse button and drag across everything that is to go or to be extended.
+
 ## Grips
 
 A selected object shows blue squares. Click one and move it, or type a length. This is the quickest way to change one line or the radius of a circle.

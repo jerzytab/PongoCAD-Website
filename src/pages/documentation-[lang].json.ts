@@ -4,6 +4,7 @@ import api from '../data/api.json';
 import { chapterIds, docUrl, made } from '../data/docs';
 import { chapter, chapterTitles } from '../data/docs-text';
 import help from '../data/help.json';
+import { isOut } from '../data/since';
 import { langs, type Lang } from '../data/site';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
@@ -16,13 +17,14 @@ export const GET: APIRoute = async ({ params }) => {
   const found: { title: string; where: string; text: string; href: string; names?: string }[] = [];
   for (const c of help.commands) {
     found.push({
-      title: c.name[lang], where: titles.get('reference/commands')!, text: c.about[lang].replace(/\{(-?[A-Z0-9]+)\}/g, '$1'),
+      title: c.name[lang], where: titles.get('reference/commands')! + (isOut(c.since) ? '' : ` · ${c.since}`), text: c.about[lang].replace(/\{(-?[A-Z0-9]+)\}/g, '$1'),
       href: `${docUrl('reference/commands', lang)}#${c.id.toLowerCase()}`,
       names: [c.name.pl, c.name.en, c.short.pl, c.short.en, ...c.others.pl, ...c.others.en].filter(Boolean).join(' '),
     });
   }
   for (const id of chapterIds.filter((one) => !made[one])) {
-    const { html, title, description } = await chapter(id, lang);
+    const { html: whole, title, description } = await chapter(id, lang);
+    const html = whole.replace(/<(p|span) class="since"[\s\S]*?<\/\1>/g, '');
     const [, ...parts] = html.split(/<h2 id="([^"]+)">/);
     found.push({ title, where: '', text: description, href: docUrl(id, lang) });
     for (let i = 0; i < parts.length; i += 2) {
