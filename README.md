@@ -92,12 +92,17 @@ The website then waits at <http://localhost:4321> and refreshes itself after eve
 | `npm run build` | Checks the types and writes the finished website to `dist/` |
 | `npm run preview` | Shows the finished website from `dist/` |
 
+Every push to `development` also puts the website on GitHub Pages, with
+[`deploy.yml`](./.github/workflows/deploy.yml). In the settings of the repository on GitHub, **Pages** must have
+**GitHub Actions** as its source.
+
 ![-----------------------------------------------------](./img/orange-gradient.png)
 
 ## 📂 Folder Structure
 
 ```plaintext
 PongoCAD-Website/
+  ├── 🚀  .github/workflows/    # Puts the website on GitHub Pages
   ├── 🖼️  img/                  # Images of this README
   ├── 📄  public/               # Files served as they are (icon, logo)
   ├── 🔧  scripts/              # Reads the help, the library and the decisions of PongoCAD, writes the house as a .pongo file
