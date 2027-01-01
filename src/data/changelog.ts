@@ -1,54 +1,90 @@
 import type { Lang } from './site';
 
 type Text = Record<Lang, string>;
-export interface Change { title: Text; text: Text }
-export interface ChangeGroup { title: Text; changes: Change[] }
+/** What was added, named by the thing itself ("Support for GIS"), and below it exactly what came. */
+export interface ChangeTopic { title: Text; items: Text[] }
 export interface ChangelogVersion {
   number: string;
   name: string;
   /** Date of the release; without it the version is still being made. */
   date?: string;
   intro: Text;
-  groups: ChangeGroup[];
+  /** The most important first: the home page shows the first three. */
+  topics: ChangeTopic[];
 }
 
-const added: Text = { pl: 'Nowe', en: 'New' };
-const fixed: Text = { pl: 'Naprawione', en: 'Fixed' };
+const topic = (pl: string, en: string, ...items: [pl: string, en: string][]): ChangeTopic => ({
+  title: { pl, en }, items: items.map(([a, b]) => ({ pl: a, en: b })),
+});
 
-/** Newest first. 0.2 follows the branch development of the program, as of 2026-12-31. */
+/** Newest first. 0.2 follows the branch development of the program, as of 2027-01-01 (c2c29bf). */
 export const changelog: ChangelogVersion[] = [
   {
     number: '0.2',
     name: 'Aquaeductus',
     intro: {
-      pl: 'Te zmiany są już w kodzie, ale nie ma ich jeszcze w wersji do pobrania. Lista będzie rosnąć.',
-      en: 'These changes are already in the code, but not yet in a version to download. The list will grow.',
+      pl: 'Te zmiany są już w kodzie, ale nie ma ich jeszcze w wersji do pobrania.',
+      en: 'These changes are already in the code, but not yet in a version to download.',
     },
-    groups: [
-      {
-        title: added,
-        changes: [
-          { title: { pl: 'Przycinanie przez przeciągnięcie', en: 'Trimming by dragging' }, text: { pl: 'PRZETNIJ i WYDŁUŻ działają na wszystko, po czym przeciągniesz kursorem.', en: 'TRIM and EXTEND work on everything you drag the cursor across.' } },
-          { title: { pl: 'Jedno pole wyszukiwania', en: 'One search field' }, text: { pl: 'Ctrl+Shift+K znajduje polecenia, warstwy, ustawienia i rysunki.', en: 'Ctrl+Shift+K finds commands, layers, settings and drawings.' } },
-          { title: { pl: 'Zdrowie rysunku', en: 'Health of the drawing' }, text: { pl: 'SPRAWDŹ znajduje przerwy w obrysach, nakładające się obiekty i linie do połączenia. Naprawisz je pojedynczo albo wszystkie naraz.', en: 'AUDIT finds gaps in outlines, objects that overlap and lines to join. Repair them one by one or all at once.' } },
-          { title: { pl: 'Porównywanie rysunków', en: 'Comparing drawings' }, text: { pl: 'PORÓWNAJ pokazuje kolorami, co doszło, zniknęło i się zmieniło. Każdą zmianę możesz przejąć albo zostawić.', en: 'COMPARE shows in colours what was added, removed and changed. Each change can be taken over or left.' } },
-          { title: { pl: 'Historia wersji', en: 'History of versions' }, text: { pl: 'ZAPISZWERSJĘ zachowuje wersję z opisem w pliku obok rysunku, a HISTORIA pokazuje wszystkie w panelu.', en: 'SAVEVERSION keeps a version with a description in a file beside the drawing, and HISTORY shows them all in a panel.' } },
-          { title: { pl: 'Praca z gitem', en: 'Working with git' }, text: { pl: 'Jeśli rysunek jest w repozytorium, COMMIT pokazuje zmiany, zapisuje je i wysyła na serwer.', en: 'If the drawing is in a repository, COMMIT shows the changes, commits them and sends them to a server.' } },
-          { title: { pl: 'Własne dane obiektów', en: 'Own data of objects' }, text: { pl: 'Na przykład numer i właściciel działki. Można po nich filtrować i pokazywać je w tekstach i tabelach.', en: 'Such as the number and the owner of a plot. Filters, texts and tables can use them.' } },
-          { title: { pl: 'PDF jako podkład', en: 'PDF as an underlay' }, text: { pl: 'DOŁĄCZPDF kładzie stronę pod rysunkiem w prawdziwym rozmiarze, a kursor trafia w jej linie.', en: 'PDFATTACH puts a page under the drawing in its real size, and the cursor snaps to its lines.' } },
-          { title: { pl: 'Pliki DWG', en: 'DWG files' }, text: { pl: 'Otwierasz je jak każdy rysunek i zapisujesz z powrotem w formacie AutoCAD-a 2004. Cudzy oryginał zostaje obok.', en: 'They open like any drawing and are saved back in the format of AutoCAD 2004. The original from somebody else is kept beside.' } },
-          { title: { pl: 'Mapy pod rysunkiem', en: 'Maps under the drawing' }, text: { pl: 'Z plików GeoPackage, SHP, GML i GeoJSON, z projektów QGIS albo z internetu, na przykład z Geoportalu. Można do nich przyciągać i pytać o dane.', en: 'From GeoPackage, SHP, GML and GeoJSON files, from QGIS projects or from the internet. You can snap to them and ask for their data.' } },
-          { title: { pl: 'Układy współrzędnych', en: 'Coordinate systems' }, text: { pl: 'UKŁADMAPY mówi, gdzie na Ziemi leży rysunek, a PRZELICZMAPĘ przenosi go na przykład z PL-1992 na PL-2000.', en: 'MAPSYSTEM tells where on Earth the drawing lies, and MAPCONVERT moves it to another system.' } },
-          { title: { pl: 'Działka po numerze', en: 'A plot by its number' }, text: { pl: 'ZNAJDŹDZIAŁKĘ znajduje w Polsce działkę i rysuje jej granice.', en: 'MAPPLOT finds a plot in Poland and draws its outline.' } },
-          { title: { pl: 'Eksport do QGIS', en: 'Export to QGIS' }, text: { pl: 'EKSPORTUJMAPĘ zapisuje obiekty rysunku razem z danymi jako mapę.', en: 'MAPEXPORT saves objects of the drawing with their data as a map.' } },
-        ],
-      },
-      {
-        title: fixed,
-        changes: [
-          { title: { pl: 'Awaria przy pliku DXF', en: 'A crash with a DXF file' }, text: { pl: 'Punkt więzu, który wskazywał sam na siebie, nie zamyka już programu.', en: 'A constraint point that lies on itself no longer closes the program.' } },
-        ],
-      },
+    topics: [
+      topic('Wsparcie dla GIS', 'Support for GIS',
+        ['Mapy pod rysunkiem z plików GeoPackage, SHP, GML i GeoJSON', 'Maps under the drawing from GeoPackage, SHP, GML and GeoJSON files'],
+        ['Wczytywanie projektów QGIS z kolejnością i kolorami warstw', 'Reading QGIS projects with the order and colors of their layers'],
+        ['Mapy z internetu: WMS, WMTS i WFS, z gotową listą usług Geoportalu', 'Maps from the internet: WMS, WMTS and WFS, with a list of the services of the Polish Geoportal'],
+        ['Układy współrzędnych z listy EPSG i przeliczanie rysunku między nimi', 'Coordinate systems from the EPSG list, and converting a drawing between them'],
+        ['Wyszukiwanie działek w Polsce po numerze', 'Finding plots in Poland by their numbers'],
+        ['Przyciąganie do map, odczyt danych obiektów i przejmowanie ich do rysunku', 'Snapping to maps, reading the data of their objects and taking them into the drawing'],
+        ['Eksport rysunku do GeoPackage, SHP i GeoJSON', 'Exporting a drawing to GeoPackage, SHP and GeoJSON']),
+      topic('Wsparcie dla systemu kontroli wersji', 'Support for version control',
+        ['Panel zmian od ostatniego commita, z podglądem różnic na rysunku', 'A panel with the changes since the last commit, shown over the drawing'],
+        ['Tworzenie repozytorium git, commity i wypychanie ich na serwer', 'Creating a git repository, committing and pushing to a server'],
+        ['Historia całego repozytorium i pojedynczego pliku', 'The history of the whole repository and of a single file'],
+        ['Gałęzie: tworzenie, przełączanie i łączenie', 'Branches: creating, switching and merging'],
+        ['Łączenie rysunków i skryptów, z pytaniami tam, gdzie zmiany się wykluczają', 'Merging drawings and scripts, with questions where the changes clash'],
+        ['Cofanie zmian w plikach i różnice dwóch wersji obok siebie', 'Rolling files back, and two versions side by side']),
+      topic('Wsparcie dla plików DWG', 'Support for DWG files',
+        ['Otwieranie, dołączanie i wstawianie rysunków DWG', 'Opening, attaching and inserting DWG drawings'],
+        ['Zapis w formacie AutoCAD-a 2004', 'Saving in the format of AutoCAD 2004'],
+        ['Zachowanie oryginału obok przed pierwszym zapisem', 'Keeping the original beside before it is first replaced'],
+        ['Sprawdzanie zapisanego pliku i lista tego, czego w nim brakuje', 'Checking the saved file and listing what it lacks']),
+      topic('Wsparcie dla AutoLISP', 'Support for AutoLISP',
+        ['Uruchamianie plików .lsp i wyrażeń wpisanych w linii poleceń', 'Running .lsp files and expressions typed in the command line'],
+        ['Polecenia przez (command ...), pytania do użytkownika i zmienne systemowe', 'Commands through (command ...), questions to the user and system variables'],
+        ['Odczyt, wybieranie, tworzenie i zmiana obiektów: entget, ssget, entmake, entmod', 'Reading, selecting, making and changing objects: entget, ssget, entmake, entmod'],
+        ['Pomiary krzywych funkcjami vlax-curve', 'Measuring curves with the vlax-curve functions']),
+      topic('Edytor skryptów', 'Script editor',
+        ['Skrypty w AutoLISP i Pythonie w zakładkach obok rysunków', 'Scripts in AutoLISP and Python in tabs beside the drawings'],
+        ['Kolorowanie składni, wyszukiwanie i zaznaczanie par nawiasów', 'Colored syntax, searching and matching brackets'],
+        ['Uruchamianie klawiszem F5 i przejście do wiersza z błędem', 'Running with F5 and going to the line of an error'],
+        ['Oznaczanie wierszy zmienionych od ostatniego commita', 'Marks at the lines changed since the last commit'],
+        ['Wbudowany terminal', 'A built-in terminal']),
+      topic('Makra', 'Macros',
+        ['Seria poleceń pod jedną nazwą, z własnym skrótem klawiszowym', 'A series of commands under one name, with its own shortcut'],
+        ['Miejsca, w których makro czeka na punkt, obiekt albo wartość', 'Places where a macro waits for a point, an object or a value'],
+        ['Otwieranie makra w edytorze jako programu w AutoLISP', 'Opening a macro in the editor as a program in AutoLISP']),
+      topic('Podkłady PDF', 'PDF underlays',
+        ['Dołączanie wybranej strony w skali, także odczytanej z rysunku', 'Attaching a chosen page to scale, also to the one read from it'],
+        ['Przyciąganie do linii na stronie', 'Snapping to the lines of a page'],
+        ['Przycinanie, dopasowanie do punktów i wydruk', 'Clipping, fitting to points and printing']),
+      topic('Dane obiektów', 'Data of objects',
+        ['Własne zestawy pól: tekst, liczba, data, lista, tak lub nie', 'Own sets of fields: text, number, date, list, yes or no'],
+        ['Wypełnianie dla wielu obiektów naraz', 'Filling in for many objects at once'],
+        ['Filtrowanie, pola w tekstach i zestawienia w tabelach', 'Filters, fields in texts and lists in tables'],
+        ['Zapis w plikach .pongo i .dxf', 'Saving in .pongo and .dxf files']),
+      topic('Porównywanie i wersje rysunków', 'Comparing and versions of drawings',
+        ['Różnice dwóch rysunków w kolorach i na liście', 'Differences of two drawings in colors and on a list'],
+        ['Przyjmowanie wybranych zmian z drugiego pliku', 'Taking over chosen changes from the other file'],
+        ['Wersje z opisem zapisywane obok rysunku, bez gita', 'Versions with descriptions saved beside the drawing, without git']),
+      topic('Kontrola rysunku', 'Checking a drawing',
+        ['Wykrywanie przerw w obrysach, nałożonych linii i linii do połączenia', 'Finding gaps in outlines, overlapping lines and lines to join'],
+        ['Naprawa pojedynczych problemów, całego rodzaju albo wszystkich', 'Repairing single problems, a whole kind or all of them']),
+      topic('Wyszukiwanie w całym programie', 'Searching the whole program',
+        ['Jedno pole dla poleceń, warstw, ustawień i ostatnich rysunków: Ctrl+Shift+K', 'One field for commands, layers, settings and recent drawings: Ctrl+Shift+K']),
+      topic('Przycinanie i wydłużanie przez przeciągnięcie', 'Trimming and extending by dragging',
+        ['PRZETNIJ i WYDŁUŻ działają na wszystkie obiekty na drodze kursora', 'TRIM and EXTEND work on all the objects in the way of the cursor']),
+      topic('Poprawki błędów', 'Repairs',
+        ['Awaria przy pliku DXF, w którym punkt wiązania wskazywał sam na siebie', 'A crash with a DXF file in which a constraint point lay on itself'],
+        ['Zawieszenie przy uszkodzonych regionach w pliku DXF', 'A hang with damaged regions in a DXF file']),
     ],
   },
   {
@@ -59,18 +95,33 @@ export const changelog: ChangelogVersion[] = [
       pl: 'Pierwsza publiczna wersja. Jak mówi nazwa, to prototyp: do wypróbowania, jeszcze nie do polegania na nim.',
       en: 'The first public version. As the name says, it is a prototype: made to be tried, not yet to be relied on.',
     },
-    groups: [
-      {
-        title: { pl: 'Co potrafi', en: 'What it can do' },
-        changes: [
-          { title: { pl: 'Rysowanie', en: 'Drawing' }, text: { pl: 'Linie, polilinie, łuki, okręgi, elipsy, splajny, multilinie, kreskowania i gradienty, z długościami wpisywanymi przy kursorze.', en: 'Lines, polylines, arcs, circles, ellipses, splines, multilines, hatches and gradients, with lengths typed at the cursor.' } },
-          { title: { pl: 'Opis', en: 'Description' }, text: { pl: 'Wymiary podążające za obiektami, odnośniki, formatowane teksty, tabele z formułami i pola.', en: 'Dimensions that follow objects, leaders, formatted texts, tables with formulas and fields.' } },
-          { title: { pl: 'Więzy', en: 'Constraints' }, text: { pl: 'Równoległe zostaje równoległe, a wymiar może sterować kształtem.', en: 'Parallel stays parallel, and a dimension can drive the shape.' } },
-          { title: { pl: 'Bloki i podkłady', en: 'Blocks and underlays' }, text: { pl: 'Atrybuty, zmienne rozmiary i wyglądy, inne rysunki i obrazy w tle, paczki symboli z Marketplace.', en: 'Attributes, adjustable sizes and looks, other drawings and images as a background, packages of symbols from the Marketplace.' } },
-          { title: { pl: 'Druk i wymiana', en: 'Printing and exchange' }, text: { pl: 'Arkusze z widokami w różnych skalach, PDF oraz otwieranie i zapisywanie DXF.', en: 'Sheets with views in their own scales, PDF, and opening and saving DXF.' } },
-          { title: { pl: 'Python i czat AI', en: 'Python and an AI chat' }, text: { pl: 'Własne polecenia w Pythonie 3.11 lub nowszym. Czat z własnym kluczem jest wyłączony, dopóki go nie włączysz.', en: 'Your own commands in Python 3.11 or newer. The chat, with your own key, is off until you turn it on.' } },
-        ],
-      },
+    topics: [
+      topic('Rysowanie i edycja 2D', '2D drawing and editing',
+        ['Linie, polilinie, łuki, okręgi, elipsy, splajny i multilinie', 'Lines, polylines, arcs, circles, ellipses, splines and multilines'],
+        ['Kreskowania i gradienty', 'Hatches and gradients'],
+        ['Przyciąganie do obiektów i wartości wpisywane przy kursorze', 'Object snap and values typed at the cursor'],
+        ['Warstwy, grupy i zapisane widoki', 'Layers, groups and saved views']),
+      topic('Wymiary i opisy', 'Dimensions and descriptions',
+        ['Wymiary podążające za obiektami i odnośniki', 'Dimensions that follow objects, and leaders'],
+        ['Teksty z formatowaniem i pola', 'Formatted texts and fields'],
+        ['Tabele z formułami', 'Tables with formulas']),
+      topic('Wiązania', 'Constraints',
+        ['Geometryczne, na przykład równoległość', 'Geometric, such as parallel'],
+        ['Wymiarowe, z parametrami i formułami', 'Dimensional, with parameters and formulas']),
+      topic('Bloki i podkłady', 'Blocks and underlays',
+        ['Bloki z atrybutami, zmiennymi rozmiarami i wyglądami', 'Blocks with attributes, adjustable sizes and looks'],
+        ['Inne rysunki i obrazy jako podkład', 'Other drawings and images as underlays'],
+        ['Paczki symboli z Marketplace', 'Packages of symbols from the Marketplace']),
+      topic('Arkusze i wydruk', 'Sheets and printing',
+        ['Arkusze z widokami w różnych skalach', 'Sheets with views in their own scales'],
+        ['Drukowanie i eksport do PDF', 'Printing and exporting to PDF']),
+      topic('Wsparcie dla plików DXF', 'Support for DXF files',
+        ['Otwieranie, zapis i wstawianie rysunków DXF', 'Opening, saving and inserting DXF drawings']),
+      topic('Skrypty w Pythonie', 'Python scripts',
+        ['Własne polecenia w Pythonie 3.11 lub nowszym', 'Own commands in Python 3.11 or newer']),
+      topic('Czat AI', 'AI chat',
+        ['Claude, Gemini, OpenAI i Ollama, z własnym kluczem', 'Claude, Gemini, OpenAI and Ollama, with your own key'],
+        ['Wyłączony, dopóki nie zostanie włączony w ustawieniach', 'Off until it is turned on in the settings']),
     ],
   },
 ];

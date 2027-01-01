@@ -11,7 +11,8 @@ Moduł może używać tylko tych, które są pod nim. Niższe nie wiedzą nic o 
 | `src/app` | uruchamia program |
 | `src/ui` | okna, panele i obszar rysunku, Qt Widgets |
 | `src/assistant` | czat AI |
-| `src/automation` | skrypty w Pythonie |
+| `src/automation` | skrypty w Pythonie i AutoLISP, makra |
+| `src/lisp` {since:0.2} | interpreter AutoLISP, bez Qt i bez wiedzy o oknach |
 | `src/tools` | polecenia, które pytają o punkty i rysują |
 | `src/io` | `.pongo`, DXF, paczki i wzory |
 | `src/io/geo` {since:0.2} | mapy: GeoPackage, SHP, GML, GeoJSON i odpowiedzi usług WMS, WMTS i WFS |

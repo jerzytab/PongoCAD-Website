@@ -1,5 +1,5 @@
 ---
-title: Przepisy
+title: Przepisy w Pythonie
 description: "Krótkie skrypty do skopiowania i zmiany: dane z pliku, wiele rysunków naraz, arkusze i zestawienia."
 ---
 Zapisz przepis jako plik `.py` i przeciągnij go na okno PongoCAD. Więcej przykładów jest [w repozytorium](repo:docs/skrypty/).

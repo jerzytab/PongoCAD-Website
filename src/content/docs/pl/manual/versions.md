@@ -1,6 +1,6 @@
 ---
 title: Porównywanie i wersje
-description: Co się zmieniło między dwoma rysunkami, zapisane wersje i praca z gitem.
+description: Co się zmieniło między dwoma rysunkami i jak wrócić do dawnej wersji.
 ---
 {since:0.2}
 
@@ -33,7 +33,7 @@ Wersje są w jednym pliku obok rysunku, na przykład `plan.pongohistory`. Gdy pr
 
 ## Powrót do dawnej wersji
 
-{HISTORY} otwiera panel z listą wersji.
+{HISTORY} otwiera panel z listą wersji. Jeśli rysunek leży w repozytorium git, naciśnij najpierw **Tylko ten plik**.
 
 - **Kliknięcie** pokazuje, co zmieniła dana wersja.
 - **Dwukrotne kliknięcie** porównuje ją z rysunkiem. Przywrócisz z niej to, co wybierzesz.
@@ -42,16 +42,4 @@ Wersje są w jednym pliku obok rysunku, na przykład `plan.pongohistory`. Gdy pr
 
 ## Git
 
-Git to program, który trzyma historię całego folderu i pozwala wysłać ją na serwer. Jeśli go nie znasz, wystarczą wersje opisane wyżej.
-
-{COMMIT} otwiera panel z plikami zmienionymi od ostatniego commita:
-
-1. Kliknij rysunek, żeby zobaczyć, co się w nim zmieniło.
-2. Zaznacz pliki. Zmienione rysunki są zaznaczone od razu, a pozostałe pliki nie.
-3. Napisz, co się zmieniło, i naciśnij **Commit** albo **Commit i wyślij**.
-
-Rysunek nie leży w repozytorium? **Utwórz repozytorium** zakłada je w jego folderze, a **Dodaj serwer** podaje, dokąd wysyłać. Commity widać potem w panelu {HISTORY}, razem z zapisanymi wersjami.
-
-Git musi być zainstalowany osobno. Pobieranie cudzych commitów, gałęzie i scalanie zostają innym programom.
-
-> Każdy, kto ma dostęp do repozytorium, widzi także dawne wersje. Późniejsze usunięcie pliku ich nie kasuje.
+Commity, gałęzie i wysyłanie na serwer mają [osobny rozdział](doc:manual/git).

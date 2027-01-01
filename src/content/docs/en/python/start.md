@@ -1,5 +1,5 @@
 ---
-title: Your first script
+title: First script in Python
 description: A command of your own in Python, from an empty file to a row of holes with dimensions.
 picture: holes
 ---

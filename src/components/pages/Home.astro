@@ -74,11 +74,11 @@ const t = {
   },
 }[lang];
 
-// The last three entries of the first group of the newest version.
+// The three most important topics of the newest version.
 const latest = changelog[0]!;
 /** The version that can be downloaded. */
 const released = changelog.find((v) => v.date === release.date)!;
-const news = latest.groups[0]!.changes.slice(-3).reverse();
+const news = latest.topics.slice(0, 3);
 
 const features = {
   pl: [
@@ -174,7 +174,7 @@ const features = {
     <div class="wrap">
       <h2>{t.newsTitle}</h2>
       <p class="lead">{latest.date ? t.newsOut : t.newsSoon} {latest.number} {lang === 'pl' ? `„${latest.name}”` : `“${latest.name}”`}</p>
-      <div class="grid3">{news.map((c) => <div><h3>{c.title[lang]}</h3><p>{c.text[lang]}</p></div>)}</div>
+      <div class="grid3">{news.map((c) => <div><h3>{c.title[lang]}</h3><ul>{c.items.slice(0, 4).map((item) => <li>{item[lang]}</li>)}</ul></div>)}</div>
       <p class="more"><a href={url('changelog', lang)}>{t.allNews}</a></p>
     </div>
   </section>

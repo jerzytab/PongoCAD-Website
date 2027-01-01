@@ -1,6 +1,6 @@
 ---
 title: Comparing and versions
-description: What has changed between two drawings, saved versions, and working with git.
+description: What has changed between two drawings and how to go back to an old version.
 ---
 {since:0.2}
 
@@ -33,7 +33,7 @@ The versions are in one file beside the drawing, for example `plan.pongohistory`
 
 ## Going back to an old version
 
-{HISTORY} opens a panel with the list of versions.
+{HISTORY} opens a panel with the list of versions. If the drawing is in a git repository, press **Only this file** first.
 
 - **A click** shows what that version changed.
 - **A double click** compares it with the drawing. You can bring back what you choose.
@@ -42,16 +42,4 @@ The versions are in one file beside the drawing, for example `plan.pongohistory`
 
 ## Git
 
-Git is a program that keeps the history of a whole folder and can send it to a server. If you do not know it, the versions described above are enough.
-
-{COMMIT} opens a panel with the files changed since the last commit:
-
-1. Click a drawing to see what has changed in it.
-2. Tick the files. Changed drawings are ticked at once, other files are not.
-3. Write what has changed and press **Commit** or **Commit and Send**.
-
-The drawing is not in a repository? **Create Repository** makes one in its folder, and **Add Server** tells where to send it. The commits are then seen in the panel of {HISTORY}, together with the saved versions.
-
-Git has to be installed separately. Getting the commits of others, branches and merging are left to other programs.
-
-> Everybody who has access to the repository sees the old versions too. Deleting a file later does not remove them.
+Commits, branches and sending to a server have [their own chapter](doc:manual/git).

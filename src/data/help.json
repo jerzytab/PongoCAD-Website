@@ -8711,12 +8711,12 @@
     "en": "File and program"
    },
    "about": {
-    "pl": "Otwiera lub zamyka panel z wersjami rysunku: zapisanymi poleceniem {SAVEVERSION} i commitami, gdy rysunek leży w repozytorium gita.",
-    "en": "Opens or closes the panel with the versions of the drawing: those saved by {SAVEVERSION} and, when it is in a git repository, its commits."
+    "pl": "Otwiera lub zamyka panel z commitami repozytorium gita, w którym leży rysunek lub skrypt, albo z wersjami samego tego pliku, także zapisanymi poleceniem {SAVEVERSION}.",
+    "en": "Opens or closes the panel with the commits of the git repository that the drawing or script lies in, or with the versions of this file alone, also those saved by {SAVEVERSION}."
    },
    "steps": {
-    "pl": "Kliknij wersję, żeby zobaczyć, co zmieniła od poprzedniej, a potem zmianę, żeby zobaczyć ją w kolorach na rysunku.|Kliknij wersję dwa razy, żeby porównać z nią rysunek i przywrócić, co chcesz.|Zaznacz dwie wersje z klawiszem Ctrl, żeby porównać je ze sobą. Nowsza otworzy się jako kopia.|„Otwórz jako kopię” pokazuje całą dawną wersję w nowej karcie. Rysunek zostaje bez zmian.|Wpisz coś w polu wyszukiwania, żeby znaleźć wersję po opisie, autorze lub dacie.|Repozytorium jest tylko czytane, a git musi być zainstalowany. Usunąć można tylko wersje zapisane tutaj.",
-    "en": "Click a version to see what it changed since the one before; click a change to see it in colours over the drawing.|Double-click a version to compare the drawing with it and restore what you want.|Choose two versions with Ctrl to compare them with each other. The newer one opens as a copy.|Open as a Copy shows the whole old version in a new tab. The drawing stays as it is.|Write in the search field to find a version by its description, author or date.|A repository is only read, and git has to be installed. Only versions saved here can be deleted."
+    "pl": "Kliknij commit, żeby zobaczyć zmienione w nim pliki, a potem plik, żeby zobaczyć, co się w nim zmieniło: obiekty rysunku albo wiersze tekstu. Dwa commity zaznaczone z klawiszem Ctrl pokazują zmiany między nimi. Dwuklik na pliku otwiera go w obecnej postaci.|„Tylko ten plik” zostawia wersje otwartego pliku, także zapisane bez gita. Poza repozytorium są tylko one.|Kliknij wersję, żeby zobaczyć, co zmieniła od poprzedniej, a potem zmianę, żeby zobaczyć ją w kolorach na rysunku.|Kliknij wersję dwa razy, żeby porównać z nią rysunek i przywrócić, co chcesz.|Zaznacz dwie wersje z klawiszem Ctrl, żeby porównać je ze sobą. Nowsza otworzy się jako kopia.|„Otwórz jako kopię” pokazuje całą dawną wersję w nowej karcie. Rysunek zostaje bez zmian.|Wpisz coś w polu wyszukiwania, żeby znaleźć wersję po opisie, autorze lub dacie.|W edytorze skryptów panel otwiera przycisk z zegarem. „Porównaj” pokazuje, czym skrypt w edytorze różni się od wybranej wersji.|Plik spoza repozytorium może je tu dostać, także razem z serwerem.|Repozytorium jest tylko czytane, a git musi być zainstalowany. Usunąć można tylko wersje zapisane tutaj.",
+    "en": "Click a commit to see the files it changed, and a file to see what has changed in it: objects of a drawing or lines of a text. Two commits chosen with Ctrl show what has changed between them. A double click on a file opens it as it is now.|Only This File leaves the versions of the open file, also those saved without git. Outside a repository there are only these.|Click a version to see what it changed since the one before; click a change to see it in colours over the drawing.|Double-click a version to compare the drawing with it and restore what you want.|Choose two versions with Ctrl to compare them with each other. The newer one opens as a copy.|Open as a Copy shows the whole old version in a new tab. The drawing stays as it is.|Write in the search field to find a version by its description, author or date.|In the script editor the panel opens with the button with the clock. Compare shows how the script in the editor differs from the chosen version.|A file outside a repository can get one here, also with a server.|A repository is only read, and git has to be installed. Only versions saved here can be deleted."
    },
    "example": {
     "pl": "",
@@ -8747,8 +8747,8 @@
     "en": "Opens or closes the panel with the files of the git repository that have changed since the last commit, and commits those you choose."
    },
    "steps": {
-    "pl": "Zaznacz pliki, które mają trafić do commita. Zmienione rysunki są zaznaczone od razu, a nowe i pozostałe pliki nie.|Kliknij rysunek, żeby zobaczyć, co się w nim zmieniło, a potem zmianę, żeby zobaczyć ją w kolorach na rysunku: usunięte jest czerwone, dodane zielone. Kończy to Esc albo kliknięcie w rysunek.|Napisz, co się zmieniło, i naciśnij Commit. Niezapisane rysunki zostaną najpierw zapisane.|Rysunek spoza repozytorium może je dostać: „Utwórz repozytorium” zakłada je w jego folderze.|Jeśli repozytorium ma własne programy uruchamiane przy commicie, program raz zapyta, czy na to pozwalasz.|Kropka na ikonie panelu znaczy, że jakiś rysunek się zmienił. Commity pokazuje {HISTORY}.|„Commit i wyślij” umieszcza też commity na serwerze repozytorium, a „Wyślij” robi to z wcześniejszymi. O hasło pyta sam git. Gdy nie ma serwera, „Dodaj serwer” pyta o jego adres.|Pobieranie cudzych commitów, gałęzie i scalanie zostają innym programom.",
-    "en": "Tick the files that are to go into the commit. Drawings with changes are ticked at first, other files and new ones are not.|Click a drawing to see what has changed in it; click a change to see it in colours over the drawing: what was removed is red, what was added green. Esc or a click in the drawing ends that.|Write what has changed and press Commit. Drawings with unsaved changes are saved first.|A drawing outside a repository can get one: Create Repository makes it of its folder.|If the repository has programs of its own that run with a commit, you are asked once whether they may.|A dot on the icon of the panel means that some drawing has changed. {HISTORY} shows the commits.|Commit and Send also puts the commits on the server of the repository; Send does it with those made earlier. Git itself asks for the password. Without a server, Add Server asks for its address.|Getting the commits of others, branches and merging are left to other programs."
+    "pl": "Zaznacz pliki, które mają trafić do commita. Zmienione rysunki i skrypty są zaznaczone od razu, a nowe i pozostałe pliki nie.|Kliknij skrypt albo inny tekst, żeby zobaczyć usunięte i dodane wiersze. Kliknij rysunek, żeby zobaczyć, co się w nim zmieniło, a potem zmianę, żeby zobaczyć ją w kolorach na rysunku: usunięte jest czerwone, dodane zielone. Kończy to Esc albo kliknięcie w rysunek.|Napisz, co się zmieniło, i naciśnij Commit. Niezapisane pliki zostaną najpierw zapisane.|Plik spoza repozytorium może je dostać: „Utwórz repozytorium gita” zakłada je w jego folderze.|Jeśli repozytorium ma własne programy uruchamiane przy commicie, program raz zapyta, czy na to pozwalasz.|Kropka na ikonie panelu znaczy, że jakiś rysunek lub skrypt się zmienił. Commity pokazuje {HISTORY}.|Dwuklik na pliku albo przycisk różnic nad listą otwiera go w zakładce: po lewej ostatni commit, po prawej plik teraz. Dwa rysunki przesuwają się razem, a strzałki prowadzą do kolejnych zmian.|„Cofnij zmiany” przywraca zaznaczone pliki z ostatniego commita. Nowe pliki zostają.|Gałąź widać w rogu nad listą. Kliknij ją, żeby przejść na inną albo zacząć nową; otwarte pliki zostaną wczytane ponownie. Git odmówi, gdyby miały przepaść Twoje zmiany.|„Commit i wypchnij” umieszcza też commity na serwerze repozytorium, a strzałka nad listą robi to z wcześniejszymi. O hasło pyta sam git. Gdy nie ma serwera, okno zapyta o jego adres.|Przycisk łączenia obok gałęzi dołącza do niej zmiany z innej gałęzi. Najpierw mówi, ile ich przyjdzie. Gdy w obu gałęziach zmieniono to samo, zakładka pyta, co zostaje: Twoje, drugie czy oba. Pliki zmieniają się dopiero na końcu, a połączenie można cofnąć, dopóki go nie wypchniesz.|Pobieranie cudzych commitów zostaje innym programom.",
+    "en": "Tick the files that are to go into the commit. Drawings and scripts with changes are ticked at first, other files and new ones are not.|Click a script or another text to see the lines taken out and put in. Click a drawing to see what has changed in it; click a change to see it in colours over the drawing: what was removed is red, what was added green. Esc or a click in the drawing ends that.|Write what has changed and press Commit. Files with unsaved changes are saved first.|A file outside a repository can get one: Create a git repository makes it of its folder.|If the repository has programs of its own that run with a commit, you are asked once whether they may.|A dot on the icon of the panel means that some drawing or script has changed. {HISTORY} shows the commits.|A double click on a file, or Show changes above the list, opens it in a tab: the last commit on the left, the file now on the right. Two drawings move together; the arrows go to the next change.|Roll back makes the files you tick as they are in the last commit. New files stay.|The branch is in the corner above the list. Click it to go to another one or to begin a new one; open files are read again. Git refuses when your changes would be lost.|Commit and Push also puts the commits on the server of the repository; the arrow above the list does it with those made earlier. Git itself asks for the password. Without a server, a window asks for its address.|Merge, beside the branch, adds the changes of another branch to this one. It tells first how much would come. Where both branches have changed the same thing, a tab asks what to keep: yours, the other one or both. No file changes before the end, and a merge can be withdrawn until it is pushed.|Getting the commits of others is left to other programs."
    },
    "example": {
     "pl": "",
@@ -9937,6 +9937,7 @@
   {
    "id": "SCRIPT",
    "since": "0.1",
+   "changed": "0.2",
    "name": {
     "pl": "SKRYPT",
     "en": "SCRIPT"
@@ -9954,12 +9955,83 @@
     "en": "File and program"
    },
    "about": {
-    "pl": "Uruchamia skrypt w Pythonie, który może rysować i zmieniać rysunek.",
-    "en": "Runs a Python script, which can draw and change the drawing."
+    "pl": "Uruchamia skrypt w Pythonie lub AutoLISP, który może rysować i zmieniać rysunek.",
+    "en": "Runs a script in Python or AutoLISP, which can draw and change the drawing."
    },
    "steps": {
-    "pl": "Wybierz plik albo upuść go na okno.|Uruchamiaj tylko skrypty, którym ufasz. {UNDO} cofa zmiany zrobione przez skrypt.",
-    "en": "Choose the file or drop it on the window.|Run only scripts you trust. {UNDO} takes back what a script changed."
+    "pl": "Wybierz plik (.py lub .lsp) albo upuść go na okno.|Uruchamiaj tylko skrypty, którym ufasz. {UNDO} cofa zmiany zrobione przez skrypt.|Wyrażenie w AutoLISP można wpisać od razu, na przykład (+ 2 3): zacznij od nawiasu.|Pliki zrobione dla AutoCAD-a działają, jeśli używają języka, pytań, (command ...) i obiektów (entget, entmod, ssget). Nie ma Visual LISP (vla-...), okien DCL ani danych rozszerzonych.",
+    "en": "Choose the file (.py or .lsp) or drop it on the window.|Run only scripts you trust. {UNDO} takes back what a script changed.|An expression in AutoLISP can be typed at once, for example (+ 2 3): begin with a bracket.|Files made for AutoCAD work when they use the language, questions, (command ...) and objects (entget, entmod, ssget). Visual LISP (vla-...), DCL windows and extended data are not there."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "MACRO",
+   "since": "0.2",
+   "name": {
+    "pl": "MAKRO",
+    "en": "MACRO"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [
+     "MAKRA"
+    ],
+    "en": [
+     "MACROS"
+    ]
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Otwiera okno makr: serii poleceń pod jedną, własną nazwą.",
+    "en": "Opens the window of macros: series of commands under one name of your own."
+   },
+   "steps": {
+    "pl": "Naciśnij Nowy, potem wpisz nazwę, polecenia i, jeśli chcesz, skrót. Makro uruchamia jego nazwa wpisana w linii poleceń albo skrót.|W każdym wierszu napisz jedno polecenie, a po spacjach odpowiedzi na jego pytania: {RECTANG} 0,0 420,297 rysuje ramkę arkusza.|? czeka, aż wskażesz punkt lub obiekt albo coś wpiszesz. Dwa cudzysłowy, między którymi nic nie ma, to Enter. Odpowiedź z kilku słów weź w cudzysłów.|Polecenie, którego wiersz nie kończy, kończysz Ty; potem wykonuje się następny wiersz.|P i Enter przy wybieraniu obiektów biorą te, które były wybrane przed uruchomieniem makra.|Polecenia, które otwierają okno wyboru, na przykład {LAYER}, przyjmują angielskie odpowiedzi z linii poleceń AutoCAD-a: WARSTWA S Osie i Enter ustawia warstwę Osie jako bieżącą.|Wszystko, co zrobiło makro, to jeden krok dla {UNDO}. Esc je zatrzymuje.|Makro jest małym programem w AutoLISP. Otwórz w edytorze skryptów pokazuje go, więc możesz go rozbudować. Zmienione w coś więcej nie jest już widoczne w tym oknie, ale jego polecenie działa.",
+    "en": "New, then type the name, the commands and, if you like, a shortcut. The name typed in the command line starts the macro, and the shortcut too.|Write one command in each line, with its answers after spaces: {RECTANG} 0,0 420,297 draws a frame for a sheet.|? waits for you to pick a point or an object, or to type something. Two quotation marks with nothing between them are Enter. An answer of two or more words goes between quotation marks.|A command that the line leaves unfinished is finished by you; then the next line follows.|P and an Enter, when objects are to be selected, take those selected before the macro was started.|Commands that open a window to choose something, such as {LAYER}, take the English answers of the AutoCAD command line: LAYER S Axes and an Enter makes the layer Axes current.|Everything the macro did is one step for {UNDO}. Esc stops it.|A macro is a small program in AutoLISP. Open in Script Editor shows it, so that you can go on from there. Changed into something more, it is no longer in this window, but its command works."
+   },
+   "example": {
+    "pl": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "SCRIPTEDITOR",
+   "since": "0.2",
+   "name": {
+    "pl": "EDYTORSKRYPTÓW",
+    "en": "SCRIPTEDITOR"
+   },
+   "short": {
+    "pl": "",
+    "en": ""
+   },
+   "others": {
+    "pl": [],
+    "en": [
+     "VLISP",
+     "VLIDE"
+    ]
+   },
+   "group": {
+    "pl": "Plik i program",
+    "en": "File and program"
+   },
+   "about": {
+    "pl": "Otwiera edytor skryptów w AutoLISP i Pythonie, w zakładkach za rysunkami, albo wraca do rysunku.",
+    "en": "Opens the editor of scripts in AutoLISP and Python, in tabs after the drawings, or goes back to the drawing."
+   },
+   "steps": {
+    "pl": "Nowy skrypt zaczyna się od małego, działającego przykładu. F5 przechodzi do ostatnio używanego rysunku i uruchamia na nim to, co jest w edytorze, także niezapisane; {UNDO} cofa zmiany skryptu.|Po błędzie wracasz do skryptu, do wiersza z błędem.|Ctrl+S zapisuje skrypt, a Ctrl+F szuka w nim tekstu; F3 znajduje następne miejsce. Ctrl+/ zamienia wybrane wiersze w komentarz i z powrotem. Tab i Shift+Tab przesuwają je w prawo i w lewo.|Przy nawiasie zaznaczany jest też ten, który do niego pasuje.|W repozytorium gita kreska przy numerach wierszy pokazuje zmiany od ostatniego commita: zielona to nowe wiersze, niebieska zmienione, czerwona usunięte. Przytrzymaj nad nią mysz, żeby zobaczyć poprzedni tekst. Przycisk z commitem otwiera {COMMIT} obok skryptu.|Alt+F12 otwiera pod skryptem terminal z powłoką systemu. Ctrl+C kopiuje zaznaczony tekst albo zatrzymuje program.|Plik otwarty z dysku uruchamia się dopiero po Twojej zgodzie. Uruchamiaj tylko skrypty, którym ufasz.|Ostatni przycisk sprawia, że polecenia skryptu zostają po zamknięciu PongoCAD. {SCRIPT} uruchamia plik bez edytora.",
+    "en": "New script begins with a small example that works. F5 goes to the drawing used last and runs there what is in the editor, saved or not; {UNDO} takes back what it changed.|After an error you come back to the script, to the line of the error.|Ctrl+S saves the script and Ctrl+F finds a text in it, F3 finds the next one. Ctrl+/ turns the chosen lines into a comment and back. Tab and Shift+Tab move them to the right and to the left.|At a bracket the one that goes with it is marked too.|In a git repository a line at the numbers marks what has changed since the last commit: green is new, blue changed, red taken out. Hold the mouse over it to see the text from before. The button with the commit opens {COMMIT} beside the script.|Alt+F12 opens a terminal under the script, with the shell of the system. Ctrl+C copies what is chosen, or stops the program.|A file opened from the disk is run only after you agree. Run only scripts you trust.|The last button makes the commands of the script stay after PongoCAD is closed. {SCRIPT} runs a file without the editor."
    },
    "example": {
     "pl": "",

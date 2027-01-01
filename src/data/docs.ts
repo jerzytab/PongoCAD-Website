@@ -28,6 +28,7 @@ export const sections: Section[] = [
       ['sheets', { en: 'sheets-and-printing', pl: 'arkusze-i-wydruk' }],
       ['files', { en: 'files-and-dxf', pl: 'pliki-i-dxf' }],
       ['versions', { en: 'comparing-and-versions', pl: 'porownywanie-i-wersje' }],
+      ['git', { en: 'version-control', pl: 'kontrola-wersji' }],
       ['settings', { en: 'settings-and-ai-chat', pl: 'ustawienia-i-czat-ai' }],
       ['problems', { en: 'solving-problems', pl: 'rozwiazywanie-problemow' }],
     ],
@@ -41,12 +42,15 @@ export const sections: Section[] = [
     ],
   },
   {
-    id: 'python', title: { en: 'Python scripts', pl: 'Skrypty w Pythonie' }, slug: { en: 'python', pl: 'python' },
-    about: { en: 'Your own commands: from the first script to the list of all functions.', pl: 'Własne polecenia: od pierwszego skryptu do listy wszystkich funkcji.' },
+    id: 'python', title: { en: 'Scripts and macros', pl: 'Skrypty i makra' }, slug: { en: 'scripts', pl: 'skrypty' },
+    about: { en: 'Your own commands: macros, scripts in Python and programs in AutoLISP.', pl: 'Własne polecenia: makra, skrypty w Pythonie i programy w AutoLISP.' },
     chapters: [
-      ['start', { en: 'first-script', pl: 'pierwszy-skrypt' }],
-      ['recipes', { en: 'recipes', pl: 'przepisy' }],
-      ['api', { en: 'functions', pl: 'funkcje' }],
+      ['start', { en: 'python-first-script', pl: 'pierwszy-skrypt-python' }],
+      ['recipes', { en: 'python-recipes', pl: 'przepisy-python' }],
+      ['api', { en: 'python-functions', pl: 'funkcje-python' }],
+      ['lisp', { en: 'autolisp', pl: 'autolisp' }],
+      ['macros', { en: 'macros', pl: 'makra' }],
+      ['editor', { en: 'script-editor', pl: 'edytor-skryptow' }],
     ],
   },
   {
@@ -75,7 +79,7 @@ export const made: Record<string, { title: Both; description: Both }> = {
     description: { en: 'Keyboard shortcuts of PongoCAD.', pl: 'Skróty klawiszowe PongoCAD.' },
   },
   'python/api': {
-    title: { en: 'List of functions', pl: 'Lista funkcji' },
+    title: { en: 'Python functions', pl: 'Funkcje Pythona' },
     description: { en: 'All the functions and objects of the pongocad library.', pl: 'Wszystkie funkcje i obiekty biblioteki pongocad.' },
   },
   'developer/decisions': {

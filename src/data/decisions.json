@@ -928,5 +928,59 @@
   "title": "Saving an opened DWG in its own file",
   "file": "docs/adr/0155-saving-an-opened-dwg.md",
   "branch": "development"
+ },
+ {
+  "number": "0156",
+  "title": "AutoLISP",
+  "file": "docs/adr/0156-autolisp.md",
+  "branch": "development"
+ },
+ {
+  "number": "0157",
+  "title": "Objects of the drawing in AutoLISP",
+  "file": "docs/adr/0157-objects-in-autolisp.md",
+  "branch": "development"
+ },
+ {
+  "number": "0158",
+  "title": "The script editor",
+  "file": "docs/adr/0158-script-editor.md",
+  "branch": "development"
+ },
+ {
+  "number": "0159",
+  "title": "Macros",
+  "file": "docs/adr/0159-macros.md",
+  "branch": "development"
+ },
+ {
+  "number": "0160",
+  "title": "A terminal under the scripts",
+  "file": "docs/adr/0160-terminal-under-the-scripts.md",
+  "branch": "development"
+ },
+ {
+  "number": "0161",
+  "title": "The history is that of the repository",
+  "file": "docs/adr/0161-history-of-the-repository.md",
+  "branch": "development"
+ },
+ {
+  "number": "0162",
+  "title": "Branches, rolling back and differences in a tab",
+  "file": "docs/adr/0162-branches-and-differences-in-a-tab.md",
+  "branch": "development"
+ },
+ {
+  "number": "0163",
+  "title": "Merging drawings and scripts",
+  "file": "docs/adr/0163-merging-drawings-and-scripts.md",
+  "branch": "development"
+ },
+ {
+  "number": "0164",
+  "title": "Merging branches in a tab",
+  "file": "docs/adr/0164-merging-branches-in-a-tab.md",
+  "branch": "development"
  }
 ]

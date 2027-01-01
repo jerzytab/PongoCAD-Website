@@ -11,7 +11,8 @@ A module may use only those below it. The lower ones do not know about windows, 
 | `src/app` | starts the program |
 | `src/ui` | windows, panels and the drawing area, Qt Widgets |
 | `src/assistant` | the AI chat |
-| `src/automation` | scripts in Python |
+| `src/automation` | scripts in Python and AutoLISP, macros |
+| `src/lisp` {since:0.2} | the AutoLISP interpreter, without Qt and without knowing of windows |
 | `src/tools` | commands that ask for points and draw |
 | `src/io` | `.pongo`, DXF, packages and patterns |
 | `src/io/geo` {since:0.2} | maps: GeoPackage, SHP, GML, GeoJSON and the answers of WMS, WMTS and WFS services |

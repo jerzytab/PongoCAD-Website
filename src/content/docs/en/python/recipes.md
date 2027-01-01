@@ -1,5 +1,5 @@
 ---
-title: Recipes
+title: Python recipes
 description: "Short scripts to copy and change: data from a file, many drawings at once, sheets and lists."
 ---
 Save a recipe as a `.py` file and drag it onto the window of PongoCAD. More examples, with descriptions in Polish, are [in the repository](repo:docs/skrypty/).

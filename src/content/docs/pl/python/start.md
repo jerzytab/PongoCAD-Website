@@ -1,5 +1,5 @@
 ---
-title: Pierwszy skrypt
+title: Pierwszy skrypt w Pythonie
 description: Własne polecenie w Pythonie, od pustego pliku do rzędu zwymiarowanych otworów.
 picture: holes
 ---
